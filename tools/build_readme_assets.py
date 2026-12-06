@@ -49,6 +49,71 @@ def save(name: str, body: str, w: int, h: int, label: str, style: str = "", defs
     print("wrote", name)
 
 
+# ---------------------------------------------------------------- vector icons (centred on cx, cy; ~28 px)
+def icon(kind: str, cx: float, cy: float, col: str, sw: float = 2.2) -> str:
+    g = f'fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "database":
+        return (f'<g {g}><ellipse cx="{cx}" cy="{cy-9}" rx="11" ry="4"/>'
+                f'<path d="M{cx-11} {cy-9} V{cy+9} A11 4 0 0 0 {cx+11} {cy+9} V{cy-9}"/>'
+                f'<path d="M{cx-11} {cy} A11 4 0 0 0 {cx+11} {cy}"/></g>')
+    if kind == "trend":
+        return (f'<g {g}><path d="M{cx-13} {cy+9} L{cx-4} {cy} L{cx+2} {cy+5} L{cx+13} {cy-8}"/>'
+                f'<path d="M{cx+5} {cy-8} H{cx+13} V{cy}"/></g>')
+    if kind == "clock":
+        return (f'<g {g}><circle cx="{cx}" cy="{cy}" r="12"/><path d="M{cx} {cy-7} V{cy} L{cx+5} {cy+4}"/></g>')
+    if kind == "rewind":
+        return (f'<g {g}><path d="M{cx-11} {cy-2} A11 11 0 1 1 {cx-4} {cy+10}"/>'
+                f'<path d="M{cx-15} {cy-7} L{cx-11} {cy-1} L{cx-5} {cy-5}"/><path d="M{cx} {cy-5} V{cy+1} L{cx+4} {cy+4}"/></g>')
+    if kind == "payoff":
+        return (f'<g {g}><path d="M{cx-13} {cy+12} V{cy-12}" stroke-opacity=".5"/><path d="M{cx-13} {cy+12} H{cx+13}" stroke-opacity=".5"/>'
+                f'<path d="M{cx-12} {cy+6} H{cx-1} L{cx+12} {cy-9}"/></g>')
+    if kind == "fx":
+        return (f'<text x="{cx}" y="{cy+8}" text-anchor="middle" font-family="{FONT}" font-size="22" font-weight="700" fill="{col}">₹/$</text>')
+    if kind == "bars":
+        return (f'<g {g}><path d="M{cx-13} {cy+10} L{cx-9} {cy+2} H{cx-1} L{cx+3} {cy+10} Z"/>'
+                f'<path d="M{cx-1} {cy+10} L{cx+3} {cy+2} H{cx+9} L{cx+13} {cy+10}"/>'
+                f'<path d="M{cx-6} {cy+2} L{cx-2} {cy-6} H{cx+5} L{cx+8} {cy+2}"/></g>')
+    if kind == "coin":
+        return (f'<g {g}><circle cx="{cx}" cy="{cy}" r="12"/></g>'
+                f'<text x="{cx}" y="{cy+6}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="{col}">B</text>'
+                f'<path d="M{cx-2} {cy-10} V{cy-6} M{cx+2} {cy-10} V{cy-6} M{cx-2} {cy+6} V{cy+10} M{cx+2} {cy+6} V{cy+10}" stroke="{col}" stroke-width="1.6"/>')
+    if kind == "shield":
+        return (f'<g {g}><path d="M{cx} {cy-13} L{cx+11} {cy-8} V{cy} C{cx+11} {cy+7} {cx+6} {cy+11} {cx} {cy+13} C{cx-6} {cy+11} {cx-11} {cy+7} {cx-11} {cy} V{cy-8} Z"/>'
+                f'<path d="M{cx-5} {cy} L{cx-1} {cy+4} L{cx+6} {cy-4}"/></g>')
+    if kind == "live":
+        return (f'<g {g}><circle cx="{cx}" cy="{cy}" r="3.5" fill="{col}"/>'
+                f'<path d="M{cx-8} {cy-8} A11 11 0 0 0 {cx-8} {cy+8} M{cx+8} {cy-8} A11 11 0 0 1 {cx+8} {cy+8}"/>'
+                f'<path d="M{cx-13} {cy-12} A17 17 0 0 0 {cx-13} {cy+12} M{cx+13} {cy-12} A17 17 0 0 1 {cx+13} {cy+12}"/></g>')
+    if kind == "sigma":
+        return (f'<text x="{cx}" y="{cy+9}" text-anchor="middle" font-family="{FONT}" font-size="28" font-weight="700" fill="{col}">σ</text>')
+    if kind == "tree":
+        return (f'<g {g}><circle cx="{cx}" cy="{cy-10}" r="3.5"/><circle cx="{cx-10}" cy="{cy+3}" r="3.5"/><circle cx="{cx+10}" cy="{cy+3}" r="3.5"/>'
+                f'<circle cx="{cx-14}" cy="{cy+13}" r="2.5"/><circle cx="{cx-5}" cy="{cy+13}" r="2.5"/>'
+                f'<path d="M{cx-2} {cy-7} L{cx-8} {cy} M{cx+2} {cy-7} L{cx+8} {cy} M{cx-11} {cy+6} L{cx-13} {cy+10} M{cx-9} {cy+6} L{cx-6} {cy+10}"/></g>')
+    if kind == "network":
+        pts_l, pts_m, pts_r = [(cx-12, cy-8), (cx-12, cy+8)], [(cx, cy-11), (cx, cy), (cx, cy+11)], [(cx+12, cy)]
+        lines = "".join(f'<path d="M{a[0]} {a[1]} L{b[0]} {b[1]}" stroke-opacity=".6"/>' for a in pts_l for b in pts_m)
+        lines += "".join(f'<path d="M{a[0]} {a[1]} L{b[0]} {b[1]}" stroke-opacity=".6"/>' for a in pts_m for b in pts_r)
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="{col}"/>' for x, y in pts_l + pts_m + pts_r)
+        g14 = f'fill="none" stroke="{col}" stroke-width="1.4" stroke-linecap="round"'
+        return f'<g {g14}>{lines}{dots}</g>'
+    if kind == "agent":
+        return (f'<g {g}><circle cx="{cx}" cy="{cy}" r="5"/>'
+                f'<path d="M{cx-12} {cy-3} A12 12 0 0 1 {cx+9} {cy-8}"/><path d="M{cx+6} {cy-12} L{cx+10} {cy-8} L{cx+5} {cy-5}"/>'
+                f'<path d="M{cx+12} {cy+3} A12 12 0 0 1 {cx-9} {cy+8}"/><path d="M{cx-6} {cy+12} L{cx-10} {cy+8} L{cx-5} {cy+5}"/></g>')
+    if kind == "book":
+        return (f'<g {g}><path d="M{cx} {cy-8} C{cx-5} {cy-12} {cx-11} {cy-11} {cx-13} {cy-9} V{cy+10} C{cx-11} {cy+8} {cx-5} {cy+8} {cx} {cy+12}'
+                f' C{cx+5} {cy+8} {cx+11} {cy+8} {cx+13} {cy+10} V{cy-9} C{cx+11} {cy-11} {cx+5} {cy-12} {cx} {cy-8} V{cy+12}"/></g>')
+    if kind == "code":
+        return (f'<g {g}><path d="M{cx-6} {cy-8} L{cx-13} {cy} L{cx-6} {cy+8}"/><path d="M{cx+6} {cy-8} L{cx+13} {cy} L{cx+6} {cy+8}"/>'
+                f'<path d="M{cx+3} {cy-11} L{cx-3} {cy+11}"/></g>')
+    if kind == "rocket":
+        return (f'<g {g}><path d="M{cx} {cy-14} C{cx+7} {cy-8} {cx+7} {cy+2} {cx+4} {cy+7} H{cx-4} C{cx-7} {cy+2} {cx-7} {cy-8} {cx} {cy-14} Z"/>'
+                f'<circle cx="{cx}" cy="{cy-4}" r="2.5"/><path d="M{cx-4} {cy+3} L{cx-9} {cy+9} L{cx-4} {cy+8} M{cx+4} {cy+3} L{cx+9} {cy+9} L{cx+4} {cy+8}"/>'
+                f'<path d="M{cx-2} {cy+10} V{cy+14} M{cx+2} {cy+10} V{cy+14}" stroke="{GOLD2}"/></g>')
+    return ""
+
+
 # ---------------------------------------------------------------- programme lead card
 def programme_lead() -> None:
     defs = (f'<linearGradient id="card" x1="0" x2="1"><stop offset="0" stop-color="{WHITE}"/>'
@@ -187,8 +252,9 @@ def three_layer() -> None:
         indent = i * 60
         body += (f'<g class="row" style="animation-delay:{i*0.45:.2f}s"><rect x="{30+indent}" y="{y}" width="{W-60-2*indent}" height="78" rx="12" '
                  f'fill="{NAVY}" stroke="{col}" stroke-width="2.5"/><rect x="{30+indent}" y="{y}" width="10" height="78" rx="4" fill="{col}"/>'
-                 f'{t(62+indent, y+30, lvl, 14, col, "700", "start", LS3)}'
-                 f'{t(62+indent, y+56, head, 21, WHITE, "700", "start")}'
+                 + icon(["book", "code", "rocket"][i], 78+indent, y+39, col, 2.4)
+                 + f'{t(110+indent, y+30, lvl, 14, col, "700", "start", LS3)}'
+                 f'{t(110+indent, y+56, head, 21, WHITE, "700", "start")}'
                  f'{t(W-50-indent, y+48, sub, 15, MIST, "normal", "end")}</g>')
     style = (".row{animation:in .8s ease-out backwards}"
              "@keyframes in{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}")
@@ -317,9 +383,10 @@ def toolkit() -> None:
         x = 30 + i * (bw + gap)
         body += (f'<g class="pop" style="animation-delay:{i*0.35:.2f}s"><rect x="{x}" y="30" width="{bw}" height="190" rx="14" fill="{NAVY}" stroke="{col}" stroke-width="2.5"/>'
                  f'<rect x="{x}" y="30" width="{bw}" height="10" rx="4" fill="{col}"/>'
-                 f'{t(x+bw/2, 80, name, 21, WHITE, "700")}{t(x+bw/2, 110, how, 15, col, "700")}'
+                 + icon(["sigma", "tree", "network", "agent"][i], x+bw/2, 66, col)
+                 + f'{t(x+bw/2, 106, name, 21, WHITE, "700")}{t(x+bw/2, 132, how, 15, col, "700")}'
                  f'<foreignObject x="0" y="0" width="0" height="0"/>'
-                 + ''.join(t(x+bw/2, 150+k*22, line, 14, MIST) for k, line in enumerate(wrap(ex, 30))) + '</g>')
+                 + ''.join(t(x+bw/2, 166+k*20, line, 14, MIST) for k, line in enumerate(wrap(ex, 30))) + '</g>')
         if i < 3:
             ax = x + bw + 2
             body += f'<path class="flow" d="M{ax} 125 H{ax+gap-4}" stroke="{GOLD}" stroke-width="3" marker-end="url(#ar)"/>'
@@ -346,6 +413,7 @@ def projects_path() -> None:
     proj = [("P1", "Data pipeline", "F"), ("P2", "Momentum IN vs US", "F"), ("P3", "Intraday ORB/VWAP", "I"),
             ("P4", "Backtester", "I"), ("P5", "Index options", "I"), ("P6", "Currency", "A"), ("P7", "Metals", "A"),
             ("P8", "Crypto bot", "A"), ("P9", "Risk engine", "A"), ("P10", "LIVE capstone", "L")]
+    ICONS = ["database", "trend", "clock", "rewind", "payoff", "fx", "bars", "coin", "shield", "live"]
     lv = {"F": (UP, "FOUNDATION"), "I": (LUP, "INTERMEDIATE"), "A": (GOLD, "ADVANCED"), "L": (DOWN, "LIVE")}
     body = f'<rect width="{W}" height="{H}" rx="18" fill="{NAVY2}"/>'
     body += t(40, 44, "10 PROJECTS · FROM DATA PIPELINE TO LIVE TRADING", 14, GOLD, "700", "start", LS3)
@@ -354,15 +422,16 @@ def projects_path() -> None:
     for i, (code, name, k) in enumerate(proj):
         col, _ = lv[k]
         x = 40 + i * (bw + gap)
-        h = 88 + i * 22
+        h = 122 + i * 19
         y = base - h
         pts.append((x + bw / 2, y))
         d = 0.2 + i * 0.25
         star = k == "L"
         body += (f'<g class="step" style="animation-delay:{d:.2f}s"><rect x="{x}" y="{y}" width="{bw}" height="{h}" rx="10" '
                  f'fill="{col}" fill-opacity="{0.9 if star else 0.18}" stroke="{col}" stroke-width="2"/>'
-                 f'{t(x+bw/2, y+30, code, 22, WHITE if star else col, "700")}'
-                 + "".join(t(x+bw/2, y+52+j*17, ln, 13, WHITE if star else MIST) for j, ln in enumerate(wrap(name, 12)))
+                 + icon(ICONS[i], x+bw/2, y+28, WHITE if star else col)
+                 + t(x+bw/2, y+66, code, 22, WHITE if star else col, "700")
+                 + "".join(t(x+bw/2, y+86+j*16, ln, 13, WHITE if star else MIST) for j, ln in enumerate(wrap(name, 12)))
                  + '</g>')
     path = " ".join(f"{'M' if i == 0 else 'L'}{x:.0f} {y-14:.0f}" for i, (x, y) in enumerate(pts))
     body += f'<path class="climb" d="{path}" fill="none" stroke="{GOLD2}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>'
@@ -383,7 +452,7 @@ def projects_path() -> None:
              "@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}")
     for i, (_c, _n, _k) in enumerate(proj):
         x = 40 + i * (bw + gap)
-        h = 88 + i * 22
+        h = 122 + i * 19
         body += (f'<rect class="lit" style="animation-delay:{3 + i*0.6:.2f}s" x="{x}" y="{base-h}" width="{bw}" height="{h}" rx="10" '
                  f'fill="{WHITE}" fill-opacity=".12" stroke="{GOLD2}" stroke-width="3"/>')
     body += (f'<circle r="8" fill="{GOLD2}" stroke="{NAVY2}" stroke-width="2"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" path="{path}"/></circle>')
