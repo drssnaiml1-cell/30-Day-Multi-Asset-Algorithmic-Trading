@@ -337,7 +337,7 @@ Certificate on demo day: all 30 daily tasks + P1–P10 + written exam + viva.
 | 11 | [**Tri-fold brochure**](brochures/AlgoProfessor_Brochure_TriFold.pdf) | A4 landscape, print both sides | `LaTeX` · `PDF` |
 | 12 | [**30-day syllabus**](syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf) | Two pages: every day and all 10 projects | `LaTeX` · `PDF` |
 | 13 | [**Quant & HFT Career Track**](syllabus/AlgoProfessor_Quant_HFT_Career_Track.pdf) | Full 24-week programme design | `LaTeX` · `PDF` |
-| 14 | [**Web brochure**](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) | Animated one-page site | `HTML` |
+| 14 | [**3D website**](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) | Live 3D candlestick market, scroll-driven camera, live quotes · [classic brochure](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/brochure.html) | `Three.js` · `HTML` |
 | 15 | [**Cost model**](config/india_costs.yaml) | STT, exchange, SEBI, stamp duty, GST with sources | `YAML` |
 | 16 | [**Programme slides**](slides/) | 55 animated Beamer slides with quizzes + printable handout | `LaTeX` · `PDF` |
 

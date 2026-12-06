@@ -2,338 +2,675 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlgoProfessor · 30-Day Multi-Asset Algorithmic Trading</title>
-<meta name="description" content="Foundation to live trading across equity, options, currency, metals and crypto. Indian and international markets. Real data, daily GitHub tasks, certificate.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30-Day Multi-Asset Algorithmic Trading · AlgoProfessor</title>
+<meta name="description" content="AlgoProfessor's 30-day live online programme in multi-asset algorithmic trading: equity, options, currency, metals and crypto, India and global. Ten projects from foundation to live trading, real data, daily GitHub tasks.">
+<meta property="og:title" content="30-Day Multi-Asset Algorithmic Trading · AlgoProfessor">
+<meta property="og:description" content="Live daily 5:30–7:00 AM and 8:00–9:00 PM IST. 10 projects, 39 strategies, real market data. January 2027 cohort.">
+<meta property="og:image" content="https://raw.githubusercontent.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/main/assets/banner_animated_preview.png">
 <link rel="icon" href="logo.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#081629}
-a{color:#E3C15A}a:hover{color:#F4DC8C}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
-@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
-@keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes sweep{0%{left:-45%}60%,100%{left:110%}}
-.rise{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-6px);border-color:#C9A227 !important;box-shadow:0 18px 40px rgba(201,162,39,.18)}
-.btn{transition:transform .2s ease,background .2s ease}
+:root{
+  --navy:#0B1F3A; --navy2:#081629; --navy3:#050E1C; --mid:#1C3B66;
+  --gold:#C9A227; --gold2:#F4DC8C; --up:#2BB673; --lup:#7ED9A8; --down:#E2655A; --ldown:#F08A80;
+  --ink:#EEF2F8; --muted:#B9C6DA; --line:rgba(185,198,218,.16);
+  --serif:"Times New Roman",Times,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy3);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:var(--gold2)}
+#webgl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.scrim{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,14,28,.86) 0%,rgba(5,14,28,.62) 45%,rgba(5,14,28,.25) 80%,rgba(5,14,28,.15)),linear-gradient(180deg,rgba(5,14,28,0) 65%,rgba(5,14,28,.7))}
+@media(max-width:760px){.scrim{background:rgba(5,14,28,.72)}}
+h1,h2,.lead,.hero p.sub,.kicker{text-shadow:0 2px 18px rgba(5,14,28,.95),0 0 2px rgba(5,14,28,.8)}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;color:#fff}
+h2{font-size:clamp(30px,4.4vw,50px);margin:10px 0 16px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.lead{color:var(--muted);font-size:18px;max-width:720px}
+section{padding:110px 0}
+.glass{background:linear-gradient(160deg,rgba(28,59,102,.55),rgba(8,22,41,.82));border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-</style>
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 10px 30px rgba(201,162,39,.35)}
+.btn.ghost{border:1.5px solid var(--gold);color:var(--gold2)}
+.grid{display:grid;gap:18px}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(34px)}
 
-<style>html{scroll-behavior:smooth}</style>
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+header.solid{background:rgba(5,14,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:20px}
+.brand img{height:38px;background:#fff;border-radius:8px;padding:3px}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:600}
+.nav nav a:hover{color:var(--gold2)}
+.nav nav a.btn{color:var(--navy);padding:10px 18px}
+@media(max-width:900px){.nav nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;color:var(--gold2);background:rgba(8,22,41,.6)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--down);box-shadow:0 0 0 0 rgba(226,101,90,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(226,101,90,0)}100%{box-shadow:0 0 0 0 rgba(226,101,90,0)}}
+.hero h1{font-size:clamp(42px,7.4vw,92px);margin:22px 0 18px;letter-spacing:-.01em}
+.hero h1 .g{background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(5,14,28,.9))}
+@keyframes shine{to{background-position:200% center}}
+.hero p.sub{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:660px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:rgba(8,22,41,.65);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chip b{color:var(--gold2)}
+.signal{position:absolute;right:4vw;bottom:13vh;padding:14px 20px;border-radius:14px;background:rgba(5,14,28,.7);border:1px solid var(--line);font-family:var(--serif);text-align:right}
+.signal .lab{font-size:12px;letter-spacing:2px;color:var(--muted);font-family:var(--sans);font-weight:700}
+.signal .val{font-size:44px;font-weight:800;transition:color .3s}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:2px;text-align:center}
+.scroll-hint span{display:block;width:2px;height:34px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.signal{display:none}}
+
+/* ticker */
+.ticker{position:relative;z-index:1;background:rgba(5,14,28,.9);border-top:1px solid rgba(201,162,39,.35);border-bottom:1px solid rgba(201,162,39,.35);overflow:hidden}
+.track{display:flex;gap:44px;white-space:nowrap;padding:14px 0;width:max-content;animation:tick 60s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stamp{font-size:12px;color:#8FA0BA;text-align:center;padding:6px 0 0}
+
+/* stats */
+.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{padding:26px 22px;text-align:left}
+.stat .n{font-family:var(--serif);font-size:54px;font-weight:800;color:var(--gold);line-height:1}
+.stat .l{color:var(--muted);margin-top:8px;font-size:15px}
+.bar{height:4px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,var(--up),var(--lup))}
+
+/* tilt cards */
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .3s}
+.tilt:hover{box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.markets{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.mk{padding:26px 22px;position:relative;overflow:hidden}
+.mk .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.mk h3{font-size:24px;margin-bottom:8px}
+.mk .row{font-size:14px;color:var(--muted);margin-top:6px}
+.mk .row b{color:#fff;font-weight:600}
+.mk::after{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--c),transparent 70%);opacity:.25}
+
+/* offers */
+.offers{grid-template-columns:1.2fr 1fr;align-items:center;gap:40px}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;margin-bottom:12px}
+.offer .v{font-family:var(--serif);font-size:24px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.offer.big{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,162,39,.22),rgba(8,22,41,.85) 65%)}
+.offer.big .v{font-size:34px}
+.small{font-size:12.5px;color:#8FA0BA;line-height:1.5}
+@media(max-width:860px){.offers{grid-template-columns:1fr}}
+
+/* roadmap */
+.road{position:relative;margin-top:40px}
+.road .rail{position:absolute;left:27px;top:0;bottom:0;width:4px;background:var(--mid);border-radius:4px}
+.road .fill{position:absolute;left:27px;top:0;width:4px;height:0;background:linear-gradient(var(--up),var(--gold),var(--down));border-radius:4px}
+.wk{position:relative;padding:0 0 34px 80px}
+.wk .node{position:absolute;left:12px;top:4px;width:34px;height:34px;border-radius:50%;background:var(--navy);border:4px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.wk .card{padding:22px 24px}
+.wk .days{color:var(--c);font-weight:800;font-size:13px;letter-spacing:1.5px}
+.wk h3{font-size:26px;margin:4px 0 8px}
+.wk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.wk li{font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:rgba(5,14,28,.5)}
+.wk li b{color:var(--gold2)}
+
+/* projects */
+.stairs{display:flex;align-items:flex-end;gap:10px;height:360px;margin-top:40px;overflow-x:auto;padding-bottom:6px}
+.step{flex:1 0 92px;border-radius:12px 12px 4px 4px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,transparent),rgba(8,22,41,.85));padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-start;transform-origin:bottom;position:relative}
+.step .p{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--c)}
+.step .t{font-size:12.5px;font-weight:600;line-height:1.3;margin-top:4px}
+.step .k{position:absolute;bottom:10px;left:10px;right:10px;font-size:11px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* concepts */
+.concepts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cc{padding:24px;border-top:4px solid var(--c)}
+.cc h3{font-size:23px;margin-bottom:10px;color:var(--c)}
+.cc p{font-size:14.5px;color:var(--muted)}
+.lib{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.lib span{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(8,22,41,.7);transition:all .2s}
+.lib span:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-2px)}
+.lib span em{font-style:normal;color:var(--c);font-weight:700;margin-right:4px}
+
+/* schedule */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold2);font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
+tr.hl td{color:#fff;font-weight:700;background:rgba(201,162,39,.12)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.flow{list-style:none;counter-reset:f}
+.flow li{position:relative;padding:14px 16px 14px 56px;margin-bottom:10px}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--up);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:14px}
+.flow b{color:#fff}
+
+/* video */
+.vid{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.5);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* lead */
+.lead-card{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:30px}
+.emb{width:140px;height:140px;border-radius:50%;background:#fff;display:grid;place-items:center;border:4px solid var(--gold);box-shadow:0 0 0 10px rgba(201,162,39,.15)}
+.emb img{width:104px}
+@media(max-width:640px){.lead-card{grid-template-columns:1fr;text-align:center}.emb{margin:0 auto}}
+
+/* pricing */
+.price{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pc{padding:30px;text-align:center}
+.pc .who{font-size:13px;letter-spacing:2px;color:var(--gold2);font-weight:700}
+.pc .amt{font-family:var(--serif);font-size:56px;font-weight:800;color:#fff;margin:6px 0}
+.pc.in{border-color:var(--up)} .pc.int{border-color:var(--down)}
+.inc{list-style:none;margin-top:12px;text-align:left;display:inline-block}
+.inc li{padding:4px 0 4px 26px;position:relative;color:var(--muted);font-size:15px}
+.inc li::before{content:"▲";position:absolute;left:0;color:var(--up);font-size:12px;top:7px}
+footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;text-align:center;color:#8FA0BA;font-size:13px}
+.no-webgl #webgl{display:none}
+.no-webgl body{background:radial-gradient(ellipse at 70% 20%,#1C3B66,#050E1C 70%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>if(window.gsap)document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="scrim"></div>
 
-<div style="font-family: 'Times New Roman', Times, serif; color: #E8EDF5; background: #081629; width: 100%; overflow: hidden">
-
-<!-- HERO -->
-<header style="position: relative; background: radial-gradient(1200px 600px at 85% 10%, #1C3B66 0%, #0B1F3A 55%, #081629 100%); padding: 28px 24px 0">
-<div style="max-width: 1200px; margin: 0 auto">
-<nav style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="background: #FFFFFF; border-radius: 12px; padding: 6px 12px; display: flex; align-items: center; box-shadow: 0 0 0 2px rgba(201,162,39,.6)"><img src="logo.png" alt="AlgoProfessor" style="height: 52px; width: auto; display: block"></div>
-<div style="font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: 15px; color: #C9A227; letter-spacing: .4px">AI R&amp;D Solutions</div>
-</div>
-<a class="btn" href="mailto:ceo@algoprofessor.com?subject=30-Day%20Algo%20Trading%20Programme" style="text-decoration: none; border: 1px solid #C9A227; color: #F4DC8C; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 14px">Enquire now</a>
-</nav>
-
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 72px 0 56px">
-<div style="flex: 1 1 520px; min-width: 0">
-<div class="rise" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 16px; font-size: 13px; color: #F4DC8C; font-weight: 600; letter-spacing: .6px">
-<span style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; animation: pulse 1.8s ease-in-out infinite"></span>
-JANUARY 2027 COHORT · ONLINE · DAILY 5:30 AM &amp; 8:00 PM IST
-</div>
-<h1 class="rise" style="animation-delay: .1s; font-family: 'Times New Roman', Times, serif; font-weight: 800; font-size: clamp(40px, 6vw, 72px); line-height: 1.04; margin: 24px 0 20px; letter-spacing: -1.5px; color: #FFFFFF">Build trading algorithms that go <span style="background: linear-gradient(90deg, #C9A227, #F4DC8C, #C9A227); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite">live in 30 days.</span></h1>
-<p class="rise" style="animation-delay: .2s; font-size: 19px; line-height: 1.6; color: #B9C6DA; margin: 0 0 32px; max-width: 560px">A 30-day multi-asset algorithmic trading programme, from foundation to live deployment, across equity, options, currency, metals and crypto in Indian and international markets.</p>
-<div class="rise" style="animation-delay: .3s; display: flex; flex-wrap: wrap; gap: 14px">
-<a class="btn" href="mailto:ceo@algoprofessor.com?subject=Apply%20-%2030-Day%20Algo%20Trading%20Programme" style="text-decoration: none; background: #C9A227; color: #0B1F3A; padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 16px">Apply for the cohort</a>
-<a class="btn" href="#syllabus" style="text-decoration: none; border: 1px solid rgba(232,237,245,.35); color: #FFFFFF; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 16px">See the 30-day plan</a>
-</div>
-</div>
-
-<div class="rise" style="animation-delay: .35s; flex: 1 1 420px; min-width: 0; background: rgba(11,31,58,.7); border: 1px solid rgba(201,162,39,.3); border-radius: 20px; padding: 24px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B9C6DA">strategy.backtest()</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3DDC97">● LIVE PAPER</span>
-</div>
-<svg viewBox="0 0 460 260" style="width: 100%; height: auto; display: block" aria-hidden="true">
-<g stroke="rgba(185,198,218,.12)" stroke-width="1"><line x1="0" y1="52" x2="460" y2="52"/><line x1="0" y1="104" x2="460" y2="104"/><line x1="0" y1="156" x2="460" y2="156"/><line x1="0" y1="208" x2="460" y2="208"/></g>
-<g style="transform-box: fill-box">
-<rect x="20" y="150" width="14" height="50" rx="2" fill="#E2655A" style="transform-origin: 27px 200px; animation: grow .5s .2s both"/>
-<rect x="48" y="140" width="14" height="40" rx="2" fill="#3DDC97" style="transform-origin: 55px 180px; animation: grow .5s .3s both"/>
-<rect x="76" y="120" width="14" height="44" rx="2" fill="#3DDC97" style="transform-origin: 83px 164px; animation: grow .5s .4s both"/>
-<rect x="104" y="126" width="14" height="30" rx="2" fill="#E2655A" style="transform-origin: 111px 156px; animation: grow .5s .5s both"/>
-<rect x="132" y="104" width="14" height="46" rx="2" fill="#3DDC97" style="transform-origin: 139px 150px; animation: grow .5s .6s both"/>
-<rect x="160" y="96" width="14" height="34" rx="2" fill="#3DDC97" style="transform-origin: 167px 130px; animation: grow .5s .7s both"/>
-<rect x="188" y="100" width="14" height="28" rx="2" fill="#E2655A" style="transform-origin: 195px 128px; animation: grow .5s .8s both"/>
-<rect x="216" y="84" width="14" height="40" rx="2" fill="#3DDC97" style="transform-origin: 223px 124px; animation: grow .5s .9s both"/>
-<rect x="244" y="70" width="14" height="38" rx="2" fill="#3DDC97" style="transform-origin: 251px 108px; animation: grow .5s 1s both"/>
-<rect x="272" y="78" width="14" height="26" rx="2" fill="#E2655A" style="transform-origin: 279px 104px; animation: grow .5s 1.1s both"/>
-<rect x="300" y="60" width="14" height="40" rx="2" fill="#3DDC97" style="transform-origin: 307px 100px; animation: grow .5s 1.2s both"/>
-<rect x="328" y="48" width="14" height="36" rx="2" fill="#3DDC97" style="transform-origin: 335px 84px; animation: grow .5s 1.3s both"/>
-<rect x="356" y="54" width="14" height="24" rx="2" fill="#E2655A" style="transform-origin: 363px 78px; animation: grow .5s 1.4s both"/>
-<rect x="384" y="36" width="14" height="38" rx="2" fill="#3DDC97" style="transform-origin: 391px 74px; animation: grow .5s 1.5s both"/>
-<rect x="412" y="26" width="14" height="32" rx="2" fill="#3DDC97" style="transform-origin: 419px 58px; animation: grow .5s 1.6s both"/>
-</g>
-<polyline points="27,190 55,168 83,150 111,146 139,128 167,116 195,118 223,104 251,90 279,92 307,80 335,66 363,68 391,54 419,42" fill="none" stroke="#C9A227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 1400; animation: draw 3s .4s ease-out both"/>
-<circle cx="419" cy="42" r="6" fill="#F4DC8C" style="transform-origin: 419px 42px; animation: pulse 1.6s 3s ease-in-out infinite"/>
-</svg>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px">
-<span style="font-size: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Signal</span>
-<span style="font-size: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Backtest</span>
-<span style="font-size: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Risk engine</span>
-<span style="font-size: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Paper</span>
-<span style="font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #C9A227; color: #0B1F3A; font-weight: 700">Live</span>
-</div>
-</div>
-</div>
-</div>
-
-<!-- TICKER -->
-<div style="border-top: 1px solid rgba(201,162,39,.35); border-bottom: 1px solid rgba(201,162,39,.35); background: #0B1F3A; overflow: hidden; margin: 0 -24px">
-<div style="display: flex; width: max-content; gap: 48px; padding: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #B9C6DA; white-space: nowrap; animation: marquee 38s linear infinite">
-<span>NIFTY 50 <b style="color:#C9A227">·</b> NSE</span><span>BANKNIFTY <b style="color:#C9A227">·</b> NSE F&amp;O</span><span>SENSEX <b style="color:#C9A227">·</b> BSE</span><span>USDINR <b style="color:#C9A227">·</b> NSE CDS</span><span>GOLD <b style="color:#C9A227">·</b> MCX</span><span>SILVER <b style="color:#C9A227">·</b> MCX</span><span>S&amp;P 500 <b style="color:#C9A227">·</b> NYSE</span><span>NASDAQ-100 <b style="color:#C9A227">·</b> NASDAQ</span><span>GOLD <b style="color:#C9A227">·</b> COMEX</span><span>EURUSD <b style="color:#C9A227">·</b> FX</span><span>BTC-PERP <b style="color:#C9A227">·</b> CRYPTO</span><span>ETH <b style="color:#C9A227">·</b> CRYPTO</span>
-<span>NIFTY 50 <b style="color:#C9A227">·</b> NSE</span><span>BANKNIFTY <b style="color:#C9A227">·</b> NSE F&amp;O</span><span>SENSEX <b style="color:#C9A227">·</b> BSE</span><span>USDINR <b style="color:#C9A227">·</b> NSE CDS</span><span>GOLD <b style="color:#C9A227">·</b> MCX</span><span>SILVER <b style="color:#C9A227">·</b> MCX</span><span>S&amp;P 500 <b style="color:#C9A227">·</b> NYSE</span><span>NASDAQ-100 <b style="color:#C9A227">·</b> NASDAQ</span><span>GOLD <b style="color:#C9A227">·</b> COMEX</span><span>EURUSD <b style="color:#C9A227">·</b> FX</span><span>BTC-PERP <b style="color:#C9A227">·</b> CRYPTO</span><span>ETH <b style="color:#C9A227">·</b> CRYPTO</span>
-</div>
-</div>
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="logo.png" alt="AlgoProfessor logo">AlgoProfessor</a>
+    <nav>
+      <a href="#markets">Markets</a><a href="#roadmap">30-day plan</a><a href="#projects">Projects</a>
+      <a href="#concepts">Concepts</a><a href="#careers">Careers</a><a href="#enrol" class="btn gold">Enrol</a>
+    </nav>
+  </div>
 </header>
 
-<!-- PROGRAMME VIDEO -->
-<section id="video" style="background: #081629; padding: 48px 24px 8px">
-<div style="max-width: 960px; margin: 0 auto; text-align: center">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">WATCH</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(28px, 4vw, 40px); margin: 10px 0 22px; color: #FFFFFF">The programme in a few minutes</h2>
-<div style="position: relative; padding-top: 56.25%; border-radius: 16px; overflow: hidden; border: 2px solid #C9A227; box-shadow: 0 24px 60px rgba(0,0,0,.35)">
-<iframe src="https://www.youtube-nocookie.com/embed/58JSy647tZg" title="AlgoProfessor programme video" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-</div>
-<p style="margin: 14px 0 0"><a href="https://www.youtube.com/watch?v=58JSy647tZg" style="color: #F4DC8C">Open on YouTube</a></p>
-</div>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>JANUARY 2027 COHORT · 30–40 SEATS · LIVE ONLINE</span>
+    <h1>30-Day Multi-Asset<br><span class="g">Algorithmic Trading</span></h1>
+    <p class="sub">From foundations to a strategy running live. Equity, options, currency, metals and crypto, in Indian and global markets, built on real market data, one GitHub commit a day.</p>
+    <div class="cta">
+      <a class="btn gold" href="#enrol">Apply for January 2027 →</a>
+      <a class="btn ghost" href="#roadmap">See the 30-day plan</a>
+    </div>
+    <div class="chips">
+      <span class="chip">🌅 <b>5:30–7:00 AM</b> IST</span>
+      <span class="chip">🌙 <b>8:00–9:00 PM</b> IST</span>
+      <span class="chip">🏆 Quant &amp; HFT career track · <b>since 2018</b></span>
+    </div>
+  </div>
+  <div class="signal" aria-live="polite"><div class="lab">LIVE DEMO SIGNAL</div><div class="val" id="sig" style="color:var(--gold2)">HOLD</div></div>
+  <div class="scroll-hint">SCROLL<span></span></div>
 </section>
 
-<!-- LIVE MARKET SNAPSHOT -->
-<section id="market" style="background: #081629; padding: 18px 24px 0">
-<div style="max-width: 1200px; margin: 0 auto; border: 1px solid rgba(201,162,39,.4); border-radius: 14px; overflow: hidden; background: #0B1F3A">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid rgba(201,162,39,.3)">
-<span style="font-weight: 700; letter-spacing: 2px; color: #C9A227; font-size: 13px"><span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #2BB673; margin-right: 8px; animation: pulse 1.6s ease-in-out infinite"></span>MARKET SNAPSHOT</span>
-<span id="mkt-stamp" style="color: #8FA0BA; font-size: 13px">Loading real market data…</span>
+<!-- TICKER -->
+<div class="ticker" aria-label="Delayed market quotes">
+  <div class="track" id="mkt-track"><span style="color:#8FA0BA">Loading markets…</span></div>
 </div>
-<div style="overflow: hidden; white-space: nowrap"><div id="mkt-track" style="display: inline-flex; gap: 44px; padding: 14px 0; animation: marquee 60s linear infinite"></div></div>
-</div>
-<p style="max-width: 1200px; margin: 8px auto 0; font-size: 12px; color: #8FA0BA">Delayed quotes (Yahoo Finance), refreshed every 15 minutes. Information only, not investment advice.</p>
-</section>
-<script>
-(function () {
-  var URL = "https://raw.githubusercontent.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/market-data/market.json";
-  function item(q) {
-    var up = q.change_pct >= 0, c = up ? "#2BB673" : "#E2655A";
-    var price = q.last.toLocaleString("en-IN", {minimumFractionDigits: q.decimals, maximumFractionDigits: q.decimals});
-    return '<span style="font-size:16px"><b style="color:#fff">' + q.name + '</b> <span style="color:#F4DC8C">' + price +
-      '</span> <b style="color:' + c + '">' + (up ? "▲ +" : "▼ ") + q.change_pct.toFixed(2) + '%</b></span>';
-  }
-  function load() {
-    fetch(URL + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var html = d.quotes.map(item).join("");
-      document.getElementById("mkt-track").innerHTML = html + html;
-      document.getElementById("mkt-stamp").textContent = "Updated " + d.updated_ist + " · delayed · source: Yahoo Finance";
-    }).catch(function () {
-      document.getElementById("mkt-stamp").textContent = "Market data unavailable right now";
-    });
-  }
-  load();
-  setInterval(load, 5 * 60 * 1000);
-})();
-</script>
+<p class="stamp" id="mkt-stamp" style="position:relative;z-index:1;background:rgba(5,14,28,.9);padding-bottom:8px">Delayed quotes (Yahoo Finance), refreshed every 15 minutes. Information only, not investment advice.</p>
 
 <!-- STATS -->
-<section style="padding: 56px 24px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px">
-<div class="card rise" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 24px; animation-delay: .1s"><div style="font-family: 'Times New Roman', Times, serif; font-size: 44px; font-weight: 800; color: #C9A227">30</div><div style="color: #B9C6DA; font-size: 15px">days, 2.5 hours daily</div></div>
-<div class="card rise" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 24px; animation-delay: .2s"><div style="font-family: 'Times New Roman', Times, serif; font-size: 44px; font-weight: 800; color: #C9A227">75</div><div style="color: #B9C6DA; font-size: 15px">live contact hours</div></div>
-<div class="card rise" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 24px; animation-delay: .3s"><div style="font-family: 'Times New Roman', Times, serif; font-size: 44px; font-weight: 800; color: #C9A227">5</div><div style="color: #B9C6DA; font-size: 15px">asset classes, India + global</div></div>
-<div class="card rise" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 24px; animation-delay: .4s"><div style="font-family: 'Times New Roman', Times, serif; font-size: 44px; font-weight: 800; color: #C9A227">10</div><div style="color: #B9C6DA; font-size: 15px">projects, foundation to live</div></div>
-</div>
+<section style="padding-top:80px">
+  <div class="wrap">
+    <div class="grid stats">
+      <div class="glass stat reveal tilt"><div class="n" data-count="30">30</div><div class="l">days, 2.5 live hours daily</div><div class="bar"></div></div>
+      <div class="glass stat reveal tilt"><div class="n" data-count="75">75</div><div class="l">live contact hours</div><div class="bar" style="background:linear-gradient(90deg,var(--down),var(--ldown))"></div></div>
+      <div class="glass stat reveal tilt"><div class="n" data-count="5">5</div><div class="l">asset classes, India + global</div><div class="bar" style="background:linear-gradient(90deg,var(--gold),var(--gold2))"></div></div>
+      <div class="glass stat reveal tilt"><div class="n" data-count="10">10</div><div class="l">projects, foundation to live</div><div class="bar"></div></div>
+      <div class="glass stat reveal tilt"><div class="n" data-count="39">39</div><div class="l">strategies in the library</div><div class="bar" style="background:linear-gradient(90deg,var(--down),var(--ldown))"></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- WHY NOW -->
-<section style="padding: 24px 24px 72px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 460px; min-width: 0">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">INSPIRED BY THE BEST</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 12px 0 16px; color: #FFFFFF">Built to the standard of top quant and HFT firms.</h2>
-<p style="color: #B9C6DA; font-size: 17px; line-height: 1.65; margin: 0 0 20px">Quant research and HFT firms led the December 2026 placement season at IIT Bombay and IIT Kharagpur. This course is designed around the skills such firms test: probability, statistics, markets, clean code and disciplined risk.</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">Jane Street</span><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">Hudson River Trading</span><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">Optiver</span><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">Quadeye</span><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">Graviton</span><span style="border: 1px solid rgba(201,162,39,.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #F4DC8C">NK Securities</span></div><div style="font-size: 12.5px; color: #8FA0BA; margin-top: 14px; line-height: 1.5">Firm names describe the industry benchmark only. AlgoProfessor is not affiliated with or endorsed by these firms.</div>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid #C9A227; border-radius: 14px; padding: 20px 22px; background: linear-gradient(160deg, rgba(201,162,39,.18), #0B1F3A 65%)"><span style="font-weight: 600">Hudson River Trading<br><span style="font-size: 13px; font-weight: 400; color: #B9C6DA">IIT Kharagpur student, Singapore office</span></span><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; font-size: 22px; color: #F4DC8C; white-space: nowrap">around ₹9 crore</span></div>
-<div class="card" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(185,198,218,.18); border-radius: 14px; padding: 18px 22px; background: #0B1F3A"><span style="font-weight: 600">NK Securities</span><span style="font-family: 'Times New Roman', Times, serif; font-weight: 700; color: #F4DC8C">about ₹2.6 crore</span></div>
-<div class="card" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(185,198,218,.18); border-radius: 14px; padding: 18px 22px; background: #0B1F3A"><span style="font-weight: 600">Quadeye</span><span style="font-family: 'Times New Roman', Times, serif; font-weight: 700; color: #F4DC8C">about ₹2.3 crore</span></div>
-<div class="card" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(185,198,218,.18); border-radius: 14px; padding: 18px 22px; background: #0B1F3A"><span style="font-weight: 600">Optiver</span><span style="font-family: 'Times New Roman', Times, serif; font-weight: 700; color: #F4DC8C">upward of ₹2 crore</span></div>
-<div style="font-size: 12.5px; color: #8FA0BA; line-height: 1.5">Reported annual packages, 2026–27 season. Hudson River Trading: NDTV and The Economic Times. Others: Business Today, 2 Dec 2026 (base pay ₹50–70 lakh). These are top offers for a few students; the course builds skills, not placement guarantees.</div>
-</div>
-</div>
+<section id="why">
+  <div class="wrap grid offers">
+    <div class="reveal">
+      <div class="kicker">Why now</div>
+      <h2>Quant and HFT firms set the top offers of 2026–27.</h2>
+      <p class="lead">Quant research and high-frequency trading firms led the December 2026 placement season at IIT Bombay and IIT Kharagpur. They test probability, statistics, market structure, clean code and disciplined risk. This programme is built around exactly those skills.</p>
+      <p class="small" style="margin-top:16px">Firm names describe the industry benchmark only. AlgoProfessor is not affiliated with or endorsed by these firms. No placement is guaranteed.</p>
+    </div>
+    <div class="reveal">
+      <div class="glass offer big tilt"><span><b>Hudson River Trading</b><br><span class="small">IIT Kharagpur student, Singapore office</span></span><span class="v">around ₹9 crore</span></div>
+      <div class="glass offer tilt"><span><b>NK Securities</b></span><span class="v">about ₹2.6 crore</span></div>
+      <div class="glass offer tilt"><span><b>Quadeye</b></span><span class="v">about ₹2.3 crore</span></div>
+      <p class="small">Reported annual offers, 2026–27. Sources:
+        <a href="https://www.ndtv.com/education/iit-kharagpur-placements-2026-27-student-gets-record-rs-9-crore-offer-from-us-quant-firm-12422302">NDTV</a>,
+        <a href="https://m.economictimes.com/news/india/9-cr-payday-at-iit-kharagpur-student-bags-record-annual-package-from-us-quant-firm/articleshow/136464687.cms">The Economic Times</a>,
+        <a href="https://www.businesstoday.in/education/story/iit-placements-students-get-crore-plus-packages-as-nk-securities-offers-rs2-6-crore-quadeye-rs2-3-crore-570812-2026-12-02">Business Today</a>.</p>
+    </div>
+  </div>
 </section>
 
 <!-- MARKETS -->
-<section style="padding: 72px 24px; background: #0B1F3A">
-<div style="max-width: 1200px; margin: 0 auto">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">FIVE MARKETS · TWO WORLDS</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); margin: 12px 0 36px; color: #FFFFFF">Trade India and the world, side by side.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div class="card" style="flex: 1 1 210px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 24px; background: #081629"><div style="font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px">Equity</div><div style="font-size: 12px; font-weight: 700; color: #C9A227; letter-spacing: 1px">INDIA</div><div style="font-size: 14.5px; color: #B9C6DA; margin: 4px 0 12px; line-height: 1.5">NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty</div><div style="font-size: 12px; font-weight: 700; color: #7FB2E5; letter-spacing: 1px">GLOBAL</div><div style="font-size: 14.5px; color: #B9C6DA; margin-top: 4px; line-height: 1.5">NYSE, NASDAQ, S&amp;P 500 ETFs</div></div>
-<div class="card" style="flex: 1 1 210px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 24px; background: #081629"><div style="font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px">Options &amp; F&amp;O</div><div style="font-size: 12px; font-weight: 700; color: #C9A227; letter-spacing: 1px">INDIA</div><div style="font-size: 14.5px; color: #B9C6DA; margin: 4px 0 12px; line-height: 1.5">NIFTY, BANKNIFTY, SENSEX, India VIX</div><div style="font-size: 12px; font-weight: 700; color: #7FB2E5; letter-spacing: 1px">GLOBAL</div><div style="font-size: 14.5px; color: #B9C6DA; margin-top: 4px; line-height: 1.5">SPX, SPY, QQQ, CME futures, VIX</div></div>
-<div class="card" style="flex: 1 1 210px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 24px; background: #081629"><div style="font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px">Currency</div><div style="font-size: 12px; font-weight: 700; color: #C9A227; letter-spacing: 1px">INDIA</div><div style="font-size: 14.5px; color: #B9C6DA; margin: 4px 0 12px; line-height: 1.5">USDINR, EURINR, GBPINR, JPYINR</div><div style="font-size: 12px; font-weight: 700; color: #7FB2E5; letter-spacing: 1px">GLOBAL</div><div style="font-size: 14.5px; color: #B9C6DA; margin-top: 4px; line-height: 1.5">EURUSD, USDJPY, DXY, CME FX</div></div>
-<div class="card" style="flex: 1 1 210px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 24px; background: #081629"><div style="font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px">Metals</div><div style="font-size: 12px; font-weight: 700; color: #C9A227; letter-spacing: 1px">INDIA</div><div style="font-size: 14.5px; color: #B9C6DA; margin: 4px 0 12px; line-height: 1.5">MCX Gold, Silver, Copper</div><div style="font-size: 12px; font-weight: 700; color: #7FB2E5; letter-spacing: 1px">GLOBAL</div><div style="font-size: 14.5px; color: #B9C6DA; margin-top: 4px; line-height: 1.5">COMEX, LME, MCX–COMEX spread</div></div>
-<div class="card" style="flex: 1 1 210px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 24px; background: #081629"><div style="font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 14px">Crypto</div><div style="font-size: 12px; font-weight: 700; color: #C9A227; letter-spacing: 1px">INDIA</div><div style="font-size: 14.5px; color: #B9C6DA; margin: 4px 0 12px; line-height: 1.5">FIU-registered exchanges, tax rules</div><div style="font-size: 12px; font-weight: 700; color: #7FB2E5; letter-spacing: 1px">GLOBAL</div><div style="font-size: 14.5px; color: #B9C6DA; margin-top: 4px; line-height: 1.5">BTC/ETH spot, perpetuals, testnets</div></div>
-</div>
-</div>
+<section id="markets">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Five markets, two worlds</div><h2>Trade what the world trades.</h2>
+      <p class="lead">Every asset class is taught side by side for India and global markets, with live instrument data from day one.</p></div>
+    <div class="grid markets" style="margin-top:34px">
+      <div class="glass mk reveal tilt" style="--c:var(--up)"><div class="ic" style="background:rgba(43,182,115,.18)"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="12" width="5" height="12" fill="#2BB673"/><rect x="12.5" y="6" width="5" height="18" fill="#2BB673"/><rect x="21" y="9" width="5" height="10" fill="#E2655A"/></svg></div>
+        <h3>Equity</h3><div class="row"><b>India:</b> NSE / BSE cash, NIFTY 500, ETFs</div><div class="row"><b>Global:</b> NYSE, NASDAQ, S&amp;P 500</div></div>
+      <div class="glass mk reveal tilt" style="--c:var(--down)"><div class="ic" style="background:rgba(226,101,90,.18)"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 22 L12 22 L20 8 L27 8" stroke="#E2655A" stroke-width="2.6" fill="none"/><path d="M3 8 L10 8 L18 22 L27 22" stroke="#F4DC8C" stroke-width="2" fill="none" stroke-dasharray="3 2"/></svg></div>
+        <h3>Options &amp; futures</h3><div class="row"><b>India:</b> NIFTY, BANKNIFTY, SENSEX, India VIX</div><div class="row"><b>Global:</b> SPX, SPY, QQQ, CME, CBOE VIX</div></div>
+      <div class="glass mk reveal tilt" style="--c:var(--gold)"><div class="ic" style="background:rgba(201,162,39,.18)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" stroke="#C9A227" stroke-width="2.4" fill="none"/><text x="15" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#F4DC8C">₹$</text></svg></div>
+        <h3>Currency</h3><div class="row"><b>India:</b> USDINR, EURINR, GBPINR, JPYINR</div><div class="row"><b>Global:</b> EURUSD, USDJPY, DXY</div></div>
+      <div class="glass mk reveal tilt" style="--c:var(--lup)"><div class="ic" style="background:rgba(126,217,168,.18)"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 22 L9 12 L21 12 L25 22 Z" fill="#C9A227"/><path d="M9 12 L12 6 L18 6 L21 12 Z" fill="#F4DC8C"/></svg></div>
+        <h3>Metals</h3><div class="row"><b>India:</b> MCX Gold, Silver, Copper</div><div class="row"><b>Global:</b> COMEX, LME</div></div>
+      <div class="glass mk reveal tilt" style="--c:var(--ldown)"><div class="ic" style="background:rgba(240,138,128,.18)"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="#C9A227"/><text x="15" y="20.5" text-anchor="middle" font-size="15" font-weight="800" fill="#0B1F3A">₿</text></svg></div>
+        <h3>Crypto</h3><div class="row"><b>India:</b> FIU-registered exchanges, tax rules</div><div class="row"><b>Global:</b> BTC, ETH spot, perpetuals</div></div>
+    </div>
+  </div>
 </section>
 
-<!-- JOURNEY -->
-<section id="syllabus" style="padding: 80px 24px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">THE 30-DAY JOURNEY</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); margin: 12px 0 12px; color: #FFFFFF">Five weeks. One live strategy.</h2>
-<div style="height: 4px; background: rgba(185,198,218,.15); border-radius: 4px; margin: 28px 0 32px; overflow: hidden"><div style="height: 100%; background: linear-gradient(90deg, #1C3B66, #C9A227); transform-origin: left; animation: fill 2.4s .3s cubic-bezier(.2,.7,.2,1) both"></div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div class="card" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="font-family: 'JetBrains Mono', monospace; color: #C9A227; font-size: 13px">DAYS 1–7</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; margin: 8px 0 10px; color: #FFFFFF">Foundations</div><div style="font-size: 14px; color: #B9C6DA; line-height: 1.55">Global market map, contract specs, SEBI and RBI rules, broker and data APIs, market data engineering, risk metrics.</div></div>
-<div class="card" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="font-family: 'JetBrains Mono', monospace; color: #C9A227; font-size: 13px">DAYS 8–14</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; margin: 8px 0 10px; color: #FFFFFF">Strategy &amp; backtesting</div><div style="font-size: 14px; color: #B9C6DA; line-height: 1.55">Indicators, momentum, mean reversion, intraday ORB/VWAP, event-driven backtester, real costs, walk-forward tests.</div></div>
-<div class="card" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="font-family: 'JetBrains Mono', monospace; color: #C9A227; font-size: 13px">DAYS 15–21</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; margin: 8px 0 10px; color: #FFFFFF">Options, FX &amp; metals</div><div style="font-size: 14px; color: #B9C6DA; line-height: 1.55">Greeks and IV, option selling and spreads, event trades, futures basis, USDINR systems, MCX vs. COMEX.</div></div>
-<div class="card" style="flex: 1 1 200px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="font-family: 'JetBrains Mono', monospace; color: #C9A227; font-size: 13px">DAYS 22–26</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; margin: 8px 0 10px; color: #FFFFFF">Crypto, ML &amp; risk</div><div style="font-size: 14px; color: #B9C6DA; line-height: 1.55">Funding-rate and basis trades, pairs and stat-arb, ML signals, multi-asset risk engine, execution.</div></div>
-<div class="card" style="flex: 1 1 200px; border: 1px solid #C9A227; border-radius: 18px; padding: 22px; background: linear-gradient(160deg, rgba(201,162,39,.16), #0B1F3A 60%)"><div style="font-family: 'JetBrains Mono', monospace; color: #F4DC8C; font-size: 13px">DAYS 27–30</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; margin: 8px 0 10px; color: #FFFFFF">Go live</div><div style="font-size: 14px; color: #B9C6DA; line-height: 1.55">Production stack, paper to small live capital, monitoring and post-trade review, demo day.</div></div>
-</div>
-</div>
-</section>
-
-<!-- CONCEPTS -->
-<section style="padding: 80px 24px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">COMPLETE CONCEPT COVERAGE</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); margin: 12px 0 12px; color: #FFFFFF">Statistics, ML, deep learning and RL, for trading.</h2>
-<p style="color: #B9C6DA; font-size: 17px; line-height: 1.6; margin: 0 0 32px; max-width: 760px">Every concept is taught on real market data, and every model must beat a simple baseline out-of-sample after costs.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px"><div class="card" style="flex: 1 1 250px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; color: #FFFFFF">Statistics</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C9A227">DAYS 1–23</div></div><ul style="margin: 12px 0 0; padding-left: 18px; color: #B9C6DA; font-size: 14px; line-height: 1.6"><li>Returns, fat tails, skew, kurtosis</li><li>Volatility, VaR, Expected Shortfall, drawdown</li><li>Hypothesis tests, bootstrap, deflated Sharpe</li><li>Regression, CAPM and factor models, PCA</li><li>Stationarity, ARIMA, GARCH</li><li>Cointegration, Ornstein–Uhlenbeck, Kalman filter, HMM regimes</li></ul></div><div class="card" style="flex: 1 1 250px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; color: #FFFFFF">Machine learning</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C9A227">DAYS 14–24</div></div><ul style="margin: 12px 0 0; padding-left: 18px; color: #B9C6DA; font-size: 14px; line-height: 1.6"><li>Triple-barrier labels, meta-labelling</li><li>Lasso, ridge, logistic regression</li><li>Random forest, XGBoost, LightGBM</li><li>Clustering for regimes</li><li>Purged walk-forward cross-validation</li><li>SHAP, FinBERT and LLM news signals</li></ul></div><div class="card" style="flex: 1 1 250px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; color: #FFFFFF">Deep learning</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C9A227">DAYS 24–26</div></div><ul style="margin: 12px 0 0; padding-left: 18px; color: #B9C6DA; font-size: 14px; line-height: 1.6"><li>PyTorch, MLPs for tabular signals</li><li>1D CNN, LSTM, GRU, TCN</li><li>Transformers: TFT, PatchTST</li><li>Autoencoders for anomalies</li><li>DeepLOB on order books</li><li>Volatility forecasting</li></ul></div><div class="card" style="flex: 1 1 250px; border: 1px solid rgba(185,198,218,.18); border-radius: 18px; padding: 22px; background: #0B1F3A"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><div style="font-family: 'Times New Roman', Times, serif; font-size: 19px; font-weight: 700; color: #FFFFFF">Reinforcement learning</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C9A227">DAYS 25–28</div></div><ul style="margin: 12px 0 0; padding-left: 18px; color: #B9C6DA; font-size: 14px; line-height: 1.6"><li>MDPs with risk-adjusted rewards</li><li>Gymnasium trading environments</li><li>DQN, PPO, A2C, SAC</li><li>RL execution vs Almgren–Chriss</li><li>RL market making vs Avellaneda–Stoikov</li><li>FinRL, Stable-Baselines3, sim-to-real gap</li></ul></div></div>
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px; margin-top: 64px">STRATEGY LIBRARY</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(26px, 3.4vw, 38px); margin: 12px 0 12px; color: #FFFFFF">The most-used trading strategies, built and tested.</h2>
-<p style="color: #B9C6DA; font-size: 16px; line-height: 1.6; margin: 0 0 28px; max-width: 760px">Coded, backtested on real data with full costs, and stress-tested. Many do not survive costs; learning why is part of the course.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 24px 32px"><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Trend & momentum</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">MA crossover</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Donchian breakout</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Time-series momentum</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Cross-sectional momentum</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">SuperTrend</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Mean reversion</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">RSI(2) / Bollinger</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Gap fade</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">VWAP reversion</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Z-score bands</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Statistical arbitrage</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Pairs trading</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Kalman pairs</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">PCA stat-arb</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">ETF vs basket</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Arbitrage & relative value</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Cash–futures basis</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Calendar spreads</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">MCX vs COMEX</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Crypto cash-and-carry</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Options & volatility</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Straddle / strangle</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Iron condor</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Calendar spreads</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Volatility risk premium</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Gamma scalping</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Skew & dispersion</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Intraday & microstructure</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Opening-range breakout</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Order-book imbalance</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Market making</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">TWAP / VWAP execution</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Factor & portfolio</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Value, quality, low-vol</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">FX carry</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Risk parity</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Volatility targeting</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">Event-driven & seasonal</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Earnings drift</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">RBI / FOMC events</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Index rebalancing</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Expiry effects</span></div></div><div style="flex: 1 1 340px; min-width: 0; border-top: 1px solid rgba(201,162,39,.35); padding-top: 14px"><div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 10px">AI-driven</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">Gradient-boosting signals</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">LSTM / transformer forecasts</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">RL execution agents</span><span style="font-size: 13px; padding: 6px 11px; border-radius: 8px; background: rgba(201,162,39,.12); color: #F4DC8C">LLM news sentiment</span></div></div></div>
-</div>
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">The 30-day plan</div><h2>Five weeks. One live strategy.</h2>
+      <p class="lead">Each day: concept in the morning, build with real data during the day, review in the evening, push to GitHub by 11:59 PM.</p></div>
+    <div class="road" id="road">
+      <div class="rail"></div><div class="fill" id="roadfill"></div>
+      <div class="wk reveal" style="--c:var(--lup)"><div class="node">1</div><div class="glass card"><div class="days">DAYS 1–7</div><h3>Foundations</h3>
+        <ul><li>Global market clock</li><li>Contract specs</li><li>SEBI, RBI LRS, crypto tax</li><li>Broker &amp; exchange APIs</li><li><b>P1</b> data pipeline</li><li>Sharpe, Sortino, drawdown</li><li>Release v0.1</li></ul></div></div>
+      <div class="wk reveal" style="--c:var(--up)"><div class="node">2</div><div class="glass card"><div class="days">DAYS 8–14</div><h3>Strategy design &amp; backtesting</h3>
+        <ul><li><b>P2</b> momentum, India vs US</li><li>Mean reversion</li><li><b>P3</b> ORB &amp; VWAP</li><li><b>P4</b> event-driven backtester</li><li>Full Indian cost stack</li><li>Walk-forward, Monte Carlo</li><li>Release v0.2</li></ul></div></div>
+      <div class="wk reveal" style="--c:var(--gold)"><div class="node">3</div><div class="glass card"><div class="days">DAYS 15–21</div><h3>Options, currency &amp; metals</h3>
+        <ul><li><b>P5</b> NIFTY &amp; SPX options</li><li>Greeks, IV smile</li><li>Spreads &amp; event trades</li><li>Futures basis</li><li><b>P6</b> USDINR system</li><li><b>P7</b> MCX vs COMEX</li></ul></div></div>
+      <div class="wk reveal" style="--c:var(--ldown)"><div class="node">4</div><div class="glass card"><div class="days">DAYS 22–26</div><h3>Crypto, AI &amp; risk</h3>
+        <ul><li><b>P8</b> crypto funding bot</li><li>Pairs &amp; stat-arb</li><li>ML, DL, RL signals</li><li><b>P9</b> risk engine &amp; kill switch</li><li>Execution &amp; slippage</li></ul></div></div>
+      <div class="wk reveal" style="--c:var(--down)"><div class="node">5</div><div class="glass card"><div class="days">DAYS 27–30</div><h3>Go live</h3>
+        <ul><li><b>P10</b> production stack</li><li>Paper → live, smallest size</li><li>Monitoring &amp; reconciliation</li><li>Demo day, v1.0, certificate</li></ul></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- PROJECTS -->
-<section style="padding: 80px 24px; background: #0B1F3A">
-<div style="max-width: 1200px; margin: 0 auto">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">10 PROJECTS</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); margin: 12px 0 36px; color: #FFFFFF">From your first data pipeline to a live strategy.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P1</span><span style="font-size: 11.5px; color: #8FD3B8; font-weight: 600">FOUNDATION</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Multi-market data pipeline</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">NSE, MCX, currency, US and crypto data, cleaned and stored.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P2</span><span style="font-size: 11.5px; color: #8FD3B8; font-weight: 600">FOUNDATION</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Momentum: India vs. US</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">NIFTY 500 vs. S&amp;P 500 momentum portfolio.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P3</span><span style="font-size: 11.5px; color: #7FB2E5; font-weight: 600">INTERMEDIATE</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Intraday ORB/VWAP system</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">NIFTY futures with the full Indian cost model.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P4</span><span style="font-size: 11.5px; color: #7FB2E5; font-weight: 600">INTERMEDIATE</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Event-driven backtester</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">Walk-forward and Monte Carlo testing engine.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P5</span><span style="font-size: 11.5px; color: #7FB2E5; font-weight: 600">INTERMEDIATE</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Index options system</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">NIFTY/BANKNIFTY with Greeks-based adjustments.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P6</span><span style="font-size: 11.5px; color: #E3C15A; font-weight: 600">ADVANCED</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Currency system</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">USDINR range and carry, benchmarked on EURUSD.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P7</span><span style="font-size: 11.5px; color: #E3C15A; font-weight: 600">ADVANCED</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Metals system</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">MCX gold trend + MCX vs. COMEX spread monitor.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P8</span><span style="font-size: 11.5px; color: #E3C15A; font-weight: 600">ADVANCED</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Crypto funding/basis bot</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">BTC perpetual strategy on exchange testnet.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid rgba(185,198,218,.18); border-radius: 16px; padding: 20px; background: #081629"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #C9A227">P9</span><span style="font-size: 11.5px; color: #E3C15A; font-weight: 600">ADVANCED</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Multi-asset risk engine</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">Volatility targeting, loss limits, kill switch.</div></div>
-<div class="card" style="flex: 1 1 220px; border: 1px solid #C9A227; border-radius: 16px; padding: 20px; background: linear-gradient(160deg, rgba(201,162,39,.2), #081629 70%)"><div style="display: flex; justify-content: space-between"><span style="font-family: 'Times New Roman', Times, serif; font-weight: 800; color: #F4DC8C">P10</span><span style="font-size: 11.5px; color: #0B1F3A; background: #C9A227; padding: 2px 8px; border-radius: 6px; font-weight: 700">LIVE</span></div><div style="font-weight: 600; margin: 10px 0 6px; color: #FFFFFF">Live trading capstone</div><div style="font-size: 13.5px; color: #B9C6DA; line-height: 1.5">Paper first, then small live capital, 2-week live report.</div></div>
-</div>
-</div>
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Ten projects</div><h2>Climb from data pipeline to live trading.</h2></div>
+    <div class="stairs" id="stairs">
+      <div class="step" style="--c:#2BB673;height:28%"><div class="p">P1</div><div class="t">Data pipeline</div><div class="k">Parquet · DuckDB</div></div>
+      <div class="step" style="--c:#2BB673;height:35%"><div class="p">P2</div><div class="t">Momentum, IN vs US</div><div class="k">NIFTY 500 · S&amp;P</div></div>
+      <div class="step" style="--c:#7ED9A8;height:42%"><div class="p">P3</div><div class="t">Intraday ORB / VWAP</div><div class="k">1-min bars</div></div>
+      <div class="step" style="--c:#7ED9A8;height:49%"><div class="p">P4</div><div class="t">Backtester</div><div class="k">real costs</div></div>
+      <div class="step" style="--c:#7ED9A8;height:56%"><div class="p">P5</div><div class="t">Index options</div><div class="k">Greeks · IV</div></div>
+      <div class="step" style="--c:#C9A227;height:63%"><div class="p">P6</div><div class="t">Currency</div><div class="k">USDINR</div></div>
+      <div class="step" style="--c:#C9A227;height:70%"><div class="p">P7</div><div class="t">Metals</div><div class="k">MCX vs COMEX</div></div>
+      <div class="step" style="--c:#C9A227;height:77%"><div class="p">P8</div><div class="t">Crypto bot</div><div class="k">funding rates</div></div>
+      <div class="step" style="--c:#C9A227;height:86%"><div class="p">P9</div><div class="t">Risk engine</div><div class="k">kill switch</div></div>
+      <div class="step" style="--c:#E2655A;height:100%"><div class="p">P10</div><div class="t">LIVE capstone</div><div class="k">paper → live</div></div>
+    </div>
+    <div class="legend"><span><i style="background:#2BB673"></i>Foundation</span><span><i style="background:#7ED9A8"></i>Intermediate</span><span><i style="background:#C9A227"></i>Advanced</span><span><i style="background:#E2655A"></i>Live</span></div>
+  </div>
 </section>
 
-<!-- TOOLS + FACULTY -->
-<section style="padding: 80px 24px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 460px; min-width: 0; border: 1px solid rgba(185,198,218,.18); border-radius: 20px; padding: 32px; background: #0B1F3A">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">YOU WILL WORK WITH</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">
-<span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">Python</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">pandas</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">vectorbt / backtrader</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">DuckDB</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">Kite · Upstox · Dhan APIs</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">Interactive Brokers API</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">ccxt</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">Tradetron</span><span style="border: 1px solid rgba(185,198,218,.25); border-radius: 999px; padding: 8px 14px; font-size: 14px">Docker</span>
-</div>
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px; margin-top: 32px">WHO SHOULD JOIN</div>
-<p style="color: #B9C6DA; font-size: 15.5px; line-height: 1.6; margin: 12px 0 0">B.Tech, M.Tech and M.Sc students in CSE, AI &amp; DS, ECE and Maths, and working engineers. You need basic Python and school-level statistics; a trading account is needed only for the live phase.</p>
-</div>
-<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #C9A227; border-radius: 20px; padding: 32px; background: linear-gradient(160deg, rgba(201,162,39,.14), #0B1F3A 55%)">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">PROGRAMME LEAD</div>
-<div style="font-family: 'Times New Roman', Times, serif; font-size: 24px; font-weight: 700; color: #FFFFFF; margin: 14px 0 6px">Dr S Satyanarayana</div>
-<div style="color: #F4DC8C; font-size: 15px; font-weight: 600">Ph.D., PDF(AI), FARSC</div>
-<p style="color: #B9C6DA; font-size: 15px; line-height: 1.6; margin: 16px 0 0">Founder &amp; CEO and Agentic AI Scientist, AlgoProfessor. International Postdoctoral Research Co-Supervisor at NYUST (YunTech) and NKUST, Taiwan. Creator of AlgoLang.</p>
-<div style="font-family: 'Times New Roman', Times, serif; font-size: 18px; font-weight: 700; color: #F4DC8C; margin-top: 22px">Teaching live algo trading since 2018</div><ul style="margin: 12px 0 0; padding-left: 20px; color: #B9C6DA; font-size: 15px; line-height: 1.6"><li>AlgoProfessor has run live algorithmic trading courses since 2018, for learners across India and around the world.</li><li>A pioneer of live, hands-on algo trading training in India: real markets, real data, real code.</li><li>Published research on algorithmic trading strategies in peer-reviewed journals.</li></ul>
-</div>
-</div>
+<!-- CONCEPTS -->
+<section id="concepts">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Complete concept coverage</div><h2>Statistics, ML, DL and RL, all for trading.</h2>
+      <p class="lead">Every model must beat a simple baseline <b style="color:#fff">out-of-sample, after costs</b>.</p></div>
+    <div class="grid concepts" style="margin-top:30px">
+      <div class="glass cc reveal tilt" style="--c:var(--lup)"><h3>Statistics</h3><p>Fat tails, VaR and Expected Shortfall, bootstrap, deflated Sharpe, factor models, ARIMA, GARCH, cointegration, Kalman filter, hidden Markov regimes.</p></div>
+      <div class="glass cc reveal tilt" style="--c:var(--up)"><h3>Machine learning</h3><p>Triple-barrier labels, lasso, random forest, XGBoost, LightGBM, purged walk-forward CV, SHAP, FinBERT and LLM news signals.</p></div>
+      <div class="glass cc reveal tilt" style="--c:var(--gold)"><h3>Deep learning</h3><p>PyTorch, LSTM, GRU, TCN, Temporal Fusion Transformer, PatchTST, autoencoders, DeepLOB.</p></div>
+      <div class="glass cc reveal tilt" style="--c:var(--down)"><h3>Reinforcement learning</h3><p>MDPs, Gymnasium environments, DQN, PPO, SAC, RL execution vs Almgren–Chriss, RL market making, FinRL.</p></div>
+    </div>
+    <div class="lib reveal" id="lib"></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">A global classroom</div><h2>Two live sessions, every day.</h2></div>
+    <div class="two" style="margin-top:28px">
+      <div class="glass reveal" style="padding:10px 8px;overflow-x:auto">
+        <table>
+          <thead><tr><th>City</th><th>Morning</th><th>Evening</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>India (IST)</td><td>5:30–7:00 AM</td><td>8:00–9:00 PM</td></tr>
+            <tr><td>Dubai (GST)</td><td>4:00–5:30 AM</td><td>6:30–7:30 PM</td></tr>
+            <tr><td>Singapore (SGT)</td><td>8:00–9:30 AM</td><td>10:30–11:30 PM</td></tr>
+            <tr><td>London (GMT)</td><td>12:00–1:30 AM</td><td>2:30–3:30 PM</td></tr>
+            <tr><td>New York (EST)</td><td>7:00–8:30 PM*</td><td>9:30–10:30 AM</td></tr>
+            <tr><td>San Francisco (PST)</td><td>4:00–5:30 PM*</td><td>6:30–7:30 AM</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="padding:10px 14px">*Previous day · January 2027, standard time · every session recorded</p>
+      </div>
+      <ol class="flow reveal">
+        <li class="glass"><b>Morning:</b> concept and live market walk-through</li>
+        <li class="glass"><b>Daytime:</b> fetch real data, build, test</li>
+        <li class="glass"><b>Evening:</b> task review and doubts</li>
+        <li class="glass"><b>By 11:59 PM:</b> push the day's task to GitHub; automatic checks reject simulated data</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">Watch</div><h2>See how the programme runs.</h2></div>
+    <div class="vid reveal" style="margin-top:26px"><iframe src="https://www.youtube-nocookie.com/embed/58JSy647tZg" title="AlgoProfessor programme video" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </div>
 </section>
 
 <!-- CAREERS -->
-<section style="padding: 80px 24px; background: #081629">
-<div style="max-width: 1200px; margin: 0 auto">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">AFTER THE COURSE</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); margin: 12px 0 28px; color: #FFFFFF">Jobs and salaries worldwide.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px"><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Quant Analyst</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">Models, data, pricing</div></div><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Quant Developer</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">Trading systems, backtesters</div></div><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Quant Researcher</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">Signals, statistics, ML</div></div><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Algo Trader</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">Systematic strategies, execution</div></div><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Risk Analyst</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">Limits, monitoring, portfolios</div></div><div class="card" style="flex: 1 1 170px; border: 1px solid rgba(201,162,39,.5); border-radius: 14px; padding: 16px 18px; background: #0B1F3A"><div style="font-weight: 700; color: #FFFFFF; font-size: 17px">Data Scientist, Finance</div><div style="color: #B9C6DA; font-size: 13.5px; margin-top: 4px">ML for banks, brokers, fintech</div></div></div>
-<div style="overflow-x: auto; border: 1px solid rgba(185,198,218,.18); border-radius: 16px">
-<table style="width: 100%; border-collapse: collapse; font-size: 15.5px; color: #B9C6DA; min-width: 720px">
-<thead><tr style="background: #0B1F3A"><th style="text-align: left; padding: 14px; color: #C9A227">Country</th><th style="text-align: left; padding: 14px; color: #C9A227">Role and level</th><th style="text-align: left; padding: 14px; color: #C9A227">Typical pay (per year)</th><th style="text-align: left; padding: 14px; color: #C9A227">Source</th></tr></thead>
-<tbody><tr style="background: transparent"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">India</td><td style="padding: 12px 14px">Quant analyst, early career</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Avg base ₹12 lakh; about ₹5–20 lakh</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">PayScale, 2026</td></tr><tr style="background: rgba(201,162,39,.08)"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">India</td><td style="padding: 12px 14px">Quant researcher, early career</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Avg base ₹24 lakh; middle half ₹6.6–40 lakh</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">PayScale, 2026</td></tr><tr style="background: transparent"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">India</td><td style="padding: 12px 14px">Top IIT offers at quant / HFT firms, 2026–27</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">₹1–9 crore, for a few students</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">Business Today; NDTV; ET</td></tr><tr style="background: rgba(201,162,39,.08)"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">USA</td><td style="padding: 12px 14px">Quant researcher, early career</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Avg base $104k; about $72k–180k</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">PayScale, 2026</td></tr><tr style="background: transparent"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">USA</td><td style="padding: 12px 14px">New grad at top prop firms and hedge funds</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Reported $250k–450k total</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">QuantVault, mid-2026</td></tr><tr style="background: rgba(201,162,39,.08)"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">UK (London)</td><td style="padding: 12px 14px">Quant analyst, graduate</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">£60k–110k total</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">Quantt, 2026</td></tr><tr style="background: transparent"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">UK (London)</td><td style="padding: 12px 14px">Quant developer, buy-side analyst</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">£85k–140k total</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">Barclay Simpson, 2026</td></tr><tr style="background: rgba(201,162,39,.08)"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">Singapore</td><td style="padding: 12px 14px">Quant trader</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Average about S$158k</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">Jooble, Aug 2026</td></tr><tr style="background: transparent"><td style="padding: 12px 14px; font-weight: 700; color: #F4DC8C; white-space: nowrap">UAE (Dubai)</td><td style="padding: 12px 14px">Quant developer and research roles</td><td style="padding: 12px 14px; color: #FFFFFF; font-weight: 700">Growing hub; few public pay figures</td><td style="padding: 12px 14px; color: #8FA0BA; font-size: 13.5px">Firm job listings</td></tr></tbody>
-</table>
-</div>
-<p style="font-size: 13px; color: #8FA0BA; line-height: 1.6; margin: 16px 0 0">Market figures for these roles, not promised outcomes of this course. Pay depends on degree, skills, interviews, firm and city. Top-firm roles usually also need a strong degree, competition results and the 24-week Quant &amp; HFT Career Track.</p>
-</div>
+<section id="careers">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">After the course</div><h2>Jobs and salaries.</h2>
+      <p class="lead">Quant analyst · quant developer · quant researcher · algo trader · risk analyst · data scientist in finance.</p></div>
+    <div class="glass reveal" style="margin-top:28px;padding:10px 8px;overflow-x:auto">
+      <table>
+        <thead><tr><th>Country</th><th>Role and level</th><th>Typical pay per year</th></tr></thead>
+        <tbody>
+          <tr><td>🇮🇳 India</td><td>Quant analyst, early career</td><td>avg base ₹12 lakh</td></tr>
+          <tr><td>🇮🇳 India</td><td>Quant researcher, early career</td><td>avg base ₹24 lakh</td></tr>
+          <tr class="hl"><td>🇮🇳 India</td><td>Top IIT quant / HFT offers, 2026–27</td><td>₹1–9 crore, a few students</td></tr>
+          <tr><td>🇺🇸 USA</td><td>Quant researcher, early career</td><td>avg base $104k</td></tr>
+          <tr><td>🇺🇸 USA</td><td>New grad, top prop firms and hedge funds</td><td>reported $250k–450k total</td></tr>
+          <tr><td>🇬🇧 UK</td><td>Quant analyst / developer</td><td>£60k–140k total</td></tr>
+          <tr><td>🇸🇬 Singapore</td><td>Quant trader</td><td>about S$158k average</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="padding:10px 14px">Sources: PayScale 2026, QuantVault, Quantt, Barclay Simpson, Jooble, news reports. Market figures, not promised outcomes. See <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/blob/main/CAREERS.md">CAREERS.md</a> for links.</p>
+    </div>
+  </div>
 </section>
 
-<!-- CERTIFICATE -->
-<section style="padding: 80px 24px; background: #0B1F3A">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0">
-<div style="color: #C9A227; font-weight: 700; letter-spacing: 1.5px; font-size: 13px">ON COMPLETION</div>
-<h2 style="font-family: 'Times New Roman', Times, serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 12px 0 16px; color: #FFFFFF">Earn your AlgoProfessor certificate.</h2>
-<p style="color: #B9C6DA; font-size: 17px; line-height: 1.65; margin: 0 0 18px">Awarded on demo day to every learner who completes the programme.</p>
-<ul style="margin: 0; padding-left: 20px; color: #B9C6DA; font-size: 15.5px; line-height: 1.75">
-<li><b style="color: #F4DC8C">Earned by:</b> all 30 daily GitHub tasks, projects P1–P10, the written exam and viva</li>
-<li><b style="color: #F4DC8C">Includes:</b> a unique certificate ID, a link to your GitHub portfolio and your project grade</li>
-<li><b style="color: #F4DC8C">Share it:</b> add it to LinkedIn and your resume</li>
-</ul>
-<div style="font-size: 12.5px; color: #8FA0BA; margin-top: 14px">AlgoProfessor course certificate; not a SEBI or NISM regulatory certification.</div>
-</div>
-<div class="rise" style="flex: 1 1 460px; min-width: 0; position: relative; overflow: hidden; background: #FFFFFF; border: 6px solid #C9A227; border-radius: 6px; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.35)">
-<div style="position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(244,220,140,.45), rgba(255,255,255,0)); animation: sweep 4.5s ease-in-out 1s infinite"></div>
-<div style="border: 1.5px solid #0B1F3A; padding: 28px 28px 22px; text-align: center; color: #0B1F3A">
-<img src="logo.png" alt="AlgoProfessor" style="height: 54px; width: auto">
-<div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A8861C; margin-top: 6px">ALGOPROFESSOR AI R&amp;D SOLUTIONS</div>
-<div style="font-family: 'Times New Roman', Times, serif; font-size: 28px; font-weight: 800; margin: 14px 0 4px">Certificate of Completion</div>
-<div style="font-size: 13px; color: #4A5A72">awarded to</div>
-<div style="font-family: Georgia, serif; font-style: italic; font-size: 26px; margin: 8px auto 4px; padding-bottom: 6px; border-bottom: 1.5px solid #C9A227; max-width: 300px">Learner Name</div>
-<div style="font-size: 14px; color: #1A2433; margin-top: 10px; line-height: 1.5">30-Day Multi-Asset Algorithmic Trading<br>Foundation to Live Trading</div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; gap: 12px">
-<div style="text-align: left"><div style="border-top: 1px solid #4A5A72; padding-top: 4px; font-size: 11.5px; color: #4A5A72">Dr S Satyanarayana<br>Founder &amp; CEO</div></div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #C9A227; display: flex; align-items: center; justify-content: center"><div style="width: 50px; height: 50px; border-radius: 50%; background: #F6EFD6; display: flex; align-items: center; justify-content: center; font-family: 'Times New Roman', Times, serif; font-weight: 800; font-size: 14px; color: #0B1F3A">AP</div></div>
-<div style="text-align: right; font-size: 11.5px; color: #4A5A72">ID: AP-ALGO-2027-0001</div>
-</div>
-</div>
-</div>
-</div>
+<!-- CERTIFICATE + LEAD -->
+<section id="lead">
+  <div class="wrap two">
+    <div class="reveal">
+      <div class="kicker">Certificate</div><h2>Earned, not attended.</h2>
+      <p class="lead">Awarded on demo day after all 30 daily tasks, projects P1–P10, a written exam and a viva. Unique ID and a link to your GitHub portfolio.</p>
+      <img src="certificate.png" alt="Sample AlgoProfessor course certificate" style="width:100%;margin-top:20px;border-radius:12px;border:1px solid rgba(201,162,39,.5)" loading="lazy">
+      <p class="small" style="margin-top:8px">An AlgoProfessor course certificate, not a SEBI, NISM or other regulatory certification.</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Programme lead</div><h2>Learn from a practitioner.</h2>
+      <div class="glass lead-card tilt" style="margin-top:20px">
+        <div class="emb"><img src="logo.png" alt="AlgoProfessor"></div>
+        <div>
+          <h3 style="font-size:28px">Dr S Satyanarayana</h3>
+          <div style="color:var(--gold2);font-weight:700;margin-bottom:10px">Ph.D., PDF(AI), FARSC</div>
+          <p style="color:var(--muted);font-size:15px">Founder &amp; CEO and Agentic AI Scientist, AlgoProfessor AI R&amp;D Solutions, Hyderabad. International Postdoctoral Research Co-Supervisor, NYUST (YunTech) and NKUST, Taiwan. Live algorithmic trading courses since 2018; research on deep reinforcement learning for trading. Creator of AlgoLang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- CTA -->
-<section style="padding: 88px 24px; background: radial-gradient(900px 400px at 50% 0%, #1C3B66 0%, #0B1F3A 70%); text-align: center; border-top: 1px solid rgba(201,162,39,.35)">
-<div style="max-width: 820px; margin: 0 auto">
-<div style="display: inline-block; background: #FFFFFF; border-radius: 16px; padding: 10px 18px; margin-bottom: 28px"><img src="logo.png" alt="AlgoProfessor" style="height: 72px; width: auto; display: block"></div>
-<h2style="font-family: 'Times New Roman', Times, serif; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1; margin: 0 0 16px; color: #FFFFFF">January 2027 cohort. 30–40 seats.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 8px 0 20px"><div style="border: 1px solid rgba(201,162,39,.55); border-radius: 16px; padding: 18px 26px; background: rgba(8,22,41,.6); min-width: 200px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #C9A227">FEE · INDIA</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 32px; font-weight: 800; color: #FFFFFF; margin-top: 4px">₹2,00,000</div></div><div style="border: 1px solid rgba(201,162,39,.55); border-radius: 16px; padding: 18px 26px; background: rgba(8,22,41,.6); min-width: 200px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #C9A227">FEE · INTERNATIONAL</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 32px; font-weight: 800; color: #FFFFFF; margin-top: 4px">USD 3,000</div></div><div style="border: 1px solid rgba(201,162,39,.55); border-radius: 16px; padding: 18px 26px; background: rgba(8,22,41,.6); min-width: 200px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #C9A227">MORNING · DAILY</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 26px; font-weight: 700; color: #FFFFFF; margin-top: 6px">5:30 – 7:00 AM</div></div><div style="border: 1px solid rgba(201,162,39,.55); border-radius: 16px; padding: 18px 26px; background: rgba(8,22,41,.6); min-width: 200px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #C9A227">EVENING · DAILY</div><div style="font-family: 'Times New Roman', Times, serif; font-size: 26px; font-weight: 700; color: #FFFFFF; margin-top: 6px">8:00 – 9:00 PM</div></div></div><p style="color: #B9C6DA; font-size: 17px; margin: 0 0 12px">100% online · Live sessions, IST · Recordings available · Certificate on demo day</p>
-<p style="color: #8FA0BA; font-size: 15px; margin: 0 0 32px">Entry by a short aptitude test in probability, mental maths and coding.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-<a class="btn" href="mailto:ceo@algoprofessor.com?subject=Apply%20-%2030-Day%20Algo%20Trading%20Programme" style="text-decoration: none; background: #C9A227; color: #0B1F3A; padding: 18px 32px; border-radius: 12px; font-weight: 700; font-size: 17px">Apply: ceo@algoprofessor.com</a>
-<a class="btn" href="https://www.algoprofessor.com" style="text-decoration: none; border: 1px solid rgba(232,237,245,.35); color: #FFFFFF; padding: 18px 32px; border-radius: 12px; font-weight: 600; font-size: 17px">www.algoprofessor.com</a>
-</div>
-<div style="color: #B9C6DA; font-size: 15px; margin-top: 20px">AlgoProfessor AI R&amp;D Solutions, Hyderabad</div>
-</div>
+<!-- ENROL -->
+<section id="enrol">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><div class="kicker">Enrol</div><h2>January 2027 cohort · 30–40 seats</h2>
+      <p class="lead" style="margin:0 auto">Entry by a short aptitude test in probability, mental maths and coding.</p></div>
+    <div class="grid price" style="margin-top:34px">
+      <div class="glass pc in reveal tilt"><div class="who">LEARNERS IN INDIA</div><div class="amt">₹2,00,000</div>
+        <ul class="inc"><li>75 live hours + recordings</li><li>30 daily real-data tasks</li><li>10 projects, live capstone</li><li>Certificate with portfolio link</li></ul></div>
+      <div class="glass pc int reveal tilt"><div class="who">INTERNATIONAL LEARNERS</div><div class="amt">USD 3,000</div>
+        <ul class="inc"><li>Same live programme, every time zone</li><li>India + global market coverage</li><li>Brokers permitted in your country</li><li>Certificate with portfolio link</li></ul></div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:34px">
+      <a class="btn gold" href="mailto:ceo@algoprofessor.com?subject=Apply%20-%2030-Day%20Algo%20Trading%20Programme">Apply: ceo@algoprofessor.com</a>
+      <a class="btn ghost" href="https://www.algoprofessor.com" style="margin-left:10px">www.algoprofessor.com</a>
+      <p style="margin-top:22px"><a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading">GitHub repository</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/tree/main/slides">Programme slides</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/blob/main/syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf">Syllabus PDF</a> · <a href="brochure.html">Classic brochure</a></p>
+    </div>
+  </div>
 </section>
+</main>
 
-<footer style="padding: 24px; background: #060F1D; color: #8FA0BA; font-size: 12.5px; line-height: 1.6; text-align: center">
-Educational programme. Trading involves a real risk of loss and most retail F&amp;O traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision. Not investment advice.
+<footer>
+  <div class="wrap">
+    <p style="max-width:860px;margin:0 auto 14px">Educational programme. Trading involves a real risk of loss and most retail derivatives traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision, through brokers permitted in their country. Not investment advice.</p>
+    <p>© 2026 AlgoProfessor AI R&amp;D Solutions, Hyderabad · All rights reserved</p>
+  </div>
 </footer>
-</div>
 
+<script>
+/* live market strip */
+(function(){
+  var URL="https://raw.githubusercontent.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/market-data/market.json";
+  function item(q){
+    var up=q.change_pct>=0,c=up?"#2BB673":"#E2655A";
+    var price=q.last.toLocaleString("en-IN",{minimumFractionDigits:q.decimals,maximumFractionDigits:q.decimals});
+    return '<span style="font-size:15.5px"><b style="color:#fff">'+q.name+'</b> <span style="color:#F4DC8C">'+price+'</span> <b style="color:'+c+'">'+(up?"▲ +":"▼ ")+q.change_pct.toFixed(2)+'%</b></span>';
+  }
+  function load(){
+    fetch(URL+"?t="+Date.now()).then(function(r){return r.json()}).then(function(d){
+      var h=d.quotes.map(item).join("");
+      document.getElementById("mkt-track").innerHTML=h+h;
+      document.getElementById("mkt-stamp").textContent="Updated "+d.updated_ist+" · delayed · source: Yahoo Finance · not investment advice";
+    }).catch(function(){document.getElementById("mkt-stamp").textContent="Market data unavailable right now"});
+  }
+  load(); setInterval(load,5*60*1000);
+})();
+
+/* strategy chips */
+(function(){
+  var g=[["#7ED9A8","Trend",["MA crossover","Donchian breakout","Time-series momentum","Cross-sectional momentum","SuperTrend"]],
+    ["#2BB673","Reversion",["RSI(2) / Bollinger","Gap fade","VWAP reversion","Z-score bands"]],
+    ["#C9A227","Stat-arb",["Pairs","Kalman pairs","PCA stat-arb","ETF vs basket"]],
+    ["#F4DC8C","Arbitrage",["Cash–futures basis","Calendar spreads","MCX vs COMEX","Crypto cash-and-carry"]],
+    ["#E2655A","Options",["Straddle / strangle","Iron condor","Option calendars","Volatility risk premium","Gamma scalping","Skew & dispersion"]],
+    ["#F08A80","Intraday",["Opening-range breakout","Order-book imbalance","Market making","TWAP / VWAP execution"]],
+    ["#7ED9A8","Factor",["Value","Quality","Low volatility","FX carry","Risk parity","Volatility targeting"]],
+    ["#C9A227","Event",["Earnings drift","RBI / FOMC events","Index rebalancing","Expiry effects"]],
+    ["#E2655A","AI",["Gradient boosting","LSTM / transformer","RL agents","LLM sentiment"]]];
+  var h="";g.forEach(function(x){x[2].forEach(function(s){h+='<span style="--c:'+x[0]+'"><em>'+x[1]+'</em>'+s+'</span>'})});
+  document.getElementById("lib").innerHTML=h;
+})();
+
+/* header + tilt + counters + reveals */
+(function(){
+  var hd=document.getElementById("top");
+  addEventListener("scroll",function(){hd.classList.toggle("solid",scrollY>40)},{passive:true});
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&matchMedia("(hover:hover)").matches){
+    document.querySelectorAll(".tilt").forEach(function(el){
+      el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform="perspective(900px) rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) translateZ(6px)"});
+      el.addEventListener("pointerleave",function(){el.style.transform=""});
+    });
+  }
+  if(!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".reveal").forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:reduce?0:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+  });
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var o={v:0},n=+el.dataset.count;
+    ScrollTrigger.create({trigger:el,start:"top 90%",once:true,onEnter:function(){
+      gsap.to(o,{v:n,duration:reduce?0:1.6,ease:"power2.out",onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+  });
+  gsap.to("#roadfill",{height:"100%",ease:"none",scrollTrigger:{trigger:"#road",start:"top 70%",end:"bottom 60%",scrub:true}});
+  gsap.from("#stairs .step",{scaleY:0,opacity:0,duration:reduce?0:.7,stagger:.09,ease:"back.out(1.4)",scrollTrigger:{trigger:"#stairs",start:"top 80%"}});
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas=document.getElementById('webgl');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const weak=innerWidth<768||(navigator.hardwareConcurrency||8)<=4;
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!weak,alpha:false,powerPreference:'high-performance'});}
+catch(e){document.documentElement.classList.add('no-webgl');throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,weak?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+
+const BG=new THREE.Color(0x050E1C);
+const scene=new THREE.Scene();
+scene.background=BG;
+scene.fog=new THREE.Fog(BG,14,46);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,120);
+
+scene.add(new THREE.HemisphereLight(0x9fb7e0,0x050E1C,0.9));
+const key=new THREE.DirectionalLight(0xffe7b0,2.4);key.position.set(6,12,10);scene.add(key);
+const rim=new THREE.PointLight(0x2BB673,40,40);rim.position.set(-10,4,-6);scene.add(rim);
+const rim2=new THREE.PointLight(0xC9A227,40,40);rim2.position.set(12,6,4);scene.add(rim2);
+
+/* ---------- candlestick field ---------- */
+const COLS=weak?36:60, ROWS=weak?6:12, SP=0.42, ROWGAP=1.5;
+const UP=new THREE.Color(0x2BB673), DOWN=new THREE.Color(0xE2655A), LIVE=new THREE.Color(0xF4DC8C), HOVER=new THREE.Color(0xFFFFFF);
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+const rows=[];
+for(let r=0;r<ROWS;r++){
+  const s=[];let p=0;
+  for(let c=0;c<COLS;c++){const o=p;const cl=o+randn()*0.32+0.025;s.push(mk(o,cl));p=cl;}
+  rows.push({s,base:0});
+}
+function mk(o,c){const hi=Math.max(o,c)+Math.abs(randn())*0.14+0.04,lo=Math.min(o,c)-Math.abs(randn())*0.14-0.04;return{o,c,hi,lo};}
+
+const N=COLS*ROWS;
+const bodyGeo=new THREE.BoxGeometry(SP*0.62,1,SP*0.62);
+const wickGeo=new THREE.BoxGeometry(0.035,1,0.035);
+const bodyMat=new THREE.MeshStandardMaterial({metalness:0.35,roughness:0.35,emissive:0x000000});
+const wickMat=new THREE.MeshBasicMaterial({color:0xffffff});
+const bodies=new THREE.InstancedMesh(bodyGeo,bodyMat,N);
+const wicks=new THREE.InstancedMesh(wickGeo,wickMat,N);
+bodies.instanceMatrix.setUsage(THREE.DynamicDrawUsage);wicks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const field=new THREE.Group();field.add(bodies,wicks);scene.add(field);
+
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),v3=new THREE.Vector3(),sc=new THREE.Vector3();
+let hovered=-1;
+function layout(){
+  for(let r=0;r<ROWS;r++){
+    const row=rows[r];
+    // keep each row centred vertically around its moving average
+    const mid=row.s.reduce((a,b)=>a+b.c,0)/COLS; row.base+=( -mid-row.base)*0.15;
+    const z=-r*ROWGAP, rowLift=r*0.35;
+    for(let c=0;c<COLS;c++){
+      const k=r*COLS+c, d=row.s[c];
+      const x=(c-COLS/2)*SP, y0=d.o+row.base+rowLift, y1=d.c+row.base+rowLift;
+      const h=Math.max(Math.abs(y1-y0),0.04);
+      v3.set(x,(y0+y1)/2,z);sc.set(1,h,1);m4.compose(v3,q,sc);bodies.setMatrixAt(k,m4);
+      v3.set(x,(d.hi+d.lo)/2+row.base+rowLift,z);sc.set(1,d.hi-d.lo,1);m4.compose(v3,q,sc);wicks.setMatrixAt(k,m4);
+      let col=(d.c>=d.o?UP:DOWN).clone();
+      if(c===COLS-1) col=LIVE.clone();
+      if(k===hovered) col=HOVER.clone();
+      bodies.setColorAt(k,col);wicks.setColorAt(k,col);
+    }
+  }
+  bodies.instanceMatrix.needsUpdate=wicks.instanceMatrix.needsUpdate=true;
+  bodies.instanceColor.needsUpdate=wicks.instanceColor.needsUpdate=true;
+}
+
+/* gold EMA ribbon on the front row */
+const emaMat=new THREE.MeshStandardMaterial({color:0xC9A227,emissive:0x7a5a00,emissiveIntensity:0.9,metalness:0.8,roughness:0.25});
+let ema=null;
+function buildEMA(){
+  const row=rows[0],a=2/(8+1);let e=row.s[0].c;const pts=[];
+  for(let c=0;c<COLS;c++){e=a*row.s[c].c+(1-a)*e;pts.push(new THREE.Vector3((c-COLS/2)*SP,e+row.base,0.05));}
+  const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),COLS*3,0.045,8,false);
+  if(ema){ema.geometry.dispose();ema.geometry=g;}else{ema=new THREE.Mesh(g,emaMat);field.add(ema);}
+}
+
+/* floor grid + dust */
+const grid=new THREE.GridHelper(80,80,0x1C3B66,0x0f2547);grid.position.y=-4.2;grid.material.transparent=true;grid.material.opacity=0.55;scene.add(grid);
+const PN=weak?600:1600,pp=new Float32Array(PN*3);
+for(let i=0;i<PN;i++){pp[i*3]=(Math.random()-.5)*60;pp[i*3+1]=Math.random()*18-4;pp[i*3+2]=(Math.random()-.7)*50;}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:0.05,color:0xF4DC8C,transparent:true,opacity:0.55,depthWrite:false}));
+scene.add(dust);
+
+layout();buildEMA();
+
+/* ---------- streaming: shift one candle per tick ---------- */
+const sigEl=document.getElementById('sig');
+let acc=0;const STEP=reduce?1e9:0.75;
+function stream(){
+  for(const row of rows){
+    const last=row.s[COLS-1].c;
+    row.s.shift();row.s.push(mk(last,last+randn()*0.32+0.02));
+  }
+  layout();buildEMA();
+  // demo signal from front row: fast vs slow average
+  const s=rows[0].s,f=s.slice(-5).reduce((a,b)=>a+b.c,0)/5,l=s.slice(-15).reduce((a,b)=>a+b.c,0)/15,diff=f-l;
+  const t=diff>0.12?'BUY':diff<-0.12?'SELL':'HOLD';
+  sigEl.textContent=t;sigEl.style.color=t==='BUY'?'#2BB673':t==='SELL'?'#E2655A':'#F4DC8C';
+}
+
+/* ---------- interaction ---------- */
+const state={mx:0,my:0,tx:0,ty:0,scroll:0};
+addEventListener('pointermove',e=>{
+  state.tx=(e.clientX/innerWidth-.5)*2;state.ty=(e.clientY/innerHeight-.5)*2;
+  pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;
+},{passive:true});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(9,9);
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;state.scroll=max>0?scrollY/max:0;},{passive:true});
+
+/* camera path driven by scroll: sweep across and around the market */
+const path=[
+  {p:[0,1.2,9.5],t:[1.5,0.6,-3]},
+  {p:[-8,4.5,8],t:[0,0,-6]},
+  {p:[9,6,4],t:[0,0,-8]},
+  {p:[0,10,6],t:[0,0,-8]},
+  {p:[-6,2,3],t:[6,1,-4]},
+  {p:[0,1.6,11],t:[0,0.5,-4]}
+];
+const camP=new THREE.Vector3(...path[0].p),camT=new THREE.Vector3(...path[0].t),tmpP=new THREE.Vector3(),tmpT=new THREE.Vector3();
+function sample(u){
+  const n=path.length-1,f=Math.min(u*n,n-1e-6),i=Math.floor(f),w=f-i,e=w*w*(3-2*w);
+  tmpP.fromArray(path[i].p).lerp(new THREE.Vector3(...path[i+1].p),e);
+  tmpT.fromArray(path[i].t).lerp(new THREE.Vector3(...path[i+1].t),e);
+}
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();let running=true;
+function tick(){
+  if(!running)return;
+  const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+  acc+=dt;
+  // smooth slide between shifts so the tape scrolls continuously
+  const frac=reduce?0:Math.min(acc/STEP,1);
+  field.position.x=-frac*SP;
+  if(acc>=STEP){acc=0;field.position.x=0;stream();}
+  state.mx+=(state.tx-state.mx)*0.05;state.my+=(state.ty-state.my)*0.05;
+  sample(reduce?0:state.scroll);
+  camP.lerp(tmpP,0.06);camT.lerp(tmpT,0.06);
+  camera.position.set(camP.x+state.mx*0.8,camP.y-state.my*0.5,camP.z);
+  camera.lookAt(camT);
+  if(!reduce){dust.rotation.y=t*0.015;rim.position.x=-10+Math.sin(t*0.4)*4;rim2.position.z=4+Math.cos(t*0.3)*5;}
+  // hover a candle
+  ray.setFromCamera(pointer,camera);
+  const hit=ray.intersectObject(bodies,false)[0];
+  const h=hit?hit.instanceId:-1;
+  if(h!==hovered){hovered=h;layout();document.body.style.cursor=h>=0&&state.scroll<0.05?'crosshair':'';}
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running){clock.getDelta();tick();}});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script>
 </body>
 </html>
