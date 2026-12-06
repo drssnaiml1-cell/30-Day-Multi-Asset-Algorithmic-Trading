@@ -30,10 +30,32 @@ def day_md(d: dict) -> str:
     checks = "\n".join(f"- {c}" for c in d["checks"])
     lesson = ROOT / "lessons" / f"day{nn}"
     lesson_md = ""
+    badges = ""
     if lesson.exists():
-        lesson_md = (f"\n## 📚 Lesson pack\n\n"
-                     f"Slides, notebook, interview questions and three-level homework: "
-                     f"[lessons/day{nn}](../lessons/day{nn}/README.md)\n")
+        L = f"../lessons/day{nn}"
+        files = {p.name: p for p in lesson.iterdir()}
+        def find(suffix: str) -> str | None:
+            return next((n for n in sorted(files) if n.endswith(suffix)), None)
+        rows = []
+        for icon, label, name, what in [
+            ("🎞️", "Slides (PDF)", find("_Slides.pdf"), "live-session deck"),
+            ("🖨️", "Handout (PDF)", find("_Handout.pdf"), "one page per slide"),
+            ("📓", "Notebook", find(".ipynb"), "guided lab on real data"),
+            ("🎤", "Interview questions", "INTERVIEW_QUESTIONS.md", "with model answers"),
+            ("🏠", "Homework", "HOMEWORK.md", "three levels with rubrics"),
+        ]:
+            if name in files:
+                rows.append(f"| {icon} | [**{label}**]({L}/{name}) | {what} |")
+        badge = "https://img.shields.io/badge/{}-{}?style=for-the-badge"
+        btn = [(badge.format("🎞️_Slides", "0B1F3A"), find("_Slides.pdf")),
+               (badge.format("📓_Notebook", "2BB673"), find(".ipynb")),
+               (badge.format("🎤_Interview_Qs", "C9A227"), "INTERVIEW_QUESTIONS.md"),
+               (badge.format("🏠_Homework", "E2655A"), "HOMEWORK.md")]
+        links = "\n".join(f'  <a href="{L}/{n}"><img src="{img}" alt="{n}"></a>'
+                          for img, n in btn if n in files)
+        badges = f'\n<p align="center">\n{links}\n</p>\n'
+        lesson_md = ("\n## 📚 Lesson pack\n\n| | Material | |\n|:--:|:--|:--|\n" + "\n".join(rows)
+                     + f"\n\nAll files: [lessons/day{nn}]({L}/README.md)\n")
     return f"""<div align="center">
 
 # Day {nn} · {d['title']}
@@ -45,7 +67,7 @@ def day_md(d: dict) -> str:
 </div>
 
 > 🎯 **Goal:** {d['goal']}
-
+{badges}
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |

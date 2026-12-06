@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** See five asset classes move side by side on the same clock (IST).
 
+<p align="center">
+  <a href="../lessons/day01/Day01_Global_Market_Clock_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day01_Global_Market_Clock_Slides.pdf"></a>
+  <a href="../lessons/day01/Day01_Global_Market_Clock.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day01_Global_Market_Clock.ipynb"></a>
+  <a href="../lessons/day01/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day01/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -21,7 +28,15 @@
 
 ## 📚 Lesson pack
 
-Slides, notebook, interview questions and three-level homework: [lessons/day01](../lessons/day01/README.md)
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day01/Day01_Global_Market_Clock_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day01/Day01_Global_Market_Clock_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day01/Day01_Global_Market_Clock.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day01/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day01/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day01](../lessons/day01/README.md)
 
 ## 🛠️ Tasks
 
