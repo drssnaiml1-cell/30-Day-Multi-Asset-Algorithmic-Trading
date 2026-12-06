@@ -2,7 +2,7 @@
 
 # Day 15 · Options on live chains (Project P5 start)
 
-**Week 3 — Derivatives, currency and metals**
+**Week 3 — Derivatives, currency and commodities**
 
 [← Day 14](day14.md) &nbsp;·&nbsp; [All days](README.md) &nbsp;·&nbsp; [Day 16 →](day16.md)
 

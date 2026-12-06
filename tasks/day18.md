@@ -2,7 +2,7 @@
 
 # Day 18 · Spreads and event trades (Project P5 done)
 
-**Week 3 — Derivatives, currency and metals**
+**Week 3 — Derivatives, currency and commodities**
 
 [← Day 17](day17.md) &nbsp;·&nbsp; [All days](README.md) &nbsp;·&nbsp; [Day 19 →](day19.md)
 

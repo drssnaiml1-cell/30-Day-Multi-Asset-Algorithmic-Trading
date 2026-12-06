@@ -94,7 +94,7 @@
 \vspace{10pt}
 {\sffamily\bfseries\color{goldsoft}\fontsize{20}{24}\selectfont Foundation to live trading\par}
 \vspace{8pt}
-{\sffamily\large\color{white}Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Metals \textbullet\ Crypto\\Indian and international markets \textbullet\ 100\% online, worldwide\par}
+{\sffamily\large\color{white}Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Commodities \textbullet\ Crypto\\Indian and international markets \textbullet\ 100\% online, worldwide\par}
 \vfill
 \begin{minipage}[b]{0.56\textwidth}
 {\sffamily\scriptsize\bfseries\color{gold}INSPIRED BY THE HIRING STANDARDS OF\par}
@@ -194,7 +194,7 @@
 \sffamily\bfseries\color{navy}Equity & NYSE, NASDAQ, S\&P 500, Nasdaq-100 ETFs & NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty\\
 \rowcolor{goldlight}\sffamily\bfseries\color{navy}Options \& futures & SPX, SPY, QQQ options; CME index futures; CBOE VIX & NIFTY, BANKNIFTY, SENSEX options; India VIX\\
 \sffamily\bfseries\color{navy}Currency & EURUSD, USDJPY, DXY, CME FX futures & USDINR, EURINR, GBPINR, JPYINR\\
-\rowcolor{goldlight}\sffamily\bfseries\color{navy}Metals & COMEX gold and silver, LME base metals & MCX Gold, Silver, Copper\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Commodities & COMEX gold and silver, LME base metals & MCX Gold, Silver, Crude Oil, Copper\\
 \sffamily\bfseries\color{navy}Crypto & BTC and ETH spot, perpetuals, options & FIU-registered exchanges, Indian tax rules\\
 \bottomrule
 \end{tabularx}
@@ -249,7 +249,7 @@
 \dy{12}{Event-driven backtester \hfill P4}
 \rowcolor{goldlight}\dy{13}{Real trading costs and slippage}
 \dy{14}{Robustness tests, release v0.2}
-\wkhead{WEEK 3}{Options, currency, metals}
+\wkhead{WEEK 3}{Options, currency, commodities}
 \dy{15}{Live option chains \hfill P5}
 \end{tabularx}
 \end{minipage}\hfill
@@ -261,7 +261,7 @@
 \rowcolor{goldlight}\dy{18}{Spreads and event trades}
 \dy{19}{Futures basis and calendar spreads}
 \rowcolor{goldlight}\dy{20}{Currency algo system \hfill P6}
-\dy{21}{Metals: MCX vs COMEX \hfill P7}
+\dy{21}{Commodities: MCX vs COMEX \hfill P7}
 \wkhead{WEEK 4}{Crypto, stat-arb, ML, risk}
 \dy{22}{Crypto funding and basis bot \hfill P8}
 \rowcolor{goldlight}\dy{23}{Statistical arbitrage and pairs}
@@ -309,7 +309,7 @@ P3 & Intraday ORB/VWAP system & NIFTY futures with a full cost model & \color{na
 \rowcolor{goldlight}P4 & Event-driven backtester & Walk-forward and Monte Carlo testing engine & \color{navymid}INTERMEDIATE\\
 P5 & Index options system & Rule-based options with Greeks-based adjustments & \color{navymid}INTERMEDIATE\\
 \rowcolor{goldlight}P6 & Currency system & USDINR range and carry, benchmarked on EURUSD & \color{golddark}ADVANCED\\
-P7 & Metals system & Gold trend system + MCX vs COMEX spread monitor & \color{golddark}ADVANCED\\
+P7 & Commodities system & Gold trend system + MCX vs COMEX spread monitor & \color{golddark}ADVANCED\\
 \rowcolor{goldlight}P8 & Crypto funding/basis bot & BTC perpetual strategy on exchange testnet & \color{golddark}ADVANCED\\
 P9 & Multi-asset risk engine & Volatility targeting, loss limits, kill switch & \color{golddark}ADVANCED\\
 \rowcolor{navy}{\color{goldsoft}P10} & {\color{white}\textbf{Live trading capstone}} & {\color{white}Paper first, then small live capital; 2-week live report} & {\color{goldsoft}LIVE}\\
@@ -499,13 +499,13 @@ Live capstone P10 & 30\%\\
 \bighead{The most-used trading strategies, built and tested}
 {\color{ink}Each strategy is coded, backtested on real data with full costs, and stress-tested. Many do not survive costs; learning why is part of the course.\par}
 \vspace{6pt}
-{\scriptsize\color{muted}\textbf{Markets:} EQ equity \textbullet\ FUT futures \textbullet\ OPT options \textbullet\ FX currency \textbullet\ MET metals \textbullet\ CRY crypto \textbullet\ ALL multi-asset\par}
+{\scriptsize\color{muted}\textbf{Markets:} EQ equity \textbullet\ FUT futures \textbullet\ OPT options \textbullet\ FX currency \textbullet\ COM commodities \textbullet\ CRY crypto \textbullet\ ALL multi-asset\par}
 \vspace{6pt}
 \renewcommand{\arraystretch}{1.32}
 \begin{tabularx}{\textwidth}{@{}L{52mm}Y>{\leavevmode\raggedleft\arraybackslash}p{20mm}@{}}
 \rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Trend and momentum}\\
 {\sffamily\bfseries\small\color{navy}Moving-average crossover} & {\small\color{ink}Follow trends with fast/slow averages} & {\sffamily\scriptsize\bfseries\color{golddark}EQ FUT FX}\\
-{\sffamily\bfseries\small\color{navy}Donchian / turtle breakout} & {\small\color{ink}Buy new highs, sell new lows, ATR stops} & {\sffamily\scriptsize\bfseries\color{golddark}FUT MET}\\
+{\sffamily\bfseries\small\color{navy}Donchian / turtle breakout} & {\small\color{ink}Buy new highs, sell new lows, ATR stops} & {\sffamily\scriptsize\bfseries\color{golddark}FUT COM}\\
 {\sffamily\bfseries\small\color{navy}Time-series momentum} & {\small\color{ink}Managed-futures style trend across assets} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
 {\sffamily\bfseries\small\color{navy}Cross-sectional momentum} & {\small\color{ink}Hold the strongest stocks, rebalance monthly} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
 {\sffamily\bfseries\small\color{navy}SuperTrend} & {\small\color{ink}ATR-based trend filter for intraday and swing} & {\sffamily\scriptsize\bfseries\color{golddark}EQ OPT}\\
@@ -521,8 +521,8 @@ Live capstone P10 & 30\%\\
 {\sffamily\bfseries\small\color{navy}ETF vs constituents} & {\small\color{ink}Price gaps between an ETF and its basket} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
 \rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Arbitrage and relative value}\\
 {\sffamily\bfseries\small\color{navy}Cash--futures basis} & {\small\color{ink}Spot vs futures cost-of-carry} & {\sffamily\scriptsize\bfseries\color{golddark}FUT}\\
-{\sffamily\bfseries\small\color{navy}Calendar spreads} & {\small\color{ink}Near vs far month futures} & {\sffamily\scriptsize\bfseries\color{golddark}FUT MET}\\
-{\sffamily\bfseries\small\color{navy}Cross-market spreads} & {\small\color{ink}MCX vs COMEX gold; NSE vs ADR} & {\sffamily\scriptsize\bfseries\color{golddark}MET EQ}\\
+{\sffamily\bfseries\small\color{navy}Calendar spreads} & {\small\color{ink}Near vs far month futures} & {\sffamily\scriptsize\bfseries\color{golddark}FUT COM}\\
+{\sffamily\bfseries\small\color{navy}Cross-market spreads} & {\small\color{ink}MCX vs COMEX gold; NSE vs ADR} & {\sffamily\scriptsize\bfseries\color{golddark}COM EQ}\\
 {\sffamily\bfseries\small\color{navy}Crypto cash-and-carry} & {\small\color{ink}Funding rate and basis capture} & {\sffamily\scriptsize\bfseries\color{golddark}CRY}\\
 \end{tabularx}
 \newpage

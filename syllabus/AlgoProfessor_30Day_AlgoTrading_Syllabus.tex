@@ -47,7 +47,7 @@
   \node[anchor=north west,align=left] at ([xshift=1.25cm,yshift=-0.35cm]current page.north west)
    {\sffamily\color{gold}\scriptsize\bfseries ALGOPROFESSOR AI R\&D SOLUTIONS \quad\textbullet\quad QUANT \& HFT CAREER TRACK\\[3pt]
     \sffamily\color{white}\fontsize{17}{20}\selectfont\bfseries 30-Day Multi-Asset Algorithmic Trading Programme\\[3pt]
-    \sffamily\color{white}\small Foundation to live trading \textbullet\ Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Metals \textbullet\ Crypto \textbullet\ Indian \& international markets\\[2pt]
+    \sffamily\color{white}\small Foundation to live trading \textbullet\ Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Commodities \textbullet\ Crypto \textbullet\ Indian \& international markets\\[2pt]
     \sffamily\color{gold}\scriptsize Dr S Satyanarayana Ph.D., PDF(AI), FARSC \quad\textbullet\quad Founder \& CEO, AlgoProfessor \quad\textbullet\quad Online \quad\textbullet\quad Daily 5:30--7:00 AM \& 8:00--9:00 PM IST \quad\textbullet\quad 75 contact hours \quad\textbullet\quad Fee \textbf{Rs 2,00,000}};
 \end{tikzpicture}
 \vspace*{2.05cm}
@@ -58,7 +58,7 @@
 \rowcolor{rowgrey}\textbf{Equity} & NSE/BSE cash, NIFTY 50/500 stocks, ETFs, GIFT Nifty & NYSE/NASDAQ stocks, S\&P 500, Nasdaq-100 ETFs (via IBKR / LRS route)\\
 \textbf{Options \& F\&O} & NIFTY, BANKNIFTY, SENSEX, stock F\&O; India VIX & SPX/SPY/QQQ options, CME index futures; CBOE VIX\\
 \rowcolor{rowgrey}\textbf{Currency} & NSE currency derivatives: USDINR, EURINR, GBPINR, JPYINR & Major FX pairs (EURUSD, USDJPY), DXY, CME FX futures (study + paper)\\
-\textbf{Metals} & MCX Gold, Silver, Copper (+ Crude as reference) & COMEX gold/silver, LME base metals; MCX vs COMEX\,$\times$\,USDINR link\\
+\textbf{Commodities} & MCX Gold, Silver, Crude Oil, Copper & COMEX gold/silver, LME base metals; MCX vs COMEX\,$\times$\,USDINR link\\
 \rowcolor{rowgrey}\textbf{Crypto} & FIU-registered Indian exchanges; 30\% tax + 1\% TDS rules & BTC/ETH spot and perpetuals; Binance/Bybit testnets; Deribit options (study)\\
 \bottomrule
 \end{tabularx}
@@ -69,7 +69,7 @@
 \hr \thd{Day} & \thd{Topic and key content} & \thd{Markets} & \thd{Lab / output}\\
 \wk{Week 1 \textemdash\ Foundations: markets, rules, data (Days 1\textendash 7)}
 1 & \T{Global market map and how algos trade}Exchanges, sessions in IST, market participants, retail vs.\ institutional vs.\ HFT, order flow basics & \IN{NSE, BSE, MCX}\newline\GL{NYSE, CME, LME, crypto} & 24-hour market clock (IST)\\
-\rowcolor{rowgrey}2 & \T{Instruments and contract specifications}Cash, futures, options, currency pairs, metal contracts, perpetual swaps; lot sizes, tick size, margins (SPAN + exposure), expiry cycles & \IN{F\&O, CDS, MCX}\newline\GL{CME, perps} & Contract-spec sheet, 5 asset classes\\
+\rowcolor{rowgrey}2 & \T{Instruments and contract specifications}Cash, futures, options, currency pairs, commodity contracts, perpetual swaps; lot sizes, tick size, margins (SPAN + exposure), expiry cycles & \IN{F\&O, CDS, MCX}\newline\GL{CME, perps} & Contract-spec sheet, 5 asset classes\\
 3 & \T{Regulation, compliance and taxes}SEBI retail algo framework, broker API rules and algo IDs; RBI LRS for overseas trading; crypto tax; US PDT rule; record keeping & \IN{SEBI, RBI, IT Act}\newline\GL{SEC/CFTC basics} & Personal compliance checklist\\
 \rowcolor{rowgrey}4 & \T{Python and broker/data APIs}pandas, NumPy, plotting; Kite Connect, Upstox, Dhan, Angel SmartAPI; Interactive Brokers API; ccxt for crypto & \IN{broker APIs}\newline\GL{IBKR, ccxt} & API keys + first data pull (\textbf{P1 start})\\
 5 & \T{Market data engineering}OHLCV vs.\ ticks, splits/bonus adjustment, continuous futures rollover, time-zone alignment, Parquet + DuckDB storage & All five asset classes & Clean multi-asset database\\
@@ -79,7 +79,7 @@
 8 & \T{Indicators and multi-timeframe analysis}MA/EMA, RSI, MACD, Bollinger, ATR, VWAP, SuperTrend, volume profile; signal vs.\ noise & \IN{NIFTY stocks}\newline\GL{US stocks} & Indicator library (\textbf{P2 start})\\
 \rowcolor{rowgrey}9 & \T{Trend-following and momentum}Time-series and cross-sectional momentum, Donchian breakout, sector rotation & \IN{NIFTY 500, MCX Gold}\newline\GL{S\&P 500, COMEX} & Momentum backtest (\textbf{P2 done})\\
 10 & \T{Mean reversion}RSI/Bollinger reversion, gap fade, z-score bands, range regimes in currency pairs & \IN{stocks, USDINR}\newline\GL{EURUSD} & Reversion backtest\\
-\rowcolor{rowgrey}11 & \T{Intraday and session strategies}Opening-range breakout, VWAP reversion, India open, London open (FX/metals), US open & \IN{NIFTY fut, MCX}\newline\GL{US open, FX} & ORB system (\textbf{P3})\\
+\rowcolor{rowgrey}11 & \T{Intraday and session strategies}Opening-range breakout, VWAP reversion, India open, London open (FX/commodities), US open & \IN{NIFTY fut, MCX}\newline\GL{US open, FX} & ORB system (\textbf{P3})\\
 12 & \T{Backtesting engines}Vectorised vs.\ event-driven; backtrader/vectorbt; look-ahead, survivorship and data-snooping biases & All & Event-driven engine (\textbf{P4 start})\\
 \rowcolor{rowgrey}13 & \T{Real trading costs}STT, exchange fees, GST, stamp duty, SEBI fee; US commissions; crypto maker/taker fees and funding; slippage models & \IN{full Indian cost stack}\newline\GL{US, crypto} & Cost-aware results\\
 14 & \T{Robustness and Week-2 test}Walk-forward, out-of-sample, Monte Carlo resampling, parameter heat maps & All & Robustness report (\textbf{P4 done})\\
@@ -90,14 +90,14 @@
 % ---------------- Days 15-30 ----------------
 \noindent\begin{tabularx}{\textwidth}{@{}C{0.55cm}YL{3.55cm}L{2.75cm}@{}}
 \hr \thd{Day} & \thd{Topic and key content} & \thd{Markets} & \thd{Lab / output}\\
-\wk{Week 3 \textemdash\ Derivatives, currency and metals (Days 15\textendash 21)}
+\wk{Week 3 \textemdash\ Derivatives, currency and commodities (Days 15\textendash 21)}
 15 & \T{Options foundations}Calls, puts, payoffs, moneyness, put\textendash call parity, weekly vs.\ monthly expiries & \IN{NIFTY, BANKNIFTY, SENSEX}\newline\GL{SPX, SPY, QQQ} & Payoff plotter\\
 \rowcolor{rowgrey}16 & \T{Greeks and volatility}Delta, gamma, theta, vega; implied volatility, IV rank, skew, term structure; India VIX vs.\ VIX & \IN{India VIX}\newline\GL{CBOE VIX} & Greeks + IV dashboard (\textbf{P5 start})\\
 17 & \T{Option selling systems}Short straddle/strangle with stop rules, iron condor, expiry-day risk, margin after SEBI F\&O changes & \IN{index options}\newline\GL{SPX (paper)} & Straddle backtest\\
 \rowcolor{rowgrey}18 & \T{Option buying, spreads and event trades}Debit/credit spreads, calendars, ratio spreads; RBI policy, Union Budget, FOMC, earnings & \IN{events}\newline\GL{FOMC, US earnings} & Options system (\textbf{P5 done})\\
 19 & \T{Futures strategies}Calendar spreads, cash\textendash futures basis and arbitrage, rollover, GIFT Nifty vs.\ NIFTY gap & \IN{stock/index futures}\newline\GL{CME E-mini} & Basis monitor\\
 \rowcolor{rowgrey}20 & \T{Currency algo trading}USDINR/EURINR futures and options, interest-rate carry, RBI intervention regimes, DXY and global FX drivers & \IN{NSE CDS}\newline\GL{EURUSD, DXY} & USDINR system (\textbf{P6})\\
-21 & \T{Metals and commodity algos}MCX gold/silver/copper; COMEX and LME links; MCX\,=\,COMEX\,$\times$\,USDINR + duty spread; gold\textendash silver ratio; seasonality & \IN{MCX}\newline\GL{COMEX, LME} & Metals system (\textbf{P7}); Week-3 test\\
+21 & \T{Commodity algos}MCX gold/silver/copper; COMEX and LME links; MCX\,=\,COMEX\,$\times$\,USDINR + duty spread; gold\textendash silver ratio; seasonality & \IN{MCX}\newline\GL{COMEX, LME} & Commodities system (\textbf{P7}); Week-3 test\\
 \wk{Week 4 \textemdash\ Crypto, statistical arbitrage, ML and risk (Days 22\textendash 26)}
 22 & \T{Crypto markets and strategies}Spot vs.\ perpetuals, funding rate, basis/cash-and-carry, 24$\times$7 risk, exchange and custody risk & \IN{Indian exchanges, tax}\newline\GL{BTC/ETH perps} & Funding-rate bot on testnet (\textbf{P8})\\
 \rowcolor{rowgrey}23 & \T{Statistical arbitrage}Pairs trading, cointegration, ETF vs.\ index, cross-market spreads (HDFC Bank NSE vs.\ ADR) & \IN{NSE pairs}\newline\GL{ADRs, US pairs} & Pairs backtest\\
@@ -124,7 +124,7 @@ P2 & Momentum strategy: India vs.\ US & NIFTY 500 vs.\ S\&P 500 momentum portfol
 P4 & Event-driven backtester & Reusable engine with walk-forward and Monte Carlo testing & All & Intermediate\\
 \rowcolor{rowgrey}P5 & Index options system & Rule-based NIFTY/BANKNIFTY options strategy with Greeks-based adjustments; SPX comparison & \IN{}\,+\,\GL{} options & Intermediate\\
 P6 & Currency system & USDINR futures range/carry strategy benchmarked against EURUSD & \IN{}\,+\,\GL{} FX & Advanced\\
-\rowcolor{rowgrey}P7 & Metals system & MCX gold trend system + MCX vs.\ COMEX$\times$USDINR spread monitor & \IN{}\,+\,\GL{} metals & Advanced\\
+\rowcolor{rowgrey}P7 & Commodities system & MCX gold trend system + MCX vs.\ COMEX$\times$USDINR spread monitor & \IN{}\,+\,\GL{} commodities & Advanced\\
 P8 & Crypto funding/basis bot & BTC perpetual funding-rate strategy running on exchange testnet & \GL{} crypto & Advanced\\
 \rowcolor{rowgrey}P9 & Multi-asset portfolio + risk engine & Combine P2\textendash P8 with volatility targeting, loss limits and kill switch & All five classes & Advanced\\
 P10 & \textbf{Live trading capstone} & One strategy deployed via broker API/Tradetron: paper first, then small live capital; 2-week live report & Learner's choice & \textbf{Live}\\

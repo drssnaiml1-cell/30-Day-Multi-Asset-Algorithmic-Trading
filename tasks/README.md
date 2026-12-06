@@ -31,7 +31,7 @@ Every task uses **real market data** and ends with a **GitHub push**.
 | [13](day13.md) | Real trading costs | 🟡 🟢 |
 | [14](day14.md) | Robustness and release v0.2 (Project P4 done) | 🟡 |
 
-## Week 3 — Derivatives, currency and metals
+## Week 3 — Derivatives, currency and commodities
 
 | Day | Task | Data |
 |:-:|---|---|
@@ -41,7 +41,7 @@ Every task uses **real market data** and ends with a **GitHub push**.
 | [18](day18.md) | Spreads and event trades (Project P5 done) | 🔵 🟢 |
 | [19](day19.md) | Futures basis and calendar spreads | 🟢 |
 | [20](day20.md) | Currency algo system (Project P6) | 🔵 🟡 🟢 |
-| [21](day21.md) | Metals system (Project P7) and Week-3 test | 🟡 🟢 |
+| [21](day21.md) | Commodities system (Project P7) and Week-3 test | 🟡 🟢 |
 
 ## Week 4 — Crypto, statistical arbitrage, ML and risk
 

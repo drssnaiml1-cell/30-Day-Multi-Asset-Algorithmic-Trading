@@ -2,7 +2,7 @@
 
 # Day 20 · Currency algo system (Project P6)
 
-**Week 3 — Derivatives, currency and metals**
+**Week 3 — Derivatives, currency and commodities**
 
 [← Day 19](day19.md) &nbsp;·&nbsp; [All days](README.md) &nbsp;·&nbsp; [Day 21 →](day21.md)
 

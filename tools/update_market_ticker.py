@@ -5,7 +5,7 @@ Run by .github/workflows/market-data.yml every 15 minutes; output is pushed to t
 
     python tools/update_market_ticker.py --out out/
 
-Data: Yahoo Finance via yfinance (indices, FX, metals, US) and crypto pairs.
+Data: Yahoo Finance via yfinance (indices, FX, commodities, US) and crypto pairs.
 Quotes are delayed (NSE/BSE ~15 min) and for information only.
 """
 from __future__ import annotations
@@ -25,8 +25,8 @@ SYMBOLS = [
     ("INDIA VIX", "^INDIAVIX", "India", 2),
     ("USD/INR", "INR=X", "Currency", 4),
     ("EUR/USD", "EURUSD=X", "Currency", 4),
-    ("GOLD (COMEX)", "GC=F", "Metals", 1),
-    ("SILVER (COMEX)", "SI=F", "Metals", 3),
+    ("GOLD (COMEX)", "GC=F", "Commodities", 1),
+    ("SILVER (COMEX)", "SI=F", "Commodities", 3),
     ("S&P 500", "^GSPC", "Global", 2),
     ("NASDAQ-100", "^NDX", "Global", 2),
     ("BTC/USD", "BTC-USD", "Crypto", 0),

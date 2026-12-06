@@ -5,14 +5,14 @@
 Each strategy is coded, backtested on real data with full costs, and stress-tested.
 **Many do not survive costs; learning why is part of the course.**
 
-`EQ` equity · `FUT` futures · `OPT` options · `FX` currency · `MET` metals · `CRY` crypto · `ALL` multi-asset
+`EQ` equity · `FUT` futures · `OPT` options · `FX` currency · `COM` commodities · `CRY` crypto · `ALL` multi-asset
 
 </div>
 
 | Group | Strategy | Idea | Markets |
 |---|---|---|---|
 | **Trend & momentum** | Moving-average crossover | Follow trends with fast/slow averages | EQ FUT FX |
-| | Donchian / turtle breakout | Buy new highs, sell new lows, ATR stops | FUT MET |
+| | Donchian / turtle breakout | Buy new highs, sell new lows, ATR stops | FUT COM |
 | | Time-series momentum | Managed-futures style trend across assets | ALL |
 | | Cross-sectional momentum | Hold the strongest stocks, rebalance monthly | EQ |
 | | SuperTrend | ATR-based trend filter for intraday and swing | EQ OPT |
@@ -25,8 +25,8 @@ Each strategy is coded, backtested on real data with full costs, and stress-test
 | | Basket / PCA stat-arb | Trade residuals from factor models | EQ |
 | | ETF vs constituents | Price gaps between an ETF and its basket | EQ |
 | **Arbitrage & relative value** | Cash–futures basis | Spot vs futures cost-of-carry | FUT |
-| | Calendar spreads | Near vs far month futures | FUT MET |
-| | Cross-market spreads | MCX vs COMEX gold; NSE vs ADR | MET EQ |
+| | Calendar spreads | Near vs far month futures | FUT COM |
+| | Cross-market spreads | MCX vs COMEX gold; NSE vs ADR | COM EQ |
 | | Crypto cash-and-carry | Funding rate and basis capture | CRY |
 | **Options & volatility** | Short straddle / strangle | Sell premium with strict stop rules | OPT |
 | | Iron condor, credit spreads | Defined-risk premium selling | OPT |

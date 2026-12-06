@@ -10,7 +10,7 @@ Every task uses real market data. "type" tells students how fresh it is:
 WEEKS = {
     1: "Foundations: markets, rules, data",
     2: "Strategy design and backtesting",
-    3: "Derivatives, currency and metals",
+    3: "Derivatives, currency and commodities",
     4: "Crypto, statistical arbitrage, ML and risk",
     5: "Live deployment",
 }
@@ -219,7 +219,7 @@ DAYS = [
                 "Size positions in lots using Day 2 specs."],
          deliver=["fx_system.py", "fx_report.md"],
          checks=["Position size in whole lots"]),
-    dict(day=21, week=3, title="Metals system (Project P7) and Week-3 test",
+    dict(day=21, week=3, title="Commodities system (Project P7) and Week-3 test",
          goal="Link Indian and global gold prices.",
          data=[(BROKER, "realtime", "MCX GOLD and SILVER futures"),
                (YF, "delayed", "GC=F, SI=F, USDINR=X")],
@@ -227,7 +227,7 @@ DAYS = [
                 "Explain the gap: import duty, GST, contract months.",
                 "Build a gold trend system and a gold-silver ratio signal.",
                 "Week-3 test."],
-         deliver=["metals.py", "mcx_vs_comex.png", "P7 README"],
+         deliver=["commodities.py", "mcx_vs_comex.png", "P7 README"],
          checks=["Unit conversion shown step by step"]),
     # ---------------- WEEK 4 ----------------
     dict(day=22, week=4, title="Crypto funding and basis bot (Project P8)",
@@ -259,7 +259,7 @@ DAYS = [
          checks=["No random shuffle of time-series data"]),
     dict(day=25, week=4, title="Multi-asset portfolio and risk engine (Project P9)",
          goal="Combine strategies so one bad day cannot sink you.",
-         data=[("Return streams from P2-P8", "delayed", "Equity, options, FX, metals, crypto")],
+         data=[("Return streams from P2-P8", "delayed", "Equity, options, FX, commodities, crypto")],
          tasks=["Combine the strategy returns; scale to 10% annual volatility.",
                 "Correlation of strategies; risk contribution of each.",
                 "Build `RiskEngine`: max position, daily loss limit, kill switch. Unit-test it.",

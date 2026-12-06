@@ -1,8 +1,8 @@
 <div align="center">
 
-# Day 21 · Metals system (Project P7) and Week-3 test
+# Day 21 · Commodities system (Project P7) and Week-3 test
 
-**Week 3 — Derivatives, currency and metals**
+**Week 3 — Derivatives, currency and commodities**
 
 [← Day 20](day20.md) &nbsp;·&nbsp; [All days](README.md) &nbsp;·&nbsp; [Day 22 →](day22.md)
 
@@ -30,7 +30,7 @@
 
 - `submissions/day21/REPORT.md` — what you did, results, what surprised you
 - `submissions/day21/provenance.json` — every data source, symbols and fetch time
-- `submissions/day21/metals.py`
+- `submissions/day21/commodities.py`
 - `submissions/day21/mcx_vs_comex.png`
 - P7 README
 
@@ -48,6 +48,6 @@ python scripts/new_day.py 21          # creates submissions/day21/ from the temp
 # ... work, then:
 pytest -q
 git add submissions/day21 src tests
-git commit -m "day21: metals system (project p7) and week-3 test"
+git commit -m "day21: commodities system (project p7) and week-3 test"
 git push -u origin day-21            # open a pull request into main
 ```

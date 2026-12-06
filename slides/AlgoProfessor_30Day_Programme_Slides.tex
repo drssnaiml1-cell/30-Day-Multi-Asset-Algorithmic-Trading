@@ -214,7 +214,7 @@ Quadeye & about Rs 2.3 crore\\
 \column{0.48\textwidth}
 \begin{itemize}
 \item \textbf{Live daily:} 5:30--7:00 AM and 8:00--9:00 PM IST
-\item \textbf{Markets:} equity, options, currency, metals, crypto
+\item \textbf{Markets:} equity, options, currency, commodities, crypto
 \item \textbf{India + global:} NSE, BSE, MCX, NYSE, NASDAQ, CME, COMEX
 \end{itemize}
 \column{0.48\textwidth}
@@ -254,7 +254,7 @@ Quadeye & about Rs 2.3 crore\\
 \begin{frame}{Let's begin: which market do you watch first each morning?}
 \centering\vspace{6pt}
 \begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \i/\t/\s/\c in {0/Equity/{NIFTY, S\&P 500}/up,1/Options/{BANK NIFTY, SPX}/down,2/Currency/{USDINR, EURUSD}/gold,3/Metals/{Gold, Silver}/lup,4/Crypto/{BTC, ETH}/ldown}{
+\foreach \i/\t/\s/\c in {0/Equity/{NIFTY, S\&P 500}/up,1/Options/{BANK NIFTY, SPX}/down,2/Currency/{USDINR, EURUSD}/gold,3/Commodities/{Gold, Silver}/lup,4/Crypto/{BTC, ETH}/ldown}{
   \pgfmathtruncatemacro\st{\i+1}
   \begin{scope}[visible on=<\st->]
   \node[draw=\c,line width=1.6pt,fill=navy,rounded corners=8pt,minimum width=2.6cm,minimum height=2.6cm] at (\i*2.95,0) {};
@@ -384,7 +384,7 @@ Trading example & predict next-day return of a NIFTY stock & cluster markets int
 Equity & NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty & NYSE, NASDAQ, S\&P 500, Nasdaq-100 ETFs\\
 \rowcolor{goldlight}Options \& futures & NIFTY, BANKNIFTY, SENSEX options; India VIX & SPX, SPY, QQQ options; CME futures; CBOE VIX\\
 Currency & USDINR, EURINR, GBPINR, JPYINR & EURUSD, USDJPY, DXY, CME FX futures\\
-\rowcolor{goldlight}Metals & MCX Gold, Silver, Copper & COMEX gold and silver, LME base metals\\
+\rowcolor{goldlight}Commodities & MCX Gold, Silver, Crude Oil, Copper & COMEX gold and silver, LME base metals\\
 Crypto & FIU-registered exchanges, Indian tax rules & BTC and ETH spot, perpetuals, options\\
 \end{tabularx}
 \end{frame}
@@ -420,7 +420,7 @@ New York (EST) & 7:00--8:30 PM$^{*}$ & 9:30--10:30 AM\\
 \begin{tikzpicture}[x=1cm,y=1cm]
 \draw[navymid,line width=5pt,line cap=round] (0,0) -- (13,0);
 \foreach \i in {1,...,4}{\pgfmathtruncatemacro\s{\i+1}\draw[up,line width=5pt,visible on=<\s->] ({(\i-1)*3.25},0) -- (\i*3.25,0);}
-\foreach \i/\d/\t/\b/\c in {0/{Days 1--7}/Foundations/{Markets, rules, APIs,\\data pipeline, metrics}/lup,1/{Days 8--14}/{Strategy \&\\backtesting}/{Momentum, reversion,\\backtester, real costs}/up,2/{Days 15--21}/{Options, FX\\\& metals}/{Greeks, spreads,\\USDINR, MCX vs COMEX}/gold,3/{Days 22--26}/{Crypto, ML\\\& risk}/{Funding bot, ML/DL/RL,\\risk engine}/ldown,4/{Days 27--30}/Go live/{Production stack,\\paper to live, demo}/down}{
+\foreach \i/\d/\t/\b/\c in {0/{Days 1--7}/Foundations/{Markets, rules, APIs,\\data pipeline, metrics}/lup,1/{Days 8--14}/{Strategy \&\\backtesting}/{Momentum, reversion,\\backtester, real costs}/up,2/{Days 15--21}/{Options, FX\\\& commodities}/{Greeks, spreads,\\USDINR, MCX vs COMEX}/gold,3/{Days 22--26}/{Crypto, ML\\\& risk}/{Funding bot, ML/DL/RL,\\risk engine}/ldown,4/{Days 27--30}/Go live/{Production stack,\\paper to live, demo}/down}{
   \pgfmathtruncatemacro\s{\i+1}\begin{scope}[visible on=<\s->]\fill[\c] (\i*3.25,0) circle (0.32); \fill[white] (\i*3.25,0) circle (0.13);
   \node[text=gold,font=\bfseries\scriptsize] at (\i*3.25,0.75) {\d};
   \node[font=\bfseries\small,align=center,text=navy] at (\i*3.25,-0.95) {\t};
@@ -776,6 +776,27 @@ $R_a$ asset return \textbullet\ $R_b$ risk-free return \textbullet\ $\sigma_a$ s
 {\scriptsize\color{muted}Backtests are not promises of future returns.}
 \end{frame}
 
+% ======================================================== 10-STEP PROCESS
+\begin{frame}{The AlgoProfessor 10-step strategy process}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\t/\c in {1/{Mathematical \&\\statistical idea}/lup,2/{Translate\\into code}/lup,3/{Backtest on\\real data}/up,4/{Optimise,\\walk-forward}/up,5/{Strict\\stop-loss rule}/gold,6/{Test again,\\optimise again}/gold,7/{Paper trade,\\then live}/ldown,8/{First 1$\times$\\deployment}/ldown,9/{Scale\\up}/down,10/{Monitor Sharpe\\\& drawdown}/down}{
+  \pgfmathtruncatemacro\r{(\i-1)/5}
+  \pgfmathtruncatemacro\k{mod(\i-1,5)}
+  \pgfmathsetmacro\xx{\r==0 ? \k*2.85 : (4-\k)*2.85}
+  \pgfmathsetmacro\yy{-\r*2.45}
+  \begin{scope}[visible on=<\i->]
+  \node[draw=\c,line width=1.4pt,fill=navy,rounded corners=6pt,minimum width=2.55cm,minimum height=1.95cm] at (\xx,\yy) {};
+  \fill[\c] (\xx-0.9,\yy+0.58) circle (0.27);
+  \node[font=\bfseries\small,text=navy] at (\xx-0.9,\yy+0.58) {\i};
+  \node[text=white,font=\bfseries\scriptsize,align=center] at (\xx,\yy-0.25) {\t};
+  \end{scope}}
+\foreach \a/\b in {0/1,1/2,2/3,3/4}{\pgfmathtruncatemacro\s{\b+1}\draw[-{Stealth},gold,line width=1.3pt,visible on=<\s->] (\a*2.85+1.3,0) -- (\b*2.85-1.3,0);\draw[-{Stealth},gold,line width=1.3pt,visible on=<\the\numexpr\s+5\relax->] (\b*2.85-1.3,-2.45) -- (\a*2.85+1.3,-2.45);}
+\draw[-{Stealth},gold,line width=1.3pt,visible on=<6->] (4*2.85+1.3,0) to[out=0,in=0,looseness=0.9] (4*2.85+1.3,-2.45);
+\end{tikzpicture}\\[6pt]
+\visible<10->{\small Taught in AlgoProfessor strategy courses since 2018. No step is skipped before real capital is added.}
+\end{frame}
+
 % ======================================================== CONCEPTS
 \begin{frame}{Complete concept coverage}
 \renewcommand{\arraystretch}{1.45}\small
@@ -816,7 +837,7 @@ AI-driven & gradient boosting, LSTM / transformer forecasts, RL agents, LLM sent
 \begin{frame}{10 projects: from data pipeline to live}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \i/\p/\n/\c in {0/P1/{Data\\pipeline}/up,1/P2/{Momentum\\IN vs US}/up,2/P3/{Intraday\\ORB/VWAP}/lup,3/P4/{Back-\\tester}/lup,4/P5/{Index\\options}/lup,5/P6/Currency/gold,6/P7/Metals/gold,7/P8/{Crypto\\bot}/gold,8/P9/{Risk\\engine}/gold,9/P10/{LIVE\\capstone}/down}{
+\foreach \i/\p/\n/\c in {0/P1/{Data\\pipeline}/up,1/P2/{Momentum\\IN vs US}/up,2/P3/{Intraday\\ORB/VWAP}/lup,3/P4/{Back-\\tester}/lup,4/P5/{Index\\options}/lup,5/P6/Currency/gold,6/P7/Commodities/gold,7/P8/{Crypto\\bot}/gold,8/P9/{Risk\\engine}/gold,9/P10/{LIVE\\capstone}/down}{
   \pgfmathtruncatemacro\s{\i+1}\begin{scope}[visible on=<\s->]\pgfmathsetmacro{\h}{1.3+\i*0.36}
   \fill[\c!22] (\i*1.38,0) rectangle ++(1.22,\h); \draw[\c,line width=1.2pt,rounded corners=3pt] (\i*1.38,0) rectangle ++(1.22,\h);
   \node[font=\bfseries\small,text=\c!70!black] at (\i*1.38+0.61,\h-0.35) {\p};

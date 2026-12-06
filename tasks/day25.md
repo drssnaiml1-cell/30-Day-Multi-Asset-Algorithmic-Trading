@@ -14,7 +14,7 @@
 
 | Source | Freshness | What to pull |
 |---|---|---|
-| Return streams from P2-P8 | 🟡 delayed | Equity, options, FX, metals, crypto |
+| Return streams from P2-P8 | 🟡 delayed | Equity, options, FX, commodities, crypto |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
 

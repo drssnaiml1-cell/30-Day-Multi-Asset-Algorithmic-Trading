@@ -177,7 +177,7 @@ def stats() -> None:
 WEEKS = [
     ("WEEK 1", "Foundations", LUP, ["Market map", "Contract specs", "SEBI · RBI rules", "Broker APIs", "Data pipeline", "Risk metrics"]),
     ("WEEK 2", "Strategy & backtesting", UP, ["Indicators", "Momentum", "Mean reversion", "Intraday ORB", "Backtester", "Real costs"]),
-    ("WEEK 3", "Options, FX & metals", GOLD, ["Live chains", "Greeks · IV", "Spreads", "Futures basis", "USDINR", "MCX vs COMEX"]),
+    ("WEEK 3", "Options, FX & commodities", GOLD, ["Live chains", "Greeks · IV", "Spreads", "Futures basis", "USDINR", "MCX vs COMEX"]),
     ("WEEK 4", "Crypto, ML & risk", LDOWN, ["Funding bot", "Pairs · stat-arb", "ML · DL", "RL agents", "Risk engine", "Execution"]),
     ("WEEK 5", "Go live", DOWN, ["Production stack", "Paper to live", "Monitoring", "Demo · v1.0"]),
 ]
@@ -219,9 +219,9 @@ def mindmap() -> None:
                      f'<circle cx="{lx}" cy="{ly:.0f}" r="5" fill="none" stroke="{col}" stroke-width="2" class="ping" style="animation-delay:{tw:.2f}s"/>'
                      f'{t(lx+dx, ly_txt, leaf, 15, MIST, "normal", anchor)}</g>')
         body += (f'<g class="pop" style="animation-delay:{d+0.3:.2f}s">'
-                 f'<rect x="{hx-98}" y="{hy-36}" width="196" height="72" rx="15" fill="none" stroke="{col}" stroke-width="3" class="glow" style="animation-delay:{hl:.2f}s"/>'
-                 f'<rect x="{hx-92}" y="{hy-30}" width="184" height="60" rx="12" fill="{NAVY}" stroke="{col}" stroke-width="2.5"/>'
-                 f'<rect x="{hx-92}" y="{hy-30}" width="184" height="60" rx="12" fill="{col}" class="fillhl" style="animation-delay:{hl:.2f}s"/>'
+                 f'<rect x="{hx-114}" y="{hy-36}" width="228" height="72" rx="15" fill="none" stroke="{col}" stroke-width="3" class="glow" style="animation-delay:{hl:.2f}s"/>'
+                 f'<rect x="{hx-108}" y="{hy-30}" width="216" height="60" rx="12" fill="{NAVY}" stroke="{col}" stroke-width="2.5"/>'
+                 f'<rect x="{hx-108}" y="{hy-30}" width="216" height="60" rx="12" fill="{col}" class="fillhl" style="animation-delay:{hl:.2f}s"/>'
                  f'{t(hx, hy-6, wk, 12, col, "700", extra=LS2)}{t(hx, hy+16, name, 17, WHITE, "700")}</g>')
     body += (f'<circle cx="{cx}" cy="{cy}" r="78" fill="url(#glow)" class="pulse"/>'
              f'<circle cx="{cx}" cy="{cy}" r="80" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="6 10" class="spin"/>'
@@ -305,7 +305,7 @@ def teaching_plan() -> None:
                      f'{t(x+cw/2, y0+84, rel[d], 13, GOLD, "700")}</g>')
     body += f'<rect class="sweep" x="{x0}" y="{y0-2}" width="4" height="52" rx="2" fill="{GOLD2}"/>'
     lx = 30
-    for w, name in [(1, "Week 1 Foundations"), (2, "Week 2 Strategy"), (3, "Week 3 Options · FX · Metals"),
+    for w, name in [(1, "Week 1 Foundations"), (2, "Week 2 Strategy"), (3, "Week 3 Options · FX · Commodities"),
                     (4, "Week 4 Crypto · ML · Risk"), (5, "Week 5 Go live")]:
         body += f'<rect x="{lx}" y="224" width="14" height="14" rx="3" fill="{cols[w]}"/>' + t(lx+20, 236, name, 14, MIST, "normal", "start")
         lx += 20 + len(name) * 7.4 + 30
@@ -353,7 +353,7 @@ def assessment() -> None:
 def skill_outcome() -> None:
     W, H = 1200, 360
     skills = [("Market structure & data engineering", 90), ("Statistics for trading", 85), ("Backtesting without bias", 90),
-              ("Options, FX, metals & crypto", 80), ("Machine learning signals", 75), ("Deep learning & RL (applied)", 60),
+              ("Options, FX, commodities & crypto", 80), ("Machine learning signals", 75), ("Deep learning & RL (applied)", 60),
               ("Risk management & execution", 85), ("Production deployment & GitHub", 90)]
     body = f'<rect width="{W}" height="{H}" rx="18" fill="{NAVY2}"/>' + t(40, 44, "TARGET COMPETENCY BY DAY 30", 14, GOLD, "700", "start", 'letter-spacing="3"')
     for i, (name, lvl) in enumerate(skills):
@@ -419,7 +419,7 @@ def toolkit() -> None:
 def projects_path() -> None:
     W, H = 1200, 450
     proj = [("P1", "Data pipeline", "F"), ("P2", "Momentum IN vs US", "F"), ("P3", "Intraday ORB/VWAP", "I"),
-            ("P4", "Backtester", "I"), ("P5", "Index options", "I"), ("P6", "Currency", "A"), ("P7", "Metals", "A"),
+            ("P4", "Backtester", "I"), ("P5", "Index options", "I"), ("P6", "Currency", "A"), ("P7", "Commodities", "A"),
             ("P8", "Crypto bot", "A"), ("P9", "Risk engine", "A"), ("P10", "LIVE capstone", "L")]
     ICONS = ["database", "trend", "clock", "rewind", "payoff", "fx", "bars", "coin", "shield", "live"]
     lv = {"F": (UP, "FOUNDATION"), "I": (LUP, "INTERMEDIATE"), "A": (GOLD, "ADVANCED"), "L": (DOWN, "LIVE")}
@@ -631,6 +631,53 @@ def banner() -> None:
              "@keyframes sg{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}")
     save("banner.svg", body, W, H, "AlgoProfessor 30-Day Multi-Asset Algorithmic Trading: live-style scrolling candlestick chart and market ticker", style, defs)
 
+STEPS10 = [
+    ("Mathematical & statistical idea", "sigma"), ("Translate into code", "code"),
+    ("Backtest on real data", "rewind"), ("Optimise, walk-forward", "tree"),
+    ("Strict stop-loss rule", "shield"), ("Re-test & re-optimise", "bars"),
+    ("Paper trade, then live", "live"), ("First 1\u00d7 deployment", "rocket"),
+    ("Scale up", "trend"), ("Monitor Sharpe & drawdown", "clock"),
+]
+
+
+def strategy_process() -> None:
+    W, H = 1200, 500
+    cols = [LUP, LUP, UP, UP, GOLD, GOLD, LDOWN, LDOWN, DOWN, DOWN]
+    cw, ch = 206, 150
+    pos = []
+    for i in range(10):
+        r, k = divmod(i, 5)
+        k = k if r == 0 else 4 - k
+        pos.append((30 + k * 230, 92 + r * 200))
+    body = f'<rect width="{W}" height="{H}" rx="18" fill="{NAVY2}"/>'
+    body += t(40, 50, "ALGOPROFESSOR 10-STEP STRATEGY PROCESS \u00b7 IDEA TO LIVE", 17, GOLD, "bold", "start", 'letter-spacing="2"')
+    # snake connector through card centres
+    c = [(x + cw / 2, y + ch / 2) for x, y in pos]
+    d = f"M{c[0][0]},{c[0][1]} " + " ".join(f"L{x},{y}" for x, y in c[1:5])
+    d += f" C{c[4][0] + 150},{c[4][1]} {c[5][0] + 150},{c[5][1]} {c[5][0]},{c[5][1]} "
+    d += " ".join(f"L{x},{y}" for x, y in c[6:])
+    body += f'<path d="{d}" fill="none" stroke="{MUTED}" stroke-opacity=".25" stroke-width="4"/>'
+    body += f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="3" stroke-dasharray="10 14" class="flow"/>'
+    body += f'<circle r="7" fill="{GOLD2}"><animateMotion dur="15s" repeatCount="indefinite" path="{d}"/></circle>'
+    for i, ((x, y), (title, ic), col) in enumerate(zip(pos, STEPS10, cols, strict=True)):
+        dl = i * 1.5
+        body += (f'<g class="rise" style="animation-delay:{i * 0.12:.2f}s">'
+                 f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{NAVY}" stroke="{col}" stroke-width="2"/>'
+                 f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{col}" class="lt" style="animation-delay:{dl:.2f}s"/>'
+                 f'<rect x="{x - 4}" y="{y - 4}" width="{cw + 8}" height="{ch + 8}" rx="17" fill="none" stroke="{col}" stroke-width="3" class="lt2" style="animation-delay:{dl:.2f}s"/>'
+                 f'<circle cx="{x + 30}" cy="{y + 30}" r="18" fill="{col}"/>'
+                 + t(x + 30, y + 36, str(i + 1), 17, NAVY2, "bold")
+                 + icon(ic, x + cw - 34, y + 32, col)
+                 )
+        for j, line in enumerate(wrap(title, 18)):
+            body += t(x + cw / 2, y + 88 + j * 22, line, 17, WHITE, "bold")
+        body += '</g>'
+    body += t(W / 2, H - 14, "Every step on real market data with real costs \u00b7 no step skipped before capital is added", 14, MUTED, "normal")
+    style = (".flow{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-48}}"
+             + lit_css("lt", 15, 0.28, 10) + lit_css("lt2", 15, 1, 10)
+             + ".rise{animation:ri .8s cubic-bezier(.2,.7,.2,1) backwards}@keyframes ri{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}")
+    save("strategy_process_animated.svg", body, W, H, "AlgoProfessor 10-step strategy process from idea to live trading", style)
+
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
@@ -644,3 +691,4 @@ if __name__ == "__main__":
     skill_outcome()
     toolkit()
     projects_path()
+    strategy_process()

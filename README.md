@@ -27,6 +27,7 @@
   <a href="#-global-classroom"><img src="https://img.shields.io/badge/🌍_Global_Classroom-2BB673?style=flat-square" alt="Global classroom"></a>
   <a href="#-daily-tasks--projects"><img src="https://img.shields.io/badge/🧪_Daily_Tasks-E2655A?style=flat-square" alt="Daily tasks"></a>
   <a href="#-strategy-library"><img src="https://img.shields.io/badge/📈_Strategies-C9A227?style=flat-square" alt="Strategies"></a>
+  <a href="#-the-algoprofessor-10-step-strategy-process"><img src="https://img.shields.io/badge/🪜_10--Step_Process-2BB673?style=flat-square" alt="10-step process"></a>
   <a href="#-earlier-algoprofessor-strategy-courses"><img src="https://img.shields.io/badge/🏅_Earlier_Courses-0B1F3A?style=flat-square" alt="Earlier courses"></a>
   <a href="#-assessment"><img src="https://img.shields.io/badge/📊_Assessment-E2655A?style=flat-square" alt="Assessment"></a>
   <a href="#-programme-materials"><img src="https://img.shields.io/badge/🗂️_Materials-0B1F3A?style=flat-square" alt="Materials"></a>
@@ -41,7 +42,7 @@
 </p>
 
 > **AlgoProfessor AI R&D Solutions · Hyderabad, India · live algorithmic trading courses since 2018**<br>
-> Foundation to live trading across **equity, options, currency, metals and crypto**, in **Indian and international markets**.<br>
+> Foundation to live trading across **equity, options, currency, commodities and crypto**, in **Indian and international markets**.<br>
 > 100% online · live daily **5:30–7:00 AM** and **8:00–9:00 PM IST** · real market data in every task · one GitHub push every day.
 
 ## 🎬 Watch the programme video
@@ -95,7 +96,7 @@
 </details>
 
 <details>
-<summary><b>🟨 WEEK 3 — Derivatives, currency and metals</b> &nbsp;·&nbsp; <code>Days 15–21</code> &nbsp;·&nbsp; <code>17.5 Hrs</code> &nbsp;·&nbsp; <code>PO1 · PO3 · PO4</code></summary>
+<summary><b>🟨 WEEK 3 — Derivatives, currency and commodities</b> &nbsp;·&nbsp; <code>Days 15–21</code> &nbsp;·&nbsp; <code>17.5 Hrs</code> &nbsp;·&nbsp; <code>PO1 · PO3 · PO4</code></summary>
 <br>
 
 | Topics | |
@@ -103,9 +104,9 @@
 | **Options** | live NIFTY / BANKNIFTY / SPX chains · put–call parity · Greeks · implied volatility, smile and term structure |
 | **Option strategies** | short straddle with stop rules (forward paper test) · spreads, iron condor · RBI / FOMC event trades |
 | **Futures** | cash–futures basis · cost of carry · calendar spreads · BTC dated-futures basis |
-| **Currency and metals** | USDINR vs RBI reference rate · carry and range systems · MCX vs COMEX × USDINR · gold–silver ratio |
+| **Currency and commodities** | USDINR vs RBI reference rate · carry and range systems · MCX vs COMEX × USDINR · gold–silver ratio |
 
-📋 [Day 15](tasks/day15.md) [16](tasks/day16.md) [17](tasks/day17.md) [18](tasks/day18.md) [19](tasks/day19.md) [20](tasks/day20.md) [21](tasks/day21.md) · 🧩 **P5** Options · **P6** Currency · **P7** Metals
+📋 [Day 15](tasks/day15.md) [16](tasks/day16.md) [17](tasks/day17.md) [18](tasks/day18.md) [19](tasks/day19.md) [20](tasks/day20.md) [21](tasks/day21.md) · 🧩 **P5** Options · **P6** Currency · **P7** Commodities
 </details>
 
 <details>
@@ -214,7 +215,7 @@
 | **Equity** | NYSE, NASDAQ, S&P 500, Nasdaq-100 ETFs | NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty |
 | **Options & futures** | SPX, SPY, QQQ options; CME index futures; CBOE VIX | NIFTY, BANKNIFTY, SENSEX options; India VIX |
 | **Currency** | EURUSD, USDJPY, DXY, CME FX futures | USDINR, EURINR, GBPINR, JPYINR |
-| **Metals** | COMEX gold and silver, LME base metals | MCX Gold, Silver, Copper |
+| **Commodities** | COMEX gold and silver, LME base metals | MCX Gold, Silver, Crude Oil, Copper |
 | **Crypto** | BTC and ETH spot, perpetuals, options | FIU-registered exchanges, Indian tax rules |
 
 📡 Where the data comes from: **[DATA_SOURCES.md](DATA_SOURCES.md)**
@@ -237,7 +238,7 @@ Every day has one task on **real market data**, submitted as a pull request. Eve
 | P4 | Event-driven backtester | 2 | [12](tasks/day12.md) [14](tasks/day14.md) | All | 🟩 Intermediate |
 | P5 | Index options system | 3 | [15](tasks/day15.md) [18](tasks/day18.md) | NIFTY, BANKNIFTY, SPX | 🟩 Intermediate |
 | P6 | Currency system | 3 | [20](tasks/day20.md) | USDINR, EURUSD, DXY | 🟡 Advanced |
-| P7 | Metals system | 3 | [21](tasks/day21.md) | MCX, COMEX | 🟡 Advanced |
+| P7 | Commodities system | 3 | [21](tasks/day21.md) | MCX, COMEX | 🟡 Advanced |
 | P8 | Crypto funding/basis bot | 4 | [22](tasks/day22.md) | BTC, ETH perpetuals | 🟡 Advanced |
 | P9 | Multi-asset risk engine | 4 | [25](tasks/day25.md) | All five | 🟡 Advanced |
 | P10 | **Live trading capstone** | 5 | [27](tasks/day27.md) [28](tasks/day28.md) [29](tasks/day29.md) [30](tasks/day30.md) | Learner's choice | ⭐ **Live** |
@@ -275,6 +276,25 @@ Every day has one task on **real market data**, submitted as a pull request. Eve
 📄 Full table with markets: **[STRATEGIES.md](STRATEGIES.md)**
 
 ---
+
+## 🪜 The AlgoProfessor 10-step strategy process
+
+<p align="center"><img src="assets/strategy_process_animated.svg" width="100%" alt="AlgoProfessor 10-step strategy process from idea to live"></p>
+
+Every strategy in this programme follows the same 10 steps that AlgoProfessor has taught in its [strategy courses](https://algoprofessor.weebly.com/algo-professor-strategy-courses.html) since 2018. No step is skipped before real capital is added.
+
+| Step | What you do | Where in the 30 days |
+|:--:|:--|:--|
+| 1 | **Strategy idea, mathematical and statistical**: write the hypothesis and the edge you expect | Days 8–11, 23 |
+| 2 | **Translate into code**: clean, tested Python | Days 4–9 |
+| 3 | **Backtest** on real data, no look-ahead | Day 12 |
+| 4 | **Optimise** parameters with walk-forward, not curve-fitting | Day 14 |
+| 5 | **Strict stop-loss rule**: per trade, per day, kill switch | Days 17, 25 |
+| 6 | **Test again, optimise again**: out-of-sample, full costs, Monte Carlo | Days 13–14 |
+| 7 | **Paper trade, then live trade** | Days 17, 28 |
+| 8 | **First 1× deployment**: smallest size, one lot or one unit | Day 28 |
+| 9 | **Scale up** only after live results match the backtest | Days 28–29 |
+| 10 | **Monitor**: Sharpe ratio, drawdown and live-vs-backtest drift, every day | Day 29 |
 
 ## 🏅 Earlier AlgoProfessor strategy courses
 
@@ -367,7 +387,7 @@ Quant research and HFT firms led the **December 2026 placement season at IIT Bom
 |:-:|---|---|
 | 1 | Clean, reproducible multi-market data pipelines | Quant Developer · Data Engineer (markets) |
 | 2 | Unbiased backtests with real costs | Quant Analyst · Strategy Developer |
-| 3 | Options, Greeks, FX and metals systems | Derivatives Analyst · Algo Trader |
+| 3 | Options, Greeks, FX and commodities systems | Derivatives Analyst · Algo Trader |
 | 4 | ML / DL / RL signals and a risk engine | Quant Researcher · Risk Analyst · Data Scientist (Finance) |
 | 5 | Running a strategy live and reconciling it | Algo Trader · Trading Systems Engineer |
 
@@ -415,7 +435,7 @@ Quant research and HFT firms led the **December 2026 placement season at IIT Bom
 | Product | What it is |
 |---|---|
 | **GitHub portfolio** | 30 daily submissions with reports and data provenance, CI green |
-| **Strategy library** | Your own code for momentum, mean reversion, options, FX, metals, crypto and pairs |
+| **Strategy library** | Your own code for momentum, mean reversion, options, FX, commodities, crypto and pairs |
 | **Trading toolkit** | Data pipeline, event-driven backtester, Indian cost model, risk engine |
 | **Live report** | Two weeks of live or paper results, reconciled against the backtest |
 | **Certificate** | AlgoProfessor certificate with a unique ID and your GitHub link |

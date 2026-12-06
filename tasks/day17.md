@@ -2,7 +2,7 @@
 
 # Day 17 · Option selling, forward paper test
 
-**Week 3 — Derivatives, currency and metals**
+**Week 3 — Derivatives, currency and commodities**
 
 [← Day 16](day16.md) &nbsp;·&nbsp; [All days](README.md) &nbsp;·&nbsp; [Day 18 →](day18.md)
 
