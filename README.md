@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="#-watch-the-programme-video"><img src="https://img.shields.io/badge/🎬_Video-E2655A?style=flat-square" alt="Video"></a>
   <a href="#-syllabus"><img src="https://img.shields.io/badge/📘_Syllabus-0B1F3A?style=flat-square" alt="Syllabus"></a>
   <a href="#-statistics-vs-ml-vs-dl-vs-rl"><img src="https://img.shields.io/badge/🧠_Stats_vs_ML_vs_DL_vs_RL-E2655A?style=flat-square" alt="Stats vs ML vs DL vs RL"></a>
   <a href="#-three-layer-learning"><img src="https://img.shields.io/badge/🏛️_Three_Layers-0B1F3A?style=flat-square" alt="Three layers"></a>
@@ -41,6 +42,15 @@
 > **AlgoProfessor AI R&D Solutions · Hyderabad, India · live algorithmic trading courses since 2018**<br>
 > Foundation to live trading across **equity, options, currency, metals and crypto**, in **Indian and international markets**.<br>
 > 100% online · live daily **5:30–7:00 AM** and **8:00–9:00 PM IST** · real market data in every task · one GitHub push every day.
+
+## 🎬 Watch the programme video
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=58JSy647tZg" title="Watch on YouTube">
+    <img src="https://img.youtube.com/vi/58JSy647tZg/hqdefault.jpg" alt="AlgoProfessor programme video on YouTube" width="720">
+  </a><br>
+  <a href="https://www.youtube.com/watch?v=58JSy647tZg"><img src="https://img.shields.io/badge/▶_Watch_on_YouTube-E2655A?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch on YouTube"></a>
+</p>
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/market-data/market.json"><img src="https://raw.githubusercontent.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/market-data/market_ticker.svg" alt="Market snapshot: NIFTY 50, BANKNIFTY, SENSEX, India VIX, USD/INR, EUR/USD, gold, silver, S&amp;P 500, NASDAQ-100, BTC, ETH (delayed, refreshed every 15 minutes)" width="100%"></a><br>
