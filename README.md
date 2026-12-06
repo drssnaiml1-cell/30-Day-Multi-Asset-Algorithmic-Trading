@@ -215,7 +215,7 @@
 | **Equity** | NYSE, NASDAQ, S&P 500, Nasdaq-100 ETFs | NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty |
 | **Options & futures** | SPX, SPY, QQQ options; CME index futures; CBOE VIX | NIFTY, BANKNIFTY, SENSEX options; India VIX |
 | **Currency** | EURUSD, USDJPY, DXY, CME FX futures | USDINR, EURINR, GBPINR, JPYINR |
-| **Commodities** | COMEX gold and silver, LME base metals | MCX Gold, Silver, Crude Oil, Copper |
+| **Commodities** | COMEX gold and silver, NYMEX crude, LME copper | MCX Gold, Silver, Crude Oil, Copper |
 | **Crypto** | BTC and ETH spot, perpetuals, options | FIU-registered exchanges, Indian tax rules |
 
 📡 Where the data comes from: **[DATA_SOURCES.md](DATA_SOURCES.md)**
