@@ -28,6 +28,12 @@ def day_md(d: dict) -> str:
 
     deliver = "\n".join(fmt(x) for x in d["deliver"])
     checks = "\n".join(f"- {c}" for c in d["checks"])
+    lesson = ROOT / "lessons" / f"day{nn}"
+    lesson_md = ""
+    if lesson.exists():
+        lesson_md = (f"\n## 📚 Lesson pack\n\n"
+                     f"Slides, notebook, interview questions and three-level homework: "
+                     f"[lessons/day{nn}](../lessons/day{nn}/README.md)\n")
     return f"""<div align="center">
 
 # Day {nn} · {d['title']}
@@ -47,7 +53,7 @@ def day_md(d: dict) -> str:
 {data_rows}
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
-
+{lesson_md}
 ## 🛠️ Tasks
 
 {tasks}

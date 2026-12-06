@@ -19,6 +19,10 @@
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
 
+## 📚 Lesson pack
+
+Slides, notebook, interview questions and three-level homework: [lessons/day01](../lessons/day01/README.md)
+
 ## 🛠️ Tasks
 
 - [ ] Write `market_clock.py` that downloads the data above and converts every timestamp to Asia/Kolkata.
