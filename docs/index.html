@@ -171,6 +171,9 @@ header.solid{background:rgba(5,14,28,.88);backdrop-filter:blur(10px);border-bott
 
 
 /* 10-step process */
+.proc-anim{display:block;width:100%;height:auto;margin-top:34px;border-radius:18px;border:1px solid rgba(201,162,39,.45);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+@media(min-width:761px){.proc,.prog-line{display:none}}
+@media(max-width:760px){.proc-anim{display:none}}
 .proc{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px;counter-reset:s}
 @media(max-width:980px){.proc{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.proc{grid-template-columns:1fr}}
@@ -440,6 +443,7 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
   <div class="wrap">
     <div class="reveal"><div class="kicker">The AlgoProfessor 10-step strategy process</div><h2>From idea to live, one step at a time.</h2>
       <p class="lead">Every strategy in the programme follows the same 10 steps taught in AlgoProfessor's <a href="https://algoprofessor.weebly.com/algo-professor-strategy-courses.html">strategy courses</a> since 2018. No step is skipped before real capital is added.</p></div>
+    <img class="proc-anim reveal" src="strategy_process_animated.svg" width="1200" height="560" alt="Animated AlgoProfessor 10-step strategy process: idea, code, backtest, optimise, stop-loss, re-test, paper then live, first 1x deployment, scale up, monitor" loading="lazy">
     <div class="proc"><div class="glass ps reveal" style="--c:var(--lup);--i:0"><div class="num">1</div><div class="day">DAYS 8–11</div><h3>Mathematical &amp; statistical idea</h3><p>Write the hypothesis and the edge you expect.</p></div><div class="glass ps reveal" style="--c:var(--lup);--i:1"><div class="num">2</div><div class="day">DAYS 4–9</div><h3>Translate into code</h3><p>Clean, tested Python on the starter toolkit.</p></div><div class="glass ps reveal" style="--c:var(--up);--i:2"><div class="num">3</div><div class="day">DAY 12</div><h3>Backtest</h3><p>Real data, real costs, no look-ahead.</p></div><div class="glass ps reveal" style="--c:var(--up);--i:3"><div class="num">4</div><div class="day">DAY 14</div><h3>Optimise</h3><p>Walk-forward tuning, not curve-fitting.</p></div><div class="glass ps reveal" style="--c:var(--gold);--i:4"><div class="num">5</div><div class="day">DAYS 17, 25</div><h3>Strict stop-loss rule</h3><p>Per trade, per day and a kill switch.</p></div><div class="glass ps reveal" style="--c:var(--gold);--i:5"><div class="num">6</div><div class="day">DAYS 13–14</div><h3>Test again, optimise again</h3><p>Out-of-sample, full costs, Monte Carlo.</p></div><div class="glass ps reveal" style="--c:var(--ldown);--i:6"><div class="num">7</div><div class="day">DAYS 17, 28</div><h3>Paper trade, then live</h3><p>Forward test before any capital.</p></div><div class="glass ps reveal" style="--c:var(--ldown);--i:7"><div class="num">8</div><div class="day">DAY 28</div><h3>First 1× deployment</h3><p>Smallest size: one lot or one unit.</p></div><div class="glass ps reveal" style="--c:var(--down);--i:8"><div class="num">9</div><div class="day">DAYS 28–29</div><h3>Scale up</h3><p>Only when live results match the backtest.</p></div><div class="glass ps reveal" style="--c:var(--down);--i:9"><div class="num">10</div><div class="day">DAY 29</div><h3>Monitor</h3><p>Sharpe ratio, drawdown and live-vs-backtest drift, daily.</p></div></div>
     <div class="prog-line" aria-hidden="true"><i></i></div>
   </div>

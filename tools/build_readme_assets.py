@@ -832,6 +832,8 @@ def strategy_process() -> None:
     style = (".flow{animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}"
              ".rise{animation:ri .8s cubic-bezier(.2,.7,.2,1) backwards}@keyframes ri{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}")
     save("strategy_process_animated.svg", body, W, H, "AlgoProfessor 10-step strategy process from idea to live trading", style, defs)
+    # same graphic for the programme website (GitHub Pages serves docs/)
+    (OUT.parent / "docs" / "strategy_process_animated.svg").write_text((OUT / "strategy_process_animated.svg").read_text(encoding="utf-8"), encoding="utf-8")
 
 
 if __name__ == "__main__":

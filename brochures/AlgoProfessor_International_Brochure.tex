@@ -1,4 +1,4 @@
-% AlgoProfessor -- International Brochure (8-page A4 booklet)
+% AlgoProfessor -- International Brochure (16-page A4 booklet)
 % Compile: pdflatex AlgoProfessor_International_Brochure.tex (run twice)
 % Needs algoprofessor-logo.png in the same folder.
 \documentclass[11pt]{article}
@@ -10,13 +10,14 @@
 \usepackage[a4paper,left=18mm,right=18mm,top=22mm,bottom=20mm]{geometry}
 \usepackage[table]{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,arrows.meta}
 \usepackage{graphicx}
 \usepackage{amssymb}
 \usepackage{enumitem}
 \usepackage{array,tabularx,booktabs}
 \usepackage[most]{tcolorbox}
 \usepackage{eso-pic}
+\usepackage{qrcode}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -33,6 +34,8 @@
 \definecolor{mist}{HTML}{B9C6DA}
 \definecolor{up}{HTML}{2BB673}
 \definecolor{down}{HTML}{D9534F}
+\definecolor{lup}{HTML}{3FA877}
+\definecolor{ldown}{HTML}{E07A70}
 
 \newcolumntype{Y}{>{\leavevmode\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\leavevmode\raggedright\arraybackslash}p{#1}}
@@ -619,9 +622,234 @@ Live capstone P10 & 30\%\\
 \newpage
 
 % =====================================================================
-% PAGE 7 -- FACULTY, TOOLS, WHO
+% PAGE 11 -- 10-STEP STRATEGY PROCESS
 % =====================================================================
 \pageframe{11}
+\vspace*{4mm}
+\eyebrow{The AlgoProfessor method}
+\bighead{The 10-step strategy process}
+\lead{Every strategy in the programme goes from idea to live through the same 10 steps that AlgoProfessor has taught in its strategy courses since 2018. No step is skipped before real capital is added.}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[draw=lup,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s0) at (0,0) {};
+\fill[lup] (8,-8) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (8,-8) {1};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=lup!75!black] at (81,-8) {DAYS 8--11};
+\node[anchor=north west,text width=72mm,align=left] at (5,-15) {{\sffamily\bfseries\large\color{navy}Mathematical \& statistical idea}\\[2pt]{\small\color{ink}Write the hypothesis and the edge you expect}};
+\node[draw=lup,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s1) at (90,0) {};
+\fill[lup] (98,-8) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (98,-8) {2};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=lup!75!black] at (171,-8) {DAYS 4--9};
+\node[anchor=north west,text width=72mm,align=left] at (95,-15) {{\sffamily\bfseries\large\color{navy}Translate into code}\\[2pt]{\small\color{ink}Clean, tested Python on the starter toolkit}};
+\node[draw=up,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s2) at (0,-32) {};
+\fill[up] (8,-40) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (8,-40) {3};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=up!75!black] at (81,-40) {DAY 12};
+\node[anchor=north west,text width=72mm,align=left] at (5,-47) {{\sffamily\bfseries\large\color{navy}Backtest on real data}\\[2pt]{\small\color{ink}Real costs, no look-ahead}};
+\node[draw=up,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s3) at (90,-32) {};
+\fill[up] (98,-40) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (98,-40) {4};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=up!75!black] at (171,-40) {DAY 14};
+\node[anchor=north west,text width=72mm,align=left] at (95,-47) {{\sffamily\bfseries\large\color{navy}Optimise, walk-forward}\\[2pt]{\small\color{ink}Tune on rolling windows, not curve-fitting}};
+\node[draw=gold,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s4) at (0,-64) {};
+\fill[gold] (8,-72) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (8,-72) {5};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=gold!75!black] at (81,-72) {DAYS 17, 25};
+\node[anchor=north west,text width=72mm,align=left] at (5,-79) {{\sffamily\bfseries\large\color{navy}Strict stop-loss rule}\\[2pt]{\small\color{ink}Per trade, per day and a kill switch}};
+\node[draw=gold,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s5) at (90,-64) {};
+\fill[gold] (98,-72) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (98,-72) {6};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=gold!75!black] at (171,-72) {DAYS 13--14};
+\node[anchor=north west,text width=72mm,align=left] at (95,-79) {{\sffamily\bfseries\large\color{navy}Test again, optimise again}\\[2pt]{\small\color{ink}Out-of-sample, full costs, Monte Carlo}};
+\node[draw=ldown,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s6) at (0,-96) {};
+\fill[ldown] (8,-104) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (8,-104) {7};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=ldown!75!black] at (81,-104) {DAYS 17, 28};
+\node[anchor=north west,text width=72mm,align=left] at (5,-111) {{\sffamily\bfseries\large\color{navy}Paper trade, then live}\\[2pt]{\small\color{ink}Forward test before any capital}};
+\node[draw=ldown,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s7) at (90,-96) {};
+\fill[ldown] (98,-104) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (98,-104) {8};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=ldown!75!black] at (171,-104) {DAY 28};
+\node[anchor=north west,text width=72mm,align=left] at (95,-111) {{\sffamily\bfseries\large\color{navy}First 1$\times$ deployment}\\[2pt]{\small\color{ink}Smallest size: one lot or one unit}};
+\node[draw=down,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s8) at (0,-128) {};
+\fill[down] (8,-136) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (8,-136) {9};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=down!75!black] at (81,-136) {DAYS 28--29};
+\node[anchor=north west,text width=72mm,align=left] at (5,-143) {{\sffamily\bfseries\large\color{navy}Scale up}\\[2pt]{\small\color{ink}Only when live results match the backtest}};
+\node[draw=down,line width=1.2pt,fill=white,rounded corners=4pt,minimum width=84mm,minimum height=26mm,anchor=north west] (s9) at (90,-128) {};
+\fill[down] (98,-136) circle (5);\node[font=\sffamily\bfseries\small,text=navy] at (98,-136) {10};
+\node[anchor=east,font=\sffamily\bfseries\scriptsize,text=down!75!black] at (171,-136) {DAY 29};
+\node[anchor=north west,text width=72mm,align=left] at (95,-143) {{\sffamily\bfseries\large\color{navy}Monitor}\\[2pt]{\small\color{ink}Sharpe ratio, drawdown and live-vs-backtest drift}};
+\draw[-{Stealth},gold,line width=1.3pt] (s0.east) -- (s1.west);
+\draw[-{Stealth},gold,line width=1.3pt,rounded corners=3pt] (s1.south) -- ++(0,-3) -| (s2.north);
+\draw[-{Stealth},gold,line width=1.3pt] (s2.east) -- (s3.west);
+\draw[-{Stealth},gold,line width=1.3pt,rounded corners=3pt] (s3.south) -- ++(0,-3) -| (s4.north);
+\draw[-{Stealth},gold,line width=1.3pt] (s4.east) -- (s5.west);
+\draw[-{Stealth},gold,line width=1.3pt,rounded corners=3pt] (s5.south) -- ++(0,-3) -| (s6.north);
+\draw[-{Stealth},gold,line width=1.3pt] (s6.east) -- (s7.west);
+\draw[-{Stealth},gold,line width=1.3pt,rounded corners=3pt] (s7.south) -- ++(0,-3) -| (s8.north);
+\draw[-{Stealth},gold,line width=1.3pt] (s8.east) -- (s9.west);
+\end{tikzpicture}
+\vfill
+\begin{goldbox}\small\color{ink}\textbf{Every step on real market data with real costs.} Steps 1--6 happen in backtests; steps 7--10 happen with paper money first and then the learner's own small capital, within personal loss limits.\end{goldbox}
+\newpage
+
+% =====================================================================
+% PAGE 12 -- 30-FACTOR CHECKLIST
+% =====================================================================
+\pageframe{12}
+\vspace*{4mm}
+\eyebrow{Before any strategy goes live}
+\bighead{The 30-factor strategy checklist}
+\lead{Each strategy is checked against 30 factors in five groups. Tick them off on this page, or use the interactive version on the programme website.}
+\begin{tcbraster}[raster columns=2,raster column skip=5mm,raster row skip=4mm,raster valign=top]
+\begin{tcolorbox}[enhanced,colback=white,colframe=lup,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\large\color{navy}Market data and regime}\hfill{\sffamily\bfseries\small\color{lup}8}\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]\color{ink}
+\item[\color{lup}$\square$] Time series analysis
+\item[\color{lup}$\square$] India VIX
+\item[\color{lup}$\square$] Global VIX
+\item[\color{lup}$\square$] 52-week high or low
+\item[\color{lup}$\square$] Every 500-point move up or down
+\item[\color{lup}$\square$] NIFTY vs gold vs crude oil
+\item[\color{lup}$\square$] Gap-up or gap-down days
+\item[\color{lup}$\square$] Non-correlation of different patterns
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=down,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\large\color{navy}Risk and performance}\hfill{\sffamily\bfseries\small\color{down}7}\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]\color{ink}
+\item[\color{down}$\square$] Initial risk management
+\item[\color{down}$\square$] Different stop-loss mechanisms
+\item[\color{down}$\square$] ROI
+\item[\color{down}$\square$] Sharpe ratio
+\item[\color{down}$\square$] Equity curve
+\item[\color{down}$\square$] Cumulative profit
+\item[\color{down}$\square$] Return target judged against drawdown and risk
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\large\color{navy}Event calendar}\hfill{\sffamily\bfseries\small\color{gold}6}\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]\color{ink}
+\item[\color{gold}$\square$] News events: RBI policy, GDP, Budget days
+\item[\color{gold}$\square$] Earnings dates
+\item[\color{gold}$\square$] Weekly expiry-day performance
+\item[\color{gold}$\square$] Monthly expiry-day performance
+\item[\color{gold}$\square$] Pandemic days
+\item[\color{gold}$\square$] Election result days
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=up,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\large\color{navy}Options structure}\hfill{\sffamily\bfseries\small\color{up}5}\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]\color{ink}
+\item[\color{up}$\square$] Option Greeks
+\item[\color{up}$\square$] Option size
+\item[\color{up}$\square$] Strike identification
+\item[\color{up}$\square$] Counter idea
+\item[\color{up}$\square$] Entry time, stop-loss and exit
+\end{itemize}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{4mm}
+\begin{tcolorbox}[enhanced,colback=white,colframe=navymid,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\large\color{navy}Mathematics and machine learning}\hfill{\sffamily\bfseries\small\color{navymid}4}\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]\color{ink}
+\item[\color{navymid}$\square$] Mathematical formula
+\item[\color{navymid}$\square$] Normal distribution curve
+\item[\color{navymid}$\square$] Optimisation
+\item[\color{navymid}$\square$] Latest machine-learning methods
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+% =====================================================================
+% PAGE 13 -- PRODUCTS + EARLIER COURSES
+% =====================================================================
+\pageframe{13}
+\vspace*{4mm}
+\eyebrow{The AlgoProfessor family}
+\bighead{AlgoProfessor products}
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=5mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=up,boxrule=0.8pt,toprule=3pt,arc=4pt,left=9pt,right=9pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\Large\color{navy}Algo Trading Strategy Courses\par}
+{\sffamily\small\color{up!70!black}algotrading.algoprofessor.com\par}\vspace{5pt}
+{\small\color{ink}Strategy courses for NIFTY and BANK NIFTY index options.\par}
+\begin{itemize}\small\color{ink}
+\item Six-module curriculum and five strategy courses
+\item Interactive 30-factor checklist
+\item Options backtester with 45 metrics
+\item Option pricer with Greeks, position sizing
+\item AI tutor that explains concepts
+\end{itemize}
+\vspace{2pt}\qrcode[height=20mm]{https://www.algotrading.algoprofessor.com/}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,toprule=3pt,arc=4pt,left=9pt,right=9pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\Large\color{navy}QuantOracle\texttrademark\par}
+{\sffamily\small\color{golddark}quant.algoprofessor.com\par}\vspace{5pt}
+{\small\color{ink}AI market-intelligence platform for NIFTY, BANKNIFTY and top NSE stocks.\par}
+\begin{itemize}\small\color{ink}
+\item CoreSignal\texttrademark\ and AlphaEdge\texttrademark\ forecasting engines
+\item Support and resistance zones
+\item Multi-leg options strategy backtests
+\item Data upload, API integrations, PDF reports
+\end{itemize}
+\vspace{2pt}\qrcode[height=20mm]{https://www.quant.algoprofessor.com/}
+\end{tcolorbox}
+\end{tcbraster}
+{\footnotesize\color{muted}Both platforms state that they are for education only, are not SEBI-registered advice and are not investment advice.\par}
+
+\vspace{9mm}
+\eyebrow{Since 2018}
+\bighead{Earlier strategy courses}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}L{70mm}L{24mm}Y@{}}
+\rowcolor{navy}{\sffamily\bfseries\color{white}Strategy course} & {\sffamily\bfseries\color{white}Market} & {\sffamily\bfseries\color{white}What learners build}\\
+\sffamily\bfseries\color{navy}Dynamic Multi-Leg NIFTY Strategy & NIFTY & Greeks-based multi-leg setups, backtests, drawdown and Sharpe review\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Reinforcement Machine Learning BANK NIFTY Bot & BANK NIFTY & An RL-driven trading bot\\
+\sffamily\bfseries\color{navy}Green Diamond Dynamic NIFTY Strategy & NIFTY & The 10-step build, from idea to scaling up\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}NIFTY Strategy & NIFTY & The 10-step build, test and monitor process\\
+\sffamily\bfseries\color{navy}King BANK NIFTY Green Machine Learning Bot & BANK NIFTY & An ML bot with an India VIX regime rule\\
+\end{tabularx}
+\vspace{6pt}
+{\small\color{ink}Built on TradeTron and in Python. Now enrolling Batch 67.\par}
+\newpage
+
+% =====================================================================
+% PAGE 14 -- EXPLORE ONLINE (QR codes)
+% =====================================================================
+\pageframe{14}
+\vspace*{4mm}
+\eyebrow{Scan with your phone}
+\bighead{Explore the programme online}
+\lead{Everything in this brochure is live online: the full syllabus, all 30 daily tasks, starter code, slides and a 3D website with live market charts.}
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=4mm,raster row skip=5mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}Programme website\par}\vspace{2pt}{\footnotesize\color{muted}3D market, live TradingView charts, interactive checklist\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=up,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}GitHub repository\par}\vspace{2pt}{\footnotesize\color{muted}Syllabus, 30 daily tasks, starter code, CI checks\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=down,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://www.youtube.com/watch?v=58JSy647tZg}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}Programme video\par}\vspace{2pt}{\footnotesize\color{muted}How the programme runs\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=navymid,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/tree/main/slides}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}Programme slides\par}\vspace{2pt}{\footnotesize\color{muted}55 animated slides and a printable handout\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=up,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://www.algotrading.algoprofessor.com/}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}Algo Trading courses\par}\vspace{2pt}{\footnotesize\color{muted}Strategy courses, backtester, checklist\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,toprule=3pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt,halign=center]
+\qrcode[height=26mm]{https://www.quant.algoprofessor.com/}\par\vspace{6pt}
+{\sffamily\bfseries\color{navy}QuantOracle\par}\vspace{2pt}{\footnotesize\color{muted}AI market-intelligence platform\par}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{6mm}
+\begin{navybox}
+{\sffamily\bfseries\color{goldsoft}On the website\par}\vspace{3pt}
+{\small\color{white}A live 3D candlestick market \textbullet\ TradingView charts with RSI, MACD and a technical rating for NIFTY, BANK NIFTY, USDINR, gold, crude oil, S\&P 500 and Bitcoin \textbullet\ the 10-step process and 30-factor checklist \textbullet\ delayed quotes refreshed every 15 minutes\par}
+\end{navybox}
+\newpage
+
+% =====================================================================
+% PAGE 7 -- FACULTY, TOOLS, WHO
+% =====================================================================
+\pageframe{15}
 \vspace*{4mm}
 \eyebrow{Programme lead}
 \begin{navybox}
@@ -727,6 +955,8 @@ Live capstone P10 & 30\%\\
 {\sffamily\color{white}ceo@algoprofessor.com\\www.algoprofessor.com\par}
 \vspace{6pt}
 {\sffamily\small\color{mist}AlgoProfessor AI R\&D Solutions\\Hyderabad, India\par}
+\vspace{6pt}
+{\sffamily\footnotesize\color{white}algotrading.algoprofessor.com\\quant.algoprofessor.com\par}
 \end{minipage}
 \vspace{9mm}
 
@@ -743,7 +973,8 @@ Live capstone P10 & 30\%\\
 \vfill
 \begin{tikzpicture}
   \node[fill=white,rounded corners=5pt,inner sep=5pt]{\includegraphics[height=16mm]{algoprofessor-logo.png}};
-\end{tikzpicture}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}\node[fill=white,rounded corners=5pt,inner sep=4pt]{\qrcode[height=18mm]{https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/}};\end{tikzpicture}\hspace{3mm}\begin{minipage}[b]{38mm}{\sffamily\bfseries\footnotesize\color{gold}SCAN FOR THE\\PROGRAMME WEBSITE\par}\end{minipage}
 \vspace{6mm}
 
 {\scriptsize\color{mist}Educational programme. Trading involves a real risk of loss and most retail derivatives traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision, through brokers and exchanges permitted in their country. Not investment advice. Firm names on this brochure describe the industry benchmark only; AlgoProfessor is not affiliated with or endorsed by them.\par}
