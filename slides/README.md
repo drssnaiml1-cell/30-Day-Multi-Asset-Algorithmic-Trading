@@ -2,7 +2,7 @@
 
 | File | Use |
 |:--|:--|
-| [`AlgoProfessor_30Day_Programme_Slides.pdf`](AlgoProfessor_30Day_Programme_Slides.pdf) | **Present**: 55 slides with step-by-step builds, animated live-candle charts and 8 quiz slides (265 pages, one per build step) |
+| [`AlgoProfessor_30Day_Programme_Slides.pdf`](AlgoProfessor_30Day_Programme_Slides.pdf) | **Present**: 57 slides with step-by-step builds, animated live-candle charts and 8 quiz slides (278 pages, one per build step) |
 | [`AlgoProfessor_30Day_Programme_Handout.pdf`](AlgoProfessor_30Day_Programme_Handout.pdf) | **Share / print**: one page per slide, everything visible, quiz answers shown |
 | [`AlgoProfessor_30Day_Programme_Slides.tex`](AlgoProfessor_30Day_Programme_Slides.tex) | LaTeX source |
 

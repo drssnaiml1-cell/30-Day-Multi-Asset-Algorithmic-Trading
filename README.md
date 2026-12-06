@@ -30,6 +30,7 @@
   <a href="#-the-algoprofessor-10-step-strategy-process"><img src="https://img.shields.io/badge/🪜_10--Step_Process-2BB673?style=flat-square" alt="10-step process"></a>
   <a href="#-the-30-factor-strategy-checklist"><img src="https://img.shields.io/badge/✅_30--Factor_Checklist-7ED9A8?style=flat-square" alt="30-factor checklist"></a>
   <a href="#-algoprofessor-products"><img src="https://img.shields.io/badge/🧩_Products-C9A227?style=flat-square" alt="AlgoProfessor products"></a>
+  <a href="DISCLAIMER.md"><img src="https://img.shields.io/badge/⚖️_Disclaimer-E2655A?style=flat-square" alt="Disclaimer"></a>
   <a href="#-earlier-algoprofessor-strategy-courses"><img src="https://img.shields.io/badge/🏅_Earlier_Courses-0B1F3A?style=flat-square" alt="Earlier courses"></a>
   <a href="#-assessment"><img src="https://img.shields.io/badge/📊_Assessment-E2655A?style=flat-square" alt="Assessment"></a>
   <a href="#-programme-materials"><img src="https://img.shields.io/badge/🗂️_Materials-0B1F3A?style=flat-square" alt="Materials"></a>
@@ -383,7 +384,7 @@ Certificate on demo day: all 30 daily tasks + P1–P10 + written exam + viva.
 | 13 | [**Quant & HFT Career Track**](syllabus/AlgoProfessor_Quant_HFT_Career_Track.pdf) | Full 24-week programme design | `LaTeX` · `PDF` |
 | 14 | [**3D website**](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) | Live 3D candlestick market, scroll-driven camera, live quotes · [classic brochure](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/brochure.html) | `Three.js` · `HTML` |
 | 15 | [**Cost model**](config/india_costs.yaml) | STT, exchange, SEBI, stamp duty, GST with sources | `YAML` |
-| 16 | [**Programme slides**](slides/) | 55 animated Beamer slides with quizzes + printable handout | `LaTeX` · `PDF` |
+| 16 | [**Programme slides**](slides/) | 57 animated Beamer slides with quizzes + printable handout | `LaTeX` · `PDF` |
 
 All documents use **Times New Roman** and the **navy-and-gold** colour scheme.
 
@@ -473,6 +474,8 @@ Quant research and HFT firms led the **December 2026 placement season at IIT Bom
 
 ## 📝 Enrol
 
+> **Disclaimer:** not SEBI-registered · no buy/sell calls or tips · educational only · see [DISCLAIMER.md](DISCLAIMER.md)
+
 <table align="center">
 <tr><th>🇮🇳 Learners in India</th><th>🌍 International learners</th></tr>
 <tr><td align="center"><h2>₹2,00,000</h2></td><td align="center"><h2>USD 3,000</h2></td></tr>
@@ -539,7 +542,7 @@ print(metrics.summary(nifty["Close"].pct_change().dropna()))
 ├── tools/                 build_readme_assets.py (animated SVGs)
 ├── config/                india_costs.yaml (verify rates before use)
 ├── brochures/             international booklet + tri-fold (LaTeX + PDF)
-├── slides/                55-slide animated programme deck + handout (LaTeX Beamer + PDF)
+├── slides/                57-slide animated programme deck + handout (LaTeX Beamer + PDF)
 ├── syllabus/              2-page syllabus + Quant & HFT career track (LaTeX + PDF)
 ├── docs/                  3D website + classic brochure (GitHub Pages)
 ├── assets/                README graphics, logo, certificate
@@ -572,6 +575,17 @@ print(metrics.summary(nifty["Close"].pct_change().dropna()))
 
 - © 2026 AlgoProfessor AI R&D Solutions. All rights reserved. Course content, brochures and code may not be copied or resold without written permission.
 - The AlgoProfessor name and logo belong to AlgoProfessor AI R&D Solutions.
+
+> [!IMPORTANT]
+> **Disclaimer (Dr S Satyanarayana, AlgoProfessor)**
+> - I am not a SEBI-registered investment adviser or research analyst.
+> - We do not provide any buy or sell calls, messages, posts, recommendations or tips.
+> - All content is non-advisory; every trading decision is at your own discretion.
+> - No claims; all rights reserved.
+> - I am not responsible for your profit or loss.
+> - All videos and materials are for educational purposes only.
+>
+> Full text: [DISCLAIMER.md](DISCLAIMER.md)
 
 > [!WARNING]
 > **Educational programme.** Trading involves a real risk of loss and most retail derivatives traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision, through brokers and exchanges permitted in their country. Nothing here is investment advice.

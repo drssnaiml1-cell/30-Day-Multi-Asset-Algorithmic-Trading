@@ -266,6 +266,12 @@ tr.hl td{color:#fff;font-weight:700;background:rgba(201,162,39,.12)}
 .inc li{padding:4px 0 4px 26px;position:relative;color:var(--muted);font-size:15px}
 .inc li::before{content:"▲";position:absolute;left:0;color:var(--up);font-size:12px;top:7px}
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--gold);color:var(--navy);padding:10px 14px;border-radius:8px;font-weight:700}.skip:focus{left:8px}
+.disc{max-width:860px;margin:0 auto 22px;padding:20px 24px;border:1px solid rgba(226,101,90,.55);border-radius:14px;background:rgba(226,101,90,.07);text-align:left}
+.disc h3{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:8px;letter-spacing:1px}
+.disc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+@media(max-width:700px){.disc ul{grid-template-columns:1fr}}
+.disc li{position:relative;padding-left:18px;font-size:13.5px;color:#C9D3E3}
+.disc li::before{content:"\25B8";position:absolute;left:0;color:var(--down)}
 footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;text-align:center;color:#8FA0BA;font-size:13px}
 .no-webgl #webgl{display:none}
 .no-webgl body{background:radial-gradient(ellipse at 70% 20%,#1C3B66,#050E1C 70%)}
@@ -580,7 +586,8 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
 <section id="enrol">
   <div class="wrap">
     <div class="reveal" style="text-align:center"><div class="kicker">Enrol</div><h2>January 2027 cohort · 30–40 seats</h2>
-      <p class="lead" style="margin:0 auto">Entry by a short aptitude test in probability, mental maths and coding.</p></div>
+      <p class="lead" style="margin:0 auto">Entry by a short aptitude test in probability, mental maths and coding.</p>
+      <p class="small" style="margin-top:10px">Not SEBI-registered · no buy/sell calls or tips · educational only · <a href="#disc-h">disclaimer</a></p></div>
     <div class="grid price" style="margin-top:34px">
       <div class="glass pc in reveal tilt"><div class="who">LEARNERS IN INDIA</div><div class="amt">₹2,00,000</div>
         <ul class="inc"><li>75 live hours + recordings</li><li>30 daily real-data tasks</li><li>10 projects, live capstone</li><li>Certificate with portfolio link</li></ul></div>
@@ -598,6 +605,10 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
 
 <footer>
   <div class="wrap">
+<div class="disc" role="note" aria-labelledby="disc-h">
+      <h3 id="disc-h">Disclaimer</h3>
+      <ul><li>I am not a SEBI-registered investment adviser or research analyst.</li><li>We do not provide any buy or sell calls, messages, posts, recommendations or tips.</li><li>All content is non-advisory; every trading decision is at your own discretion.</li><li>No claims; all rights reserved.</li><li>I am not responsible for your profit or loss.</li><li>All videos and materials are for educational purposes only.</li></ul>
+    </div>
     <p style="max-width:860px;margin:0 auto 14px">Educational programme. Trading involves a real risk of loss and most retail derivatives traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision, through brokers permitted in their country. Not investment advice.</p>
     <p>© 2026 AlgoProfessor AI R&amp;D Solutions, Hyderabad · All rights reserved</p>
   </div>
