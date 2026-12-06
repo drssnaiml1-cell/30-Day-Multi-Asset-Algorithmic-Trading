@@ -4,6 +4,8 @@ Run from the repo root:  python tools/build_readme_assets.py
 """
 from __future__ import annotations
 
+import math
+import random
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -631,52 +633,205 @@ def banner() -> None:
              "@keyframes sg{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}")
     save("banner.svg", body, W, H, "AlgoProfessor 30-Day Multi-Asset Algorithmic Trading: live-style scrolling candlestick chart and market ticker", style, defs)
 
+
+
+def _mini(i: int, x: float, y: float, col: str) -> str:
+    """Small looping animation that illustrates step i inside its card (area x+18..x+188, y+46..y+94)."""
+    L, T, R, B = x + 22, y + 48, x + 184, y + 92
+    A = 'repeatCount="indefinite"'
+    if i == 0:  # bell curve draws itself, sigma markers
+        pts = " ".join(f"{L + k * 4.05:.1f},{B - 40 * math.exp(-((k - 20) / 7) ** 2):.1f}" for k in range(41))
+        return (f'<line x1="{L}" y1="{B}" x2="{R}" y2="{B}" stroke="{MUTED}" stroke-opacity=".5"/>'
+                f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.6" stroke-dasharray="260" stroke-dashoffset="260">'
+                f'<animate attributeName="stroke-dashoffset" values="260;0;0;260" keyTimes="0;.45;.85;1" dur="3s" {A}/></polyline>'
+                + "".join(f'<line x1="{L + 81 + d * 28}" y1="{B - 2}" x2="{L + 81 + d * 28}" y2="{B - 44}" stroke="{GOLD}" stroke-dasharray="2 3" opacity=".7">'
+                          f'<animate attributeName="opacity" values="0;.8;0" dur="3s" begin="{abs(d) * .3:.1f}s" {A}/></line>' for d in (-1, 0, 1))
+                + f'<text x="{R}" y="{T + 10}" text-anchor="end" font-family="{FONT}" font-size="18" font-weight="700" fill="{GOLD2}">&#963;</text>')
+    if i == 1:  # code lines type out with a blinking cursor
+        out = ""
+        for k, (w, c) in enumerate([(110, col), (78, GOLD2), (130, LUP), (64, col)]):
+            yy = T + 4 + k * 11
+            out += (f'<rect x="{L + (14 if k in (1, 2) else 0)}" y="{yy}" height="6" rx="3" fill="{c}" width="0">'
+                    f'<animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{k * .18:.2f};{k * .18 + .17:.2f};.9;1" dur="3s" {A}/></rect>')
+        out += (f'<rect x="{L}" y="{T + 46}" width="7" height="2" fill="{WHITE}"><animate attributeName="opacity" values="1;0;1" dur=".8s" {A}/></rect>'
+                f'<text x="{R}" y="{T + 10}" text-anchor="end" font-family="monospace" font-size="13" font-weight="700" fill="{col}">py</text>')
+        return out
+    if i == 2:  # candles appear, equity curve draws
+        out, v = "", [6, 10, 8, 15, 13, 20, 18, 26, 30]
+        for k, val in enumerate(v):
+            cx = L + 8 + k * 18
+            up = k == 0 or val >= v[k - 1]
+            c = UP if up else DOWN
+            out += (f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{k * .08:.2f};{k * .08 + .05:.2f};.9;1" dur="3s" {A}/>'
+                    f'<line x1="{cx}" y1="{B - val - 10}" x2="{cx}" y2="{B - val + 6}" stroke="{c}" stroke-width="1.4"/>'
+                    f'<rect x="{cx - 4}" y="{B - val - 6}" width="8" height="9" fill="{c}" rx="1"/></g>')
+        eq = " ".join(f"{L + 8 + k * 18},{B - 10 - val * 1.25:.0f}" for k, val in enumerate(v))
+        out += (f'<polyline points="{eq}" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200">'
+                f'<animate attributeName="stroke-dashoffset" values="200;200;0;0;200" keyTimes="0;.3;.8;.9;1" dur="3s" {A}/></polyline>')
+        return out
+    if i == 3:  # parameter bars search, best one glows gold
+        out = ""
+        for k in range(7):
+            hs = [12, 30, 22, 40, 18, 26, 10]
+            h0 = hs[k]
+            vals = f"{h0};{hs[(k + 3) % 7]};{hs[(k + 5) % 7]};{h0}"
+            best = k == 3
+            out += (f'<rect x="{L + 6 + k * 22}" width="14" rx="2" fill="{GOLD if best else col}" opacity="{1 if best else .55}" y="{B - h0}" height="{h0}">'
+                    f'<animate attributeName="height" values="{vals}" dur="2.4s" {A}/>'
+                    f'<animate attributeName="y" values="{";".join(str(B - int(q)) for q in vals.split(";"))}" dur="2.4s" {A}/></rect>')
+        out += f'<text x="{L + 75}" y="{T + 2}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="700" fill="{GOLD2}">best</text>'
+        return out
+    if i == 4:  # price falls into the stop-loss line, SL flashes, exits
+        path = f"M{L},{T + 8} L{L + 40},{T + 18} L{L + 70},{T + 12} L{L + 110},{T + 34} L{L + 128},{B - 8}"
+        return (f'<line x1="{L}" y1="{B - 8}" x2="{R}" y2="{B - 8}" stroke="{DOWN}" stroke-width="2" stroke-dasharray="6 4"/>'
+                f'<path d="{path}" fill="none" stroke="{col}" stroke-width="2.4"/>'
+                f'<circle r="4.5" fill="{WHITE}"><animateMotion dur="3s" {A} path="{path}"/></circle>'
+                f'<g><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.8;.88;1" dur="3s" {A}/>'
+                f'<rect x="{R - 34}" y="{B - 22}" width="34" height="16" rx="4" fill="{DOWN}"/>'
+                f'<text x="{R - 17}" y="{B - 10}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="700" fill="{WHITE}">EXIT</text></g>'
+                f'<text x="{L}" y="{B + 1}" font-family="{FONT}" font-size="10" font-weight="700" fill="{DOWN}" dy="-12">SL</text>')
+    if i == 5:  # re-test loop: rotating arrows and OOS / IS labels swapping
+        cx, cy = x + 103, y + 70
+        return (f'<g><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="2.6s" {A}/>'
+                f'<path d="M{cx - 20},{cy} A20,20 0 0 1 {cx + 18},{cy - 8}" fill="none" stroke="{col}" stroke-width="3"/>'
+                f'<path d="M{cx + 18},{cy - 8} l-1,-9 l8,6 z" fill="{col}"/>'
+                f'<path d="M{cx + 20},{cy} A20,20 0 0 1 {cx - 18},{cy + 8}" fill="none" stroke="{GOLD2}" stroke-width="3"/>'
+                f'<path d="M{cx - 18},{cy + 8} l1,9 l-8,-6 z" fill="{GOLD2}"/></g>'
+                f'<text x="{L + 4}" y="{cy + 4}" font-family="{FONT}" font-size="12" font-weight="700" fill="{col}">IS<animate attributeName="opacity" values="1;.25;1" dur="2.6s" {A}/></text>'
+                f'<text x="{R - 4}" y="{cy + 4}" text-anchor="end" font-family="{FONT}" font-size="12" font-weight="700" fill="{GOLD2}">OOS<animate attributeName="opacity" values=".25;1;.25" dur="2.6s" {A}/></text>')
+    if i == 6:  # paper -> live toggle
+        tx, ty = x + 73, y + 58
+        return (f'<rect x="{tx}" y="{ty}" width="60" height="26" rx="13" fill="{MID}">'
+                f'<animate attributeName="fill" values="{MID};{MID};{UP};{UP};{MID}" keyTimes="0;.4;.5;.9;1" dur="3s" {A}/></rect>'
+                f'<circle cx="{tx + 13}" cy="{ty + 13}" r="10" fill="{WHITE}"><animate attributeName="cx" values="{tx + 13};{tx + 13};{tx + 47};{tx + 47};{tx + 13}" keyTimes="0;.4;.5;.9;1" dur="3s" {A}/></circle>'
+                f'<text x="{tx - 8}" y="{ty + 17}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="700" fill="{MIST}">PAPER<animate attributeName="opacity" values="1;1;.3;.3;1" keyTimes="0;.4;.5;.9;1" dur="3s" {A}/></text>'
+                f'<text x="{tx + 68}" y="{ty + 17}" font-family="{FONT}" font-size="11" font-weight="700" fill="{UP}">LIVE<animate attributeName="opacity" values=".3;.3;1;1;.3" keyTimes="0;.4;.5;.9;1" dur="3s" {A}/></text>')
+    if i == 7:  # rocket lifts off with a 1x tag and pulse rings
+        rx, ry = x + 103, y + 76
+        return ("".join(f'<circle cx="{rx}" cy="{ry}" r="6" fill="none" stroke="{col}" stroke-width="2">'
+                        f'<animate attributeName="r" values="6;26" dur="2s" begin="{k * .66:.2f}s" {A}/>'
+                        f'<animate attributeName="opacity" values=".9;0" dur="2s" begin="{k * .66:.2f}s" {A}/></circle>' for k in range(3))
+                + f'<g><animateTransform attributeName="transform" type="translate" values="0 6;0 -6;0 6" dur="1.6s" {A}/>'
+                f'<path d="M{rx},{ry - 22} q8,10 7,22 l-14,0 q-1,-12 7,-22z" fill="{WHITE}"/>'
+                f'<circle cx="{rx}" cy="{ry - 9}" r="3" fill="{col}"/>'
+                f'<path d="M{rx - 4},{ry + 1} l4,9 l4,-9z" fill="{GOLD}"><animate attributeName="opacity" values="1;.3;1" dur=".3s" {A}/></path></g>'
+                f'<text x="{R}" y="{T + 10}" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="700" fill="{GOLD2}">1&#215;</text>')
+    if i == 8:  # position size grows 1x 2x 3x
+        out = ""
+        for k, (lab, h) in enumerate([("1&#215;", 12), ("2&#215;", 24), ("3&#215;", 38)]):
+            bx = L + 20 + k * 46
+            kt = f"0;{.15 + k * .2:.2f};{.3 + k * .2:.2f};.9;1"
+            out += (f'<rect x="{bx}" width="30" rx="3" fill="{col}" y="{B}" height="0">'
+                    f'<animate attributeName="height" values="0;0;{h};{h};0" keyTimes="{kt}" dur="3s" {A}/>'
+                    f'<animate attributeName="y" values="{B};{B};{B - h};{B - h};{B}" keyTimes="{kt}" dur="3s" {A}/></rect>'
+                    f'<text x="{bx + 15}" y="{B + 1}" dy="-{h + 4}" text-anchor="middle" font-family="{FONT}" font-size="10" font-weight="700" fill="{GOLD2}" opacity="0">{lab}'
+                    f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="{kt}" dur="3s" {A}/></text>')
+        return out
+    # i == 9: live sparkline scrolls, Sharpe gauge needle swings
+    pts = " ".join(f"{k * 9},{12 * math.sin(k * .7) + 6 * math.sin(k * 1.9):.1f}" for k in range(36))
+    gx, gy = R - 26, B - 4
+    return (f'<clipPath id="spc"><rect x="{L}" y="{T}" width="104" height="44"/></clipPath>'
+            f'<g clip-path="url(#spc)"><g transform="translate({L},{T + 22})"><polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2">'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;-153 0" dur="3s" {A}/></polyline></g></g>'
+            f'<path d="M{gx - 22},{gy} A22,22 0 0 1 {gx + 22},{gy}" fill="none" stroke="{MID}" stroke-width="6"/>'
+            f'<path d="M{gx - 22},{gy} A22,22 0 0 1 {gx},{gy - 22}" fill="none" stroke="{DOWN}" stroke-width="6" opacity=".7"/>'
+            f'<path d="M{gx},{gy - 22} A22,22 0 0 1 {gx + 22},{gy}" fill="none" stroke="{UP}" stroke-width="6" opacity=".7"/>'
+            f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy - 18}" stroke="{WHITE}" stroke-width="2.4">'
+            f'<animateTransform attributeName="transform" type="rotate" values="-50 {gx} {gy};40 {gx} {gy};20 {gx} {gy};55 {gx} {gy};-50 {gx} {gy}" dur="3s" {A}/></line>'
+            f'<circle cx="{gx}" cy="{gy}" r="3" fill="{WHITE}"/>')
+
+
 STEPS10 = [
-    ("Mathematical & statistical idea", "sigma"), ("Translate into code", "code"),
-    ("Backtest on real data", "rewind"), ("Optimise, walk-forward", "tree"),
-    ("Strict stop-loss rule", "shield"), ("Re-test & re-optimise", "bars"),
-    ("Paper trade, then live", "live"), ("First 1\u00d7 deployment", "rocket"),
-    ("Scale up", "trend"), ("Monitor Sharpe & drawdown", "clock"),
+    ("Mathematical & statistical idea", "IDEA"), ("Translate into code", "CODE"),
+    ("Backtest on real data", "TEST"), ("Optimise, walk-forward", "TUNE"),
+    ("Strict stop-loss rule", "RISK"), ("Test again, optimise again", "VERIFY"),
+    ("Paper trade, then live", "PAPER"), ("First 1× deployment", "DEPLOY"),
+    ("Scale up", "SCALE"), ("Monitor Sharpe & drawdown", "MONITOR"),
 ]
 
 
 def strategy_process() -> None:
-    W, H = 1200, 500
+    W, H, D = 1200, 560, 15.0          # one full loop = 15 s, 1.5 s per step
     cols = [LUP, LUP, UP, UP, GOLD, GOLD, LDOWN, LDOWN, DOWN, DOWN]
-    cw, ch = 206, 150
+    cw, ch = 206, 160
     pos = []
     for i in range(10):
         r, k = divmod(i, 5)
         k = k if r == 0 else 4 - k
-        pos.append((30 + k * 230, 92 + r * 200))
-    body = f'<rect width="{W}" height="{H}" rx="18" fill="{NAVY2}"/>'
-    body += t(40, 50, "ALGOPROFESSOR 10-STEP STRATEGY PROCESS \u00b7 IDEA TO LIVE", 17, GOLD, "bold", "start", 'letter-spacing="2"')
-    # snake connector through card centres
+        pos.append((30 + k * 230, 120 + r * 210))
     c = [(x + cw / 2, y + ch / 2) for x, y in pos]
+    defs = (f'<radialGradient id="cg"><stop offset="0" stop-color="{GOLD2}"/><stop offset="1" stop-color="{GOLD2}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="pb" x1="0" x2="1"><stop offset="0" stop-color="{LUP}"/><stop offset=".5" stop-color="{GOLD}"/><stop offset="1" stop-color="{DOWN}"/></linearGradient>'
+            + SHINE)
+    body = f'<rect width="{W}" height="{H}" rx="18" fill="{NAVY2}"/>'
+    # faint drifting candles in the background
+    random.seed(4)
+    bg, p = "", 0.0
+    for k in range(70):
+        o = p
+        p = o + random.gauss(0.05, 1.0)
+        top, bot = 300 - max(o, p) * 9, 300 - min(o, p) * 9
+        bg += f'<rect x="{k * 36}" y="{top:.0f}" width="14" height="{max(bot - top, 3):.0f}" fill="{UP if p >= o else DOWN}"/>'
+    body += (f'<g opacity=".06"><g>{bg}<animateTransform attributeName="transform" type="translate" values="0 0;-1260 0" dur="40s" repeatCount="indefinite"/></g></g>')
+    # header + live step counter + progress bar
+    body += t(40, 52, "ALGOPROFESSOR 10-STEP STRATEGY PROCESS · IDEA TO LIVE", 17, GOLD, "bold", "start", 'letter-spacing="2"')
+    body += f'<rect x="40" y="72" width="{W - 80}" height="8" rx="4" fill="{MID}"/>'
+    body += (f'<rect x="40" y="72" height="8" rx="4" fill="url(#pb)" width="0">'
+             f'<animate attributeName="width" values="0;{W - 80};{W - 80}" keyTimes="0;.98;1" dur="{D}s" repeatCount="indefinite"/></rect>')
+    for i in range(10):
+        st, en = i / 10, (i + 1) / 10
+        body += (f'<text x="{W - 40}" y="52" text-anchor="end" font-family="{FONT}" font-size="16" font-weight="700" fill="{cols[i]}" opacity="0">'
+                 f'STEP {i + 1} / 10 · {STEPS10[i][1]}'
+                 f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;{st + .001:.3f};{en - .002:.3f};{en:.3f}" calcMode="discrete" dur="{D}s" repeatCount="indefinite"/></text>'
+                 if i else
+                 f'<text x="{W - 40}" y="52" text-anchor="end" font-family="{FONT}" font-size="16" font-weight="700" fill="{cols[0]}" opacity="0">STEP 1 / 10 · IDEA'
+                 f'<animate attributeName="opacity" values="1;0" keyTimes="0;{en:.3f}" calcMode="discrete" dur="{D}s" repeatCount="indefinite"/></text>')
+    # path: base, then progressive gold fill, then comet with trail
     d = f"M{c[0][0]},{c[0][1]} " + " ".join(f"L{x},{y}" for x, y in c[1:5])
-    d += f" C{c[4][0] + 150},{c[4][1]} {c[5][0] + 150},{c[5][1]} {c[5][0]},{c[5][1]} "
+    d += f" C{c[4][0] + 165},{c[4][1]} {c[5][0] + 165},{c[5][1]} {c[5][0]},{c[5][1]} "
     d += " ".join(f"L{x},{y}" for x, y in c[6:])
-    body += f'<path d="{d}" fill="none" stroke="{MUTED}" stroke-opacity=".25" stroke-width="4"/>'
-    body += f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="3" stroke-dasharray="10 14" class="flow"/>'
-    body += f'<circle r="7" fill="{GOLD2}"><animateMotion dur="15s" repeatCount="indefinite" path="{d}"/></circle>'
-    for i, ((x, y), (title, ic), col) in enumerate(zip(pos, STEPS10, cols, strict=True)):
-        dl = i * 1.5
-        body += (f'<g class="rise" style="animation-delay:{i * 0.12:.2f}s">'
+    body += f'<path d="{d}" fill="none" stroke="{MID}" stroke-width="6" stroke-linecap="round"/>'
+    body += (f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">'
+             f'<animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.98;1" dur="{D}s" repeatCount="indefinite"/></path>')
+    body += f'<path d="{d}" fill="none" stroke="{GOLD2}" stroke-width="2" stroke-dasharray="3 14" class="flow"/>'
+    for k, (r, op) in enumerate([(16, .55), (9, .9), (5, 1)]):
+        fill = "url(#cg)" if k == 0 else (GOLD2 if k == 1 else WHITE)
+        body += (f'<circle r="{r}" fill="{fill}" opacity="{op}"><animateMotion dur="{D}s" repeatCount="indefinite" path="{d}" '
+                 f'keyPoints="0;1;1" keyTimes="0;.98;1" calcMode="linear"/></circle>')
+    # cards
+    for i, ((x, y), (title, tag), col) in enumerate(zip(pos, STEPS10, cols, strict=True)):
+        st, en = i / 10, (i + 1) / 10
+        on = f'keyTimes="0;{st:.3f};{st + .02:.3f};{en:.3f};{en + .02 if en < 1 else 1:.3f};1"'
+        body += (f'<g class="rise" style="animation-delay:{i * .1:.1f}s">'
+                 f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -6;0 -6;0 0;0 0" {on} dur="{D}s" repeatCount="indefinite"/>'
+                 # active glow ring + fill
+                 f'<rect x="{x - 6}" y="{y - 6}" width="{cw + 12}" height="{ch + 12}" rx="19" fill="none" stroke="{col}" stroke-width="3" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;0;1;1;0;0" {on} dur="{D}s" repeatCount="indefinite"/></rect>'
                  f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{NAVY}" stroke="{col}" stroke-width="2"/>'
-                 f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{col}" class="lt" style="animation-delay:{dl:.2f}s"/>'
-                 f'<rect x="{x - 4}" y="{y - 4}" width="{cw + 8}" height="{ch + 8}" rx="17" fill="none" stroke="{col}" stroke-width="3" class="lt2" style="animation-delay:{dl:.2f}s"/>'
-                 f'<circle cx="{x + 30}" cy="{y + 30}" r="18" fill="{col}"/>'
-                 + t(x + 30, y + 36, str(i + 1), 17, NAVY2, "bold")
-                 + icon(ic, x + cw - 34, y + 32, col)
-                 )
-        for j, line in enumerate(wrap(title, 18)):
-            body += t(x + cw / 2, y + 88 + j * 22, line, 17, WHITE, "bold")
-        body += '</g>'
-    body += t(W / 2, H - 14, "Every step on real market data with real costs \u00b7 no step skipped before capital is added", 14, MUTED, "normal")
-    style = (".flow{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-48}}"
-             + lit_css("lt", 15, 0.28, 10) + lit_css("lt2", 15, 1, 10)
-             + ".rise{animation:ri .8s cubic-bezier(.2,.7,.2,1) backwards}@keyframes ri{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}")
-    save("strategy_process_animated.svg", body, W, H, "AlgoProfessor 10-step strategy process from idea to live trading", style)
+                 f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="{col}" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;0;.2;.2;0;0" {on} dur="{D}s" repeatCount="indefinite"/></rect>'
+                 # shine sweep while active
+                 f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="14" fill="url(#shine)" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;0;.35;0;0" keyTimes="0;{st:.3f};{st + .03:.3f};{st + .07:.3f};1" dur="{D}s" repeatCount="indefinite"/></rect>'
+                 # number badge with pulse while active
+                 f'<circle cx="{x + 28}" cy="{y + 26}" r="16" fill="{col}"/>'
+                 f'<circle cx="{x + 28}" cy="{y + 26}" r="16" fill="none" stroke="{col}" stroke-width="2" opacity="0">'
+                 f'<animate attributeName="r" values="16;16;28;16;16" keyTimes="0;{st:.3f};{st + .05:.3f};{st + .051:.3f};1" dur="{D}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{st:.3f};{st + .001:.3f};{st + .05:.3f};1" dur="{D}s" repeatCount="indefinite"/></circle>'
+                 + t(x + 28, y + 32, str(i + 1), 16, NAVY2, "bold")
+                 + t(x + 52, y + 31, tag, 11, col, "bold", "start", 'letter-spacing="1.5"')
+                 # done tick appears once the step has passed, stays until the loop restarts
+                 + f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{en:.3f};{min(en + .02, .985):.3f};.985;1" dur="{D}s" repeatCount="indefinite"/>'
+                 f'<circle cx="{x + cw - 22}" cy="{y + 24}" r="11" fill="{UP}"/>'
+                 f'<path d="M{x + cw - 27},{y + 24} l4,4 l8,-8" fill="none" stroke="{NAVY2}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                 + _mini(i, x, y, col))
+        for j, line in enumerate(wrap(title, 20)):
+            body += t(x + cw / 2, y + 124 + j * 20, line, 16, WHITE, "bold")
+        body += '</g></g>'
+    body += t(W / 2, H - 16, "Every step on real market data with real costs · no step skipped before capital is added", 14, MUTED, "normal")
+    style = (".flow{animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}"
+             ".rise{animation:ri .8s cubic-bezier(.2,.7,.2,1) backwards}@keyframes ri{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}")
+    save("strategy_process_animated.svg", body, W, H, "AlgoProfessor 10-step strategy process from idea to live trading", style, defs)
 
 
 if __name__ == "__main__":
