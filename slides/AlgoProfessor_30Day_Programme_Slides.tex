@@ -378,8 +378,8 @@ Trading example & predict next-day return of a NIFTY stock & cluster markets int
 
 % ======================================================== MARKETS
 \begin{frame}{Five markets, two worlds}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.6cm}XX@{}}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.9cm}XX@{}}
 \rowcolor{navy}{\color{white}Asset class} & {\color{goldsoft}\bfseries Indian markets} & {\color{goldsoft}\bfseries Global markets}\\
 Equity & NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty & NYSE, NASDAQ, S\&P 500, Nasdaq-100 ETFs\\
 \rowcolor{goldlight}Options \& futures & NIFTY, BANKNIFTY, SENSEX options; India VIX & SPX, SPY, QQQ options; CME futures; CBOE VIX\\
@@ -418,15 +418,15 @@ New York (EST) & 7:00--8:30 PM$^{*}$ & 9:30--10:30 AM\\
 \begin{frame}{Five weeks. One live strategy.}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
-\draw[navymid,line width=5pt,line cap=round] (0,0) -- (13,0);
-\foreach \i in {1,...,4}{\pgfmathtruncatemacro\s{\i+1}\draw[up,line width=5pt,visible on=<\s->] ({(\i-1)*3.25},0) -- (\i*3.25,0);}
+\draw[navymid,line width=5pt,line cap=round] (0,0) -- (11.8,0);
+\foreach \i in {1,...,4}{\pgfmathtruncatemacro\s{\i+1}\draw[up,line width=5pt,visible on=<\s->] ({(\i-1)*2.95},0) -- (\i*2.95,0);}
 \foreach \i/\d/\t/\b/\c in {0/{Days 1--7}/Foundations/{Markets, rules, APIs,\\data pipeline, metrics}/lup,1/{Days 8--14}/{Strategy \&\\backtesting}/{Momentum, reversion,\\backtester, real costs}/up,2/{Days 15--21}/{Options, FX\\\& commodities}/{Greeks, spreads,\\USDINR, MCX vs COMEX}/gold,3/{Days 22--26}/{Crypto, ML\\\& risk}/{Funding bot, ML/DL/RL,\\risk engine}/ldown,4/{Days 27--30}/Go live/{Production stack,\\paper to live, demo}/down}{
-  \pgfmathtruncatemacro\s{\i+1}\begin{scope}[visible on=<\s->]\fill[\c] (\i*3.25,0) circle (0.32); \fill[white] (\i*3.25,0) circle (0.13);
-  \node[text=gold,font=\bfseries\scriptsize] at (\i*3.25,0.75) {\d};
-  \node[font=\bfseries\small,align=center,text=navy] at (\i*3.25,-0.95) {\t};
-  \node[font=\scriptsize,align=center,text=muted] at (\i*3.25,-2.1) {\b};\end{scope}}
+  \pgfmathtruncatemacro\s{\i+1}\begin{scope}[visible on=<\s->]\fill[\c] (\i*2.95,0) circle (0.32); \fill[white] (\i*2.95,0) circle (0.13);
+  \node[text=gold,font=\bfseries\scriptsize] at (\i*2.95,0.75) {\d};
+  \node[font=\bfseries\small,align=center,text=navy] at (\i*2.95,-0.95) {\t};
+  \node[font=\scriptsize,align=center,text=muted] at (\i*2.95,-2.1) {\b};\end{scope}}
 \end{tikzpicture}\\[10pt]
-\visible<6->{\small Releases \texttt{v0.1} (Day 7) \textbullet\ \texttt{v0.2} (Day 14) \textbullet\ \texttt{v1.0} (Day 30) \quad|\quad 75 live hours \textbullet\ 30 tasks \textbullet\ 10 projects}
+\visible<6->{\footnotesize Releases \texttt{v0.1} (Day 7) \textbullet\ \texttt{v0.2} (Day 14) \textbullet\ \texttt{v1.0} (Day 30) \quad|\quad 75 live hours \textbullet\ 30 tasks \textbullet\ 10 projects}
 \end{frame}
 
 % ======================================================== WEEKS 1-2
@@ -611,20 +611,20 @@ Rho $\rho$ & sensitivity to rates & $KTe^{-rT}N(d_2)$ & $-KTe^{-rT}N(-d_2)$\\
 % ======================================================== DRL ARCHITECTURE
 \begin{frame}{Deep RL trading architecture}
 \centering
-\begin{tikzpicture}[box/.style={draw,line width=1.1pt,rounded corners=5pt,minimum height=1.1cm,align=center,font=\small},arr/.style={-{Stealth},gold,line width=1.4pt}]
+\begin{tikzpicture}[box/.style={draw,line width=1.1pt,rounded corners=5pt,minimum height=0.95cm,align=center,font=\small},arr/.style={-{Stealth},gold,line width=1.4pt}]
 \node[box,draw=navy,fill=goldlight,minimum width=2.8cm] (s) at (0,0) {Observe the market\\{\scriptsize prices, Greeks, VIX, position}};
 \node[box,draw=up,fill=up!12,minimum width=3.4cm,right=0.9cm of s,visible on=<2->] (p) {Policy network\\{\scriptsize DQN / PPO / SAC}};
 \node[box,draw=gold,fill=goldlight,minimum width=2.6cm,right=0.9cm of p,visible on=<3->] (a) {Action\\{\scriptsize buy / sell / hold}};
-\node[box,draw=down,fill=down!12,minimum width=3.2cm,below=1.0cm of p,visible on=<4->] (r) {Reward\\{\scriptsize risk-adjusted P\&L after costs}};
+\node[box,draw=down,fill=down!12,minimum width=3.2cm,below=0.6cm of p,visible on=<4->] (r) {Reward\\{\scriptsize risk-adjusted P\&L after costs}};
 \draw[arr,visible on=<2->] (s)--(p); \draw[arr,visible on=<3->] (p)--(a); \draw[arr,visible on=<4->] (a.south) |- (r.east); \draw[arr,visible on=<5->] (r.west) -| (s.south);
-\end{tikzpicture}\\[8pt]
+\end{tikzpicture}\\[2pt]
 \begin{columns}[T]
-\column{0.48\textwidth}\small
+\column{0.48\textwidth}\footnotesize
 \textbf{Research foundations}\\
 Mnih et al., \emph{Playing Atari with Deep Reinforcement Learning} (2013)\\
 Mnih et al., \emph{Human-level control through deep reinforcement learning}, Nature (2015)\\
 Dang, \emph{Reinforcement Learning in Stock Trading} (2019)
-\column{0.48\textwidth}\small
+\column{0.48\textwidth}\footnotesize
 \textbf{In this programme}\\
 Gymnasium trading environment with real costs; RL execution vs Almgren--Chriss; RL market making vs Avellaneda--Stoikov; FinRL and Stable-Baselines3; the sim-to-real gap.
 \end{columns}
@@ -799,8 +799,8 @@ $R_a$ asset return \textbullet\ $R_b$ risk-free return \textbullet\ $\sigma_a$ s
 
 % ======================================================== CONCEPTS
 \begin{frame}{Complete concept coverage}
-\renewcommand{\arraystretch}{1.45}\small
-\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.6cm}X@{}}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.9cm}X@{}}
 \rowcolor{navy}{\color{white}Area} & {\color{white}\bfseries What you learn}\\
 \color{lup!60!black}Statistics & fat tails, VaR and Expected Shortfall, bootstrap, deflated Sharpe, factor models, ARIMA, GARCH, cointegration, Kalman filter, hidden Markov regimes\\
 \rowcolor{goldlight}\color{up}Machine learning & triple-barrier labels, lasso, random forest, XGBoost, LightGBM, purged walk-forward CV, SHAP, FinBERT and LLM news signals\\
@@ -812,8 +812,8 @@ $R_a$ asset return \textbullet\ $R_b$ risk-free return \textbullet\ $\sigma_a$ s
 
 % ======================================================== STRATEGY LIBRARY
 \begin{frame}{Strategy library: 39 strategies in nine groups}
-\renewcommand{\arraystretch}{1.25}\footnotesize
-\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.3cm}X@{}}
+\renewcommand{\arraystretch}{1.12}\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.6cm}X@{}}
 \rowcolor{navy}{\color{white}Group} & {\color{white}\bfseries Strategies}\\
 Trend \& momentum & MA crossover, Donchian breakout, time-series momentum, cross-sectional momentum, SuperTrend\\
 \rowcolor{goldlight}Mean reversion & RSI(2) / Bollinger, gap fade, VWAP reversion, z-score bands\\
@@ -887,7 +887,7 @@ AI-driven & gradient boosting, LSTM / transformer forecasts, RL agents, LLM sent
 \node[box,draw=navy,fill=navy,text=white,right=0.55cm of o,visible on=<5->] (b) {Broker /\\TradeTron};
 \draw[arr,gold,visible on=<2->] (f)--(s); \draw[arr,gold,visible on=<3->] (s)--(r); \draw[arr,gold,visible on=<4->] (r)--(o); \draw[arr,gold,visible on=<5->] (o)--(b);
 \node[box,visible on=<6->,draw=muted,fill=white,minimum width=12.5cm,below=0.9cm of r] (m) {Logging \textbullet\ Telegram alerts \textbullet\ reconciliation \textbullet\ kill switch \textbullet\ Docker on a Mumbai-region VPS};
-\draw[arr,muted,dashed,visible on=<6->] (b.south) |- (m.east);
+\draw[arr,muted,dashed,visible on=<6->] (b.south) -- (b.south |- m.north);
 \end{tikzpicture}\\[10pt]
 \visible<7->{\small Paper trading first \textbullet\ then the smallest live size, within personal loss limits, with instructor sign-off.}
 \end{frame}
