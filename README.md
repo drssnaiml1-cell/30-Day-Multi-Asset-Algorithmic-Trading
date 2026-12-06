@@ -192,7 +192,7 @@
   <img src="assets/teaching_plan_animated.svg" alt="Animated 30-day plan: days by week, projects P1 to P10 and releases v0.1, v0.2, v1.0" width="100%">
 </p>
 
-📄 [2-page syllabus (PDF)](syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf) · [all 30 tasks](tasks/README.md)
+📄 [2-page syllabus (PDF)](syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf) · 🎞️ [programme slides](slides/) · [all 30 tasks](tasks/README.md)
 
 ---
 
@@ -339,6 +339,7 @@ Certificate on demo day: all 30 daily tasks + P1–P10 + written exam + viva.
 | 13 | [**Quant & HFT Career Track**](syllabus/AlgoProfessor_Quant_HFT_Career_Track.pdf) | Full 24-week programme design | `LaTeX` · `PDF` |
 | 14 | [**Web brochure**](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) | Animated one-page site | `HTML` |
 | 15 | [**Cost model**](config/india_costs.yaml) | STT, exchange, SEBI, stamp duty, GST with sources | `YAML` |
+| 16 | [**Programme slides**](slides/) | 55 animated Beamer slides with quizzes + printable handout | `LaTeX` · `PDF` |
 
 All documents use **Times New Roman** and the **navy-and-gold** colour scheme.
 
@@ -494,6 +495,7 @@ print(metrics.summary(nifty["Close"].pct_change().dropna()))
 ├── tools/                 build_readme_assets.py (animated SVGs)
 ├── config/                india_costs.yaml (verify rates before use)
 ├── brochures/             international booklet + tri-fold (LaTeX + PDF)
+├── slides/                55-slide animated programme deck + handout (LaTeX Beamer + PDF)
 ├── syllabus/              2-page syllabus + Quant & HFT career track (LaTeX + PDF)
 ├── docs/                  animated web brochure (GitHub Pages)
 ├── assets/                README graphics, logo, certificate
