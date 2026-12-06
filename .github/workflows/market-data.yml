@@ -1,0 +1,44 @@
+name: Market data
+
+# Refreshes the market snapshot shown in README.md and the web brochure.
+# Output lives on the `market-data` branch so main's history stays clean.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/update_market_ticker.py
+      - .github/workflows/market-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install yfinance
+      - name: Fetch real market data and render
+        run: python tools/update_market_ticker.py --out "$RUNNER_TEMP/out"
+      - name: Publish to market-data branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b market-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          printf '# Market data\n\nAuto-generated every 15 minutes by `.github/workflows/market-data.yml`.\nDelayed quotes from Yahoo Finance, for information only.\n' > README.md
+          git add -A
+          git commit -q -m "Market snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          # single-commit data branch: replaced on every run so it never grows
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" market-data

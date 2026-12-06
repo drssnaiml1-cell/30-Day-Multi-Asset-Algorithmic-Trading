@@ -1,0 +1,326 @@
+% AlgoProfessor Quant & HFT Career Track -- Course Design
+% Compile: pdflatex AlgoProfessor_Quant_HFT_Career_Track.tex (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2cm,top=2.4cm,bottom=2.2cm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{xltabular,booktabs,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------- Palette: navy & gold ----------
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navymid}{HTML}{1C3B66}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{goldlight}{HTML}{F6EFD6}
+\definecolor{rowgrey}{HTML}{F4F6FA}
+\hypersetup{colorlinks=true,urlcolor=navymid,linkcolor=navymid}
+
+% ---------- Headings ----------
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{}{0pt}{}[{\color{gold}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navymid}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{navy}\textbf{AlgoProfessor} AI R\&D Solutions}
+\fancyhead[R]{\sffamily\small\color{navymid}Quant \& HFT Career Track}
+\fancyfoot[L]{\sffamily\scriptsize\color{navymid}www.algoprofessor.com \quad ceo@algoprofessor.com}
+\fancyfoot[R]{\sffamily\small\color{navy}\thepage}
+
+% ---------- Tables ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\thead}[1]{\color{white}\sffamily\bfseries\small #1}
+\newcommand{\headrow}{\rowcolor{navy}}
+\setlength{\tabcolsep}{5pt}
+
+\newtcolorbox{keybox}[1][]{enhanced,colback=goldlight,colframe=gold,boxrule=0.8pt,
+  arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\sffamily\bfseries,
+  coltitle=navy,title={#1},attach title to upper={\ }}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+\begin{document}
+
+% ================= COVER BAND =================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.2cm]current page.north east);
+  \fill[gold] ([yshift=-7.2cm]current page.north west) rectangle ([yshift=-7.45cm]current page.north east);
+  \node[anchor=north west,text width=16cm,align=left] at ([xshift=2cm,yshift=-1.6cm]current page.north west)
+   {\sffamily\color{gold}\large\bfseries ALGOPROFESSOR AI R\&D SOLUTIONS\\[10pt]
+    \color{white}\fontsize{28}{32}\selectfont\bfseries Quant \& HFT Career Track\\[8pt]
+    \color{white}\Large\mdseries Course design: 30-day Algo Trading Bootcamp + 24-week programme\\[10pt]
+    \color{gold}\normalsize Dr S Satyanarayana Ph.D., PDF(AI), FARSC \quad\textbullet\quad 6 December 2026};
+\end{tikzpicture}
+\vspace*{6.4cm}
+
+\begin{keybox}[In one line:]
+Quant and HFT firms set the pay ceiling in the 2026--27 IIT season but hire very few people,
+picking most through internships. This programme trains for those internship tests and the
+off-campus routes, starting with a 30-day algo-trading bootcamp.
+\end{keybox}
+
+% ================= 1 =================
+\section{Why this course}
+\small
+\begin{xltabular}{\textwidth}{L{8.2cm}Y}
+\headrow \thead{Signal (December 2026)} & \thead{What it means for course design}\\
+\endhead
+\rowcolor{rowgrey} Top offers: NK Securities about Rs 2.6 crore, Quadeye about Rs 2.3 crore, Optiver upward of Rs 2 crore, Graviton about Rs 1 crore [1] & Demand is real; the bar is the top 1\% of problem solvers\\
+Base pay Rs 50--70 lakh; the rest is joining and other bonuses [1] & Market the course on skills and roles, never on headline CTC\\
+\rowcolor{rowgrey} Many top offers came as PPOs from internships [1] & Finish the programme before the August internship tests\\
+Firms pay more but hire fewer freshers as AI absorbs routine coding; they want strong maths and statistics [2] & Weight probability, statistics and systems depth over generic coding\\
+\rowcolor{rowgrey} Quantbox hires for quant research and infrastructure, 8--10 offers across IIT Bombay, Delhi, Kanpur [1] & Two specialisations: research and low-latency engineering\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+\textbf{\color{navy}Honest positioning.} Students outside the older IITs rarely get campus slots with these firms.
+The course promises job-ready skills and a public track record (competitions, open source, research), not a placement.
+Mid-tier quant roles at Indian brokers, prop desks, banks and fintechs are the realistic first landing for most graduates.
+
+% ================= 2 =================
+\section{Target roles}
+Four roles share one core (probability, coding, markets) and split in the second half of the course.
+
+\small
+\begin{xltabular}{\textwidth}{L{3.2cm}YL{4.2cm}L{1.9cm}}
+\headrow \thead{Role} & \thead{Day-to-day work} & \thead{What the tests check} & \thead{Track}\\
+\endhead
+\rowcolor{rowgrey} Quant Researcher & Find predictive signals; build and test models on market data & Probability puzzles, statistics, ML, research case & Research\\
+Quant Trader & Price and manage positions; run market-making books & Mental maths speed, expected value, market-making games & Research\\
+\rowcolor{rowgrey} Quant Developer / HFT SWE & Build trading systems, exchange connectivity, backtesters & C++ depth, DSA, OS and networking, system design & Low-latency\\
+Low-latency / FPGA Engineer & Shave microseconds off order paths & Architecture, Linux internals, profiling, FPGA basics & Low-latency\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+% ================= 3 =================
+\section{Programme structure}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,
+  box/.style={draw=navy,line width=0.9pt,rounded corners=3pt,align=center,minimum height=1.2cm,fill=white},
+  hot/.style={box,fill=goldlight,draw=gold,line width=1.2pt},
+  arr/.style={->,>=stealth,navy,line width=0.9pt}]
+  \node[hot,text width=2.6cm] (b) at (0,0) {\textbf{30-day Algo}\\\textbf{Trading Bootcamp}\\Jan 2027};
+  \node[box,text width=2.8cm] (c) at (3.7,0) {\textbf{Common core}\\Weeks 1--12\\Feb--Apr};
+  \node[box,text width=2.8cm] (r) at (7.6,0.95) {\textbf{Research track}\\Weeks 13--22};
+  \node[box,text width=2.8cm] (l) at (7.6,-0.95) {\textbf{Low-latency track}\\Weeks 13--22};
+  \node[box,text width=2.4cm] (s) at (11.3,0) {\textbf{Interview sprint}\\Weeks 23--24\\late July};
+  \draw[arr] (b) -- (c); \draw[arr] (c.east) -- (r.west); \draw[arr] (c.east) -- (l.west);
+  \draw[arr] (r.east) -- (s.west); \draw[arr] (l.east) -- (s.west);
+\end{tikzpicture}
+\end{center}
+
+\small
+\begin{xltabular}{\textwidth}{L{3.2cm}Y}
+\headrow \thead{Item} & \thead{Design}\\
+\endhead
+\rowcolor{rowgrey} Duration & 30-day bootcamp + 24 weeks: 12-week core, 10-week track, 2-week interview sprint\\
+Effort & Bootcamp 2 hrs/day; main track 15 hrs/week (4 hrs live Sunday sessions, 6 hrs lab, 5 hrs problem sets)\\
+\rowcolor{rowgrey} Format & Hybrid: live online + recordings, weekly contests, GitHub-graded labs\\
+Cohort & 30--40 learners, entry by aptitude test (probability, mental maths, coding)\\
+\rowcolor{rowgrey} Who it is for & 2nd/3rd-year B.Tech (CSE, AI\&DS, ECE, Maths), M.Tech/M.Sc, working engineers\\
+Prerequisites & One programming language, linear algebra, basic probability\\
+\rowcolor{rowgrey} Tools & C++20, Python (NumPy, pandas, PyTorch), Linux, Git, kdb+/q intro, NSE historical data, Tradetron\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+\textbf{\color{navy}Outcomes on completion}
+\begin{enumerate}
+\item Solve 300+ probability, brainteaser and mental-maths problems at interview pace.
+\item Write and profile a sub-10-microsecond C++ order book and matching engine.
+\item Research, backtest and write up an alpha signal with honest out-of-sample results.
+\item Hold a public portfolio: GitHub repo, competition ranks, one research note.
+\end{enumerate}
+
+% ================= 4 =================
+\section{30-day Algo Trading Bootcamp}
+A 30-day, 2-hours-a-day module that takes a learner from zero to a paper-traded NSE strategy.
+It is the course's entry module and is also offered on its own as a funnel into the full track.
+
+\small
+\begin{xltabular}{\textwidth}{>{\centering\arraybackslash}p{0.9cm}YL{5.2cm}}
+\headrow \thead{Day} & \thead{Topic} & \thead{Hands-on output}\\
+\endhead
+\rowcolor{goldlight}\multicolumn{3}{l}{\sffamily\bfseries\color{navy} Week 1 -- Markets, data and Python}\\
+1 & What algo trading is; retail vs.\ institutional vs.\ HFT & Map of the Indian algo ecosystem\\
+\rowcolor{rowgrey} 2 & NSE/BSE structure, segments, lots, expiries, hours & Contract-spec cheat sheet\\
+3 & SEBI retail algo framework, broker APIs, risk and compliance & Compliance checklist\\
+\rowcolor{rowgrey} 4 & Python for markets: pandas, NumPy, plotting & OHLC loader for NIFTY\\
+5 & Market data: candles, ticks, corporate actions, survivorship bias & Clean daily + 1-min dataset\\
+\rowcolor{rowgrey} 6 & Returns, volatility, drawdown, Sharpe, Sortino & Performance-metrics module\\
+7 & Week-1 test + mini-contest & Score report\\
+\rowcolor{goldlight}\multicolumn{3}{l}{\sffamily\bfseries\color{navy} Week 2 -- Strategies and backtesting}\\
+8 & Indicators: MA, EMA, RSI, MACD, Bollinger, ATR, VWAP & Indicator library\\
+\rowcolor{rowgrey} 9 & Trend-following strategies & MA-crossover backtest\\
+10 & Mean-reversion strategies & RSI/Bollinger backtest\\
+\rowcolor{rowgrey} 11 & Breakout and opening-range strategies & ORB intraday backtest\\
+12 & Writing an event-driven backtester & Backtester v1\\
+\rowcolor{rowgrey} 13 & Transaction costs, slippage, STT, brokerage & Cost-aware backtest\\
+14 & Week-2 test + strategy review & Peer review notes\\
+\rowcolor{goldlight}\multicolumn{3}{l}{\sffamily\bfseries\color{navy} Week 3 -- Options and risk}\\
+15 & Options basics: calls, puts, payoffs, moneyness & Payoff plotter\\
+\rowcolor{rowgrey} 16 & Greeks and implied volatility & Greeks calculator\\
+17 & Option selling: straddles, strangles, iron condors & Short-straddle backtest\\
+\rowcolor{rowgrey} 18 & Hedged and directional option strategies & Spread strategy backtest\\
+19 & Position sizing, stop-losses, Kelly, max-loss rules & Risk module\\
+\rowcolor{rowgrey} 20 & Overfitting: walk-forward, out-of-sample, stability & Walk-forward report\\
+21 & Week-3 test + options game & Score report\\
+\rowcolor{goldlight}\multicolumn{3}{l}{\sffamily\bfseries\color{navy} Weeks 4--5 -- Advanced signals and deployment}\\
+22 & Statistical arbitrage and pairs trading & Pairs backtest\\
+\rowcolor{rowgrey} 23 & ML signals: features, gradient boosting, leakage traps & ML signal notebook\\
+24 & Broker APIs: order placement, websockets, order states & Live-data connector (paper mode)\\
+\rowcolor{rowgrey} 25 & No-code/low-code deployment on Tradetron & Strategy built on Tradetron\\
+26 & Execution: order types, TWAP/VWAP, latency basics & Execution simulator\\
+\rowcolor{rowgrey} 27 & Monitoring, logging, kill switches, failure handling & Ops runbook\\
+28 & Paper-trading day: deploy and watch live & Paper-trade log\\
+\rowcolor{rowgrey} 29 & Live vs.\ backtest comparison, post-mortem & Post-mortem note\\
+30 & Demo day: present strategy, risk report, code & Certificate + GitHub repo\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+\begin{keybox}[Risk note.]
+Learners paper-trade only; no real money moves inside the course. Most retail F\&O traders lose money,
+and a backtest is not a promise of profit.
+\end{keybox}
+
+% ================= 5 =================
+\section{Syllabus: 24-week programme}
+\subsection{Common core (weeks 1--12)}
+\footnotesize
+\begin{xltabular}{\textwidth}{L{0.9cm}L{2.8cm}L{1.3cm}YL{3.2cm}}
+\headrow \thead{\#} & \thead{Module} & \thead{Weeks} & \thead{Key topics} & \thead{Lab}\\
+\endhead
+\rowcolor{rowgrey} QF1 & Probability \& Brainteasers & 1--3 & Conditional probability, expectation, Markov chains, martingales, optimal stopping, combinatorics & 100 timed puzzles; weekly contest\\
+QF2 & Statistics \& Time Series & 4--5 & Estimation, tests, regression, ARMA/GARCH, stationarity, multiple-testing traps & Volatility model on NIFTY\\
+\rowcolor{rowgrey} QF3 & Markets \& Microstructure & 6--7 & Order books, order types, NSE/BSE rules, market making, spreads, adverse selection, SEBI algo rules & Limit order book simulator\\
+QF4 & Derivatives \& Pricing & 8--9 & Black--Scholes, Greeks, implied volatility, option strategies, Monte Carlo & NIFTY options Greeks dashboard\\
+\rowcolor{rowgrey} QF5 & Modern C++ for Trading & 10--11 & C++20, move semantics, templates, memory layout, STL internals, lock-free basics & Benchmarked containers\\
+QF6 & Mental Maths \& Trading Games & 1--12 weekly & Speed arithmetic, Fermi estimates, market-making and betting games & Speed drills, mock trading pit\\
+\bottomrule
+\end{xltabular}
+
+\subsection{Research track (weeks 13--22)}
+\begin{xltabular}{\textwidth}{L{0.9cm}L{2.8cm}L{1.3cm}YL{3.2cm}}
+\headrow \thead{\#} & \thead{Module} & \thead{Weeks} & \thead{Key topics} & \thead{Lab}\\
+\endhead
+\rowcolor{rowgrey} QR1 & Alpha Research \& Backtesting & 13--16 & Signal design, factor models, walk-forward testing, transaction costs, overfitting control & Event-driven backtester\\
+QR2 & ML for Markets & 17--19 & Feature engineering, gradient boosting, sequence models, LLM/agentic research assistants, leakage checks & Kaggle-style contest\\
+\rowcolor{rowgrey} QR3 & Portfolio \& Risk & 20--22 & Mean--variance, risk parity, sizing, Kelly, drawdown control, TWAP/VWAP & Multi-signal portfolio report\\
+\bottomrule
+\end{xltabular}
+
+\subsection{Low-latency track (weeks 13--22)}
+\begin{xltabular}{\textwidth}{L{0.9cm}L{2.8cm}L{1.3cm}YL{3.2cm}}
+\headrow \thead{\#} & \thead{Module} & \thead{Weeks} & \thead{Key topics} & \thead{Lab}\\
+\endhead
+\rowcolor{rowgrey} LL1 & Computer Architecture \& Linux & 13--15 & Caches, NUMA, branch prediction, kernel bypass, CPU pinning, perf and flame graphs & Profile and tune a hot loop\\
+LL2 & Networking \& Exchange Connectivity & 16--18 & TCP/UDP multicast, market data feeds, FIX, binary protocols, co-location concepts & Feed handler on a replayed feed\\
+\rowcolor{rowgrey} LL3 & Trading System Design & 19--22 & Order book, matching engine, risk checks, OMS, lock-free queues, FPGA overview & Sub-10\,\textmu s order book\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+\subsection{Interview sprint (weeks 23--24)}
+Daily mock interviews, firm-style online assessment practice, and resume and research-note review.
+
+% ================= 6 =================
+\section{Projects and capstone}
+\small
+\begin{xltabular}{\textwidth}{L{3.6cm}L{2cm}YL{3.2cm}}
+\headrow \thead{Project} & \thead{Track} & \thead{Deliverable} & \thead{Graded on}\\
+\endhead
+\rowcolor{rowgrey} P1 Limit order book simulator & Core & Python LOB with market and limit orders, replayed on sample data & Correctness, tests\\
+P2 NIFTY options analytics & Core & Greeks, implied-vol surface, strategy payoff tool & Accuracy vs.\ market prices\\
+\rowcolor{rowgrey} P3 Alpha research note & Research & 6-page note: signal, backtest, costs, out-of-sample result & Rigour, honesty about failure\\
+P3 Feed handler & Low-latency & C++ multicast feed handler with latency histogram & p50/p99 latency, code quality\\
+\rowcolor{rowgrey} Capstone (research) & Research & Research $\rightarrow$ backtest $\rightarrow$ 4 weeks paper trading on Tradetron & Live vs.\ backtest gap, risk report\\
+Capstone (low-latency) & Low-latency & C++ order book + matching engine + pre-trade risk checks, profiled & Throughput, tick-to-trade latency, design doc\\
+\bottomrule
+\end{xltabular}
+\normalsize
+External proof points built into the schedule: WorldQuant BRAIN alphas, a Kaggle markets competition,
+the Jane Street monthly puzzle, and IMC Prosperity.
+
+% ================= 7 =================
+\section{Interview preparation and placement support}
+\small
+\begin{xltabular}{\textwidth}{L{4.6cm}YL{2.4cm}}
+\headrow \thead{Stage at the firm} & \thead{How the course prepares} & \thead{Volume}\\
+\endhead
+\rowcolor{rowgrey} Online assessment & Timed mocks in the style of trading-firm coding and aptitude tests & 12 full mocks\\
+Mental maths screen & Daily 10-minute speed drills, tracked score & 120 drills\\
+\rowcolor{rowgrey} Probability / brainteaser rounds & Live whiteboard mocks with AlgoProfessor mentors & 6 per learner\\
+C++ / systems round & Capstone code review, latency deep-dives & 4 per learner\\
+\rowcolor{rowgrey} Trading / market-making game & Mock trading pit with live pricing games & 4 sessions\\
+HR and fit & Story bank, one-page resume, LinkedIn and GitHub review & 2 sessions\\
+\bottomrule
+\end{xltabular}
+\normalsize
+
+\textbf{\color{navy}Routes to market beyond campus slots}
+\begin{itemize}
+\item Off-campus applications to India offices of global and Indian quant firms, timed to their July--September intern windows.
+\item Competitions firms watch: WorldQuant BRAIN, Kaggle markets contests, Jane Street puzzles, IMC Prosperity.
+\item Referral network: AlgoProfessor alumni, Taiwan postdoc partners, broker and prop-desk tie-ups for internships.
+\item Realistic first landings: quant analyst roles at brokers, banks, AMCs, fintechs and algo platforms.
+\end{itemize}
+
+% ================= 8 =================
+\section{Assessment, schedule and launch}
+\begin{minipage}[t]{0.42\textwidth}
+\small
+\begin{tabular}{@{}L{4.2cm}r@{}}
+\headrow \thead{Component} & \thead{Weight}\\
+\rowcolor{rowgrey} Weekly sets and contests & 25\%\\
+Labs and projects (P1--P3) & 30\%\\
+\rowcolor{rowgrey} Capstone & 30\%\\
+Final mock interview panel & 15\%\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}
+\small
+\begin{tabular}{@{}L{4.4cm}L{3.9cm}@{}}
+\headrow \thead{Phase} & \thead{Window}\\
+\rowcolor{goldlight} 30-day Algo Trading Bootcamp & January 2027\\
+Common core (weeks 1--12) & February--April 2027\\
+\rowcolor{rowgrey} Track (weeks 13--22) & May--July 2027\\
+Interview sprint (weeks 23--24) & Late July 2027\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\vspace{10pt}
+\textbf{\color{navy}Open questions:} fee level; scholarship seats for top aptitude scorers; whether to offer
+credit through Sanjivani University as an open elective.
+
+\section*{Sources}
+\footnotesize
+\begin{enumerate}[label={[\arabic*]}]
+\item Business Today, ``IIT placements: Students get crore-plus packages'', 2 December 2026.
+\url{https://www.businesstoday.in/education/story/iit-placements-students-get-crore-plus-packages-as-nk-securities-offers-rs2-6-crore-quadeye-rs2-3-crore-570812-2026-12-02}
+\item NewsBytes, ``HFT firms raise IIT pay, cut hires as AI automates''.
+\url{https://www.newsbytesapp.com/news/business/hft-firms-raise-iit-pay-cut-hires-as-ai-automates/tldr}
+\end{enumerate}
+
+\end{document}

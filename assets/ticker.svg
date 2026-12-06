@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="46" viewBox="0 0 1200 46" role="img" aria-label="Markets covered: NIFTY, BANKNIFTY, SENSEX, USDINR, MCX Gold, S&amp;P 500, NASDAQ-100, COMEX Gold, EURUSD, BTC, ETH">
+  <defs>
+    <style>
+      .t{font-family:'Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:15px;fill:#B9C6DA}
+      .g{fill:#C9A227;font-weight:700}
+      .m{animation:scroll 40s linear infinite}
+      @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-1560px)}}
+      @media (prefers-reduced-motion:reduce){.m{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="46" fill="#0B1F3A"/>
+  <rect width="1200" height="1.5" fill="#C9A227" fill-opacity=".55"/>
+  <rect y="44.5" width="1200" height="1.5" fill="#C9A227" fill-opacity=".55"/>
+  <g class="m">
+    <text class="t" y="29">
+      <tspan x="20">NIFTY 50 <tspan class="g">·</tspan> NSE</tspan>
+      <tspan x="160">BANKNIFTY <tspan class="g">·</tspan> NSE F&amp;O</tspan>
+      <tspan x="340">USDINR <tspan class="g">·</tspan> NSE CDS</tspan>
+      <tspan x="500">GOLD <tspan class="g">·</tspan> MCX</tspan>
+      <tspan x="620">S&amp;P 500 <tspan class="g">·</tspan> NYSE</tspan>
+      <tspan x="770">NASDAQ-100</tspan>
+      <tspan x="900">GOLD <tspan class="g">·</tspan> COMEX</tspan>
+      <tspan x="1040">EURUSD <tspan class="g">·</tspan> FX</tspan>
+      <tspan x="1180">BTC-PERP <tspan class="g">·</tspan> CRYPTO</tspan>
+      <tspan x="1360">ETH <tspan class="g">·</tspan> CRYPTO</tspan>
+      <tspan x="1580">NIFTY 50 <tspan class="g">·</tspan> NSE</tspan>
+      <tspan x="1720">BANKNIFTY <tspan class="g">·</tspan> NSE F&amp;O</tspan>
+      <tspan x="1900">USDINR <tspan class="g">·</tspan> NSE CDS</tspan>
+      <tspan x="2060">GOLD <tspan class="g">·</tspan> MCX</tspan>
+      <tspan x="2180">S&amp;P 500 <tspan class="g">·</tspan> NYSE</tspan>
+      <tspan x="2330">NASDAQ-100</tspan>
+      <tspan x="2460">GOLD <tspan class="g">·</tspan> COMEX</tspan>
+      <tspan x="2600">EURUSD <tspan class="g">·</tspan> FX</tspan>
+      <tspan x="2740">BTC-PERP <tspan class="g">·</tspan> CRYPTO</tspan>
+    </text>
+  </g>
+</svg>

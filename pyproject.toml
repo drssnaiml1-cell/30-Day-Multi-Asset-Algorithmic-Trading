@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algolab"
+version = "0.1.0"
+description = "Starter toolkit for the AlgoProfessor 30-Day Multi-Asset Algorithmic Trading programme"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pyyaml"]
+
+[project.optional-dependencies]
+data = ["yfinance", "ccxt", "pyarrow", "duckdb"]
+ml = ["scikit-learn", "lightgbm", "statsmodels", "shap"]
+dl = ["torch"]
+rl = ["gymnasium", "stable-baselines3"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["submissions/_template"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"curriculum/days.py" = ["E501"]
+"tools/*.py" = ["E501"]

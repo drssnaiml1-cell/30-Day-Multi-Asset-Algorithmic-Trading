@@ -1,0 +1,750 @@
+% AlgoProfessor -- International Brochure (8-page A4 booklet)
+% Compile: pdflatex AlgoProfessor_International_Brochure.tex (run twice)
+% Needs algoprofessor-logo.png in the same folder.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\sfdefault}{ptm}% Times New Roman throughout
+\usepackage{microtype}
+\usepackage[a4paper,left=18mm,right=18mm,top=22mm,bottom=20mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage{eso-pic}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navydeep}{HTML}{081629}
+\definecolor{navymid}{HTML}{1C3B66}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{golddark}{HTML}{A8861C}
+\definecolor{goldlight}{HTML}{F6EFD6}
+\definecolor{goldsoft}{HTML}{F4DC8C}
+\definecolor{ink}{HTML}{1A2433}
+\definecolor{muted}{HTML}{4A5A72}
+\definecolor{mist}{HTML}{B9C6DA}
+\definecolor{up}{HTML}{2BB673}
+\definecolor{down}{HTML}{D9534F}
+
+\newcolumntype{Y}{>{\leavevmode\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\leavevmode\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=12pt,itemsep=3pt,topsep=3pt,label={\color{gold}\small$\blacktriangleright$}}
+
+% ---------- type helpers ----------
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\footnotesize\color{gold}\MakeUppercase{#1}}\par\vspace{4pt}}
+\newcommand{\bighead}[1]{{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{navy}#1}\par\vspace{8pt}{\color{gold}\rule{28mm}{1.6pt}}\par\vspace{12pt}}
+\newcommand{\lead}[1]{{\large\color{ink}#1}\par\vspace{10pt}}
+\newcommand{\sub}[1]{{\sffamily\bfseries\large\color{navy}#1}\par\vspace{4pt}}
+
+% ---------- running page frame (pages 2-7) ----------
+\newcommand{\pageframe}[1]{%
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ($(current page.north east)+(0,-11mm)$);
+  \fill[gold] ($(current page.north west)+(0,-11mm)$) rectangle ($(current page.north east)+(0,-11.8mm)$);
+  \node[anchor=west] at ($(current page.north west)+(18mm,-5.5mm)$) {\sffamily\scriptsize\bfseries\color{goldsoft}ALGOPROFESSOR \textbullet\ QUANT \& HFT CAREER TRACK};
+  \node[anchor=east] at ($(current page.north east)+(-18mm,-5.5mm)$) {\sffamily\scriptsize\color{white}30-Day Multi-Asset Algorithmic Trading};
+  \draw[gold,line width=0.6pt] ($(current page.south west)+(18mm,12mm)$) -- ($(current page.south east)+(-18mm,12mm)$);
+  \node[anchor=west] at ($(current page.south west)+(18mm,7.5mm)$) {\sffamily\scriptsize\color{muted}www.algoprofessor.com \textbullet\ ceo@algoprofessor.com};
+  \node[anchor=east] at ($(current page.south east)+(-18mm,7.5mm)$) {\sffamily\scriptsize\bfseries\color{navy}#1};
+\end{tikzpicture}}}
+
+\newtcolorbox{navybox}[1][]{enhanced,colback=navy,colframe=navy,arc=4pt,left=10pt,right=10pt,top=9pt,bottom=9pt,fontupper=\color{white},#1}
+\newtcolorbox{goldbox}[1][]{enhanced,colback=goldlight,colframe=gold,boxrule=0.8pt,arc=4pt,left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
+\newtcolorbox{card}[1][]{enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=8pt,right=8pt,top=7pt,bottom=7pt,#1}
+
+\begin{document}
+
+% =====================================================================
+% PAGE 1 -- COVER
+% =====================================================================
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navydeep] (current page.south west) rectangle (current page.north east);
+  \fill[navymid,opacity=0.55] ($(current page.north east)+(-70mm,0)$) circle (115mm);
+  \fill[navy,opacity=0.8] ($(current page.north east)+(-40mm,-30mm)$) circle (70mm);
+  \fill[gold] ($(current page.south west)+(0,52mm)$) rectangle ($(current page.south east)+(0,53.2mm)$);
+  % candles
+  \begin{scope}[shift={($(current page.south west)+(104mm,74mm)$)},x=1mm,y=1mm]
+    \foreach \x/\b/\h/\c in {0/8/16/down,8/12/18/up,16/22/14/up,24/24/10/down,32/30/18/up,40/38/14/up,48/40/9/down,56/46/16/up,64/54/15/up,72/58/10/down,80/64/17/up,88/74/14/up}{
+      \fill[\c] (\x,\b) rectangle ++(4.6,\h);
+      \draw[\c,line width=0.6pt] (\x+2.3,\b-3) -- ++(0,\h+6);}
+    \draw[gold,line width=2pt,line cap=round,line join=round]
+      (2.3,16) -- (10.3,21) -- (18.3,29) -- (26.3,29) -- (34.3,39) -- (42.3,45) -- (50.3,44) -- (58.3,54) -- (66.3,61) -- (74.3,63) -- (82.3,72) -- (90.3,81);
+    \fill[goldsoft] (90.3,81) circle (2);
+  \end{scope}
+\end{tikzpicture}}
+
+\vspace*{-4mm}
+\begin{tikzpicture}
+  \node[fill=white,rounded corners=5pt,inner sep=6pt]{\includegraphics[height=24mm]{algoprofessor-logo.png}};
+\end{tikzpicture}\par
+\vspace{6pt}
+{\sffamily\bfseries\small\color{gold}AI R\&D SOLUTIONS \textbullet\ QUANT \& HFT CAREER TRACK \textbullet\ SINCE 2018\par}
+\vspace{22mm}
+{\sffamily\bfseries\color{white}\fontsize{44}{48}\selectfont 30-Day\\Multi-Asset\\Algorithmic\\Trading\par}
+\vspace{10pt}
+{\sffamily\bfseries\color{goldsoft}\fontsize{20}{24}\selectfont Foundation to live trading\par}
+\vspace{8pt}
+{\sffamily\large\color{white}Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Metals \textbullet\ Crypto\\Indian and international markets \textbullet\ 100\% online, worldwide\par}
+\vfill
+\begin{minipage}[b]{0.56\textwidth}
+{\sffamily\scriptsize\bfseries\color{gold}INSPIRED BY THE HIRING STANDARDS OF\par}
+\vspace{3pt}
+{\sffamily\small\color{white}Jane Street \textbullet\ Hudson River Trading \textbullet\ Optiver\\Quadeye \textbullet\ Graviton \textbullet\ NK Securities\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.4\textwidth}\raggedleft
+{\sffamily\scriptsize\bfseries\color{gold}JANUARY 2027 COHORT\par}
+\vspace{3pt}
+{\sffamily\bfseries\color{white}\Large Rs 2,00,000 \textbar\ USD 3,000\par}
+{\sffamily\small\color{white}Live daily \textbullet\ Certificate on completion\par}
+\end{minipage}
+\vspace{2mm}
+\newpage
+
+% =====================================================================
+% PAGE 2 -- ABOUT + INSPIRED BY
+% =====================================================================
+\pageframe{02}
+\vspace*{4mm}
+\eyebrow{About AlgoProfessor}
+\bighead{Teaching live algorithmic trading since 2018}
+\lead{AlgoProfessor AI R\&D Solutions, Hyderabad, has run live algorithmic trading courses since 2018 for learners across India and around the world. We teach the way trading desks work: real markets, real data, real code, and strict risk control.}
+
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=5mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=8pt,right=8pt,top=7pt,bottom=7pt]
+\sub{What makes it different}
+\begin{itemize}\color{ink}
+\item Live sessions every day, not recorded-only
+\item Real market data in every task, never made-up numbers
+\item India and global markets side by side
+\item A GitHub portfolio built one commit a day
+\item Ends with a strategy running live
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=goldlight,colframe=gold,boxrule=0.6pt,arc=4pt,left=8pt,right=8pt,top=7pt,bottom=7pt]
+\sub{Research-led teaching}
+{\color{ink}The programme is led by Dr S Satyanarayana, who has published peer-reviewed research on algorithmic trading strategies and supervises international postdoctoral researchers in Taiwan.\par}
+\vspace{6pt}
+{\color{ink}A pioneer of live, hands-on algo trading training in India.\par}
+\end{tcolorbox}
+\end{tcbraster}
+
+\vspace{12mm}
+\eyebrow{Inspired by the best}
+\bighead{Built to the standard of top quant and HFT firms}
+\lead{Quant research and high-frequency trading firms led the December 2026 placement season at IIT Bombay and IIT Kharagpur. This course is designed around the skills such firms test: probability, statistics, market structure, clean code and disciplined risk.}
+
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\n in {0/Jane Street,1/Hudson River Trading,2/Optiver}{
+    \node[draw=gold,line width=0.8pt,rounded corners=10pt,minimum height=10mm,minimum width=54mm,font=\sffamily\bfseries\small,text=navy] at (\i*58+27,8) {\n};}
+  \foreach \i/\n in {0/Quadeye,1/Graviton,2/NK Securities}{
+    \node[draw=gold,line width=0.8pt,rounded corners=10pt,minimum height=10mm,minimum width=54mm,font=\sffamily\bfseries\small,text=navy] at (\i*58+27,-5) {\n};}
+\end{tikzpicture}
+\vspace{8pt}
+
+\begin{tcolorbox}[enhanced,colback=navy,colframe=gold,boxrule=1pt,arc=4pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+\begin{minipage}[c]{0.3\linewidth}{\sffamily\bfseries\fontsize{30}{34}\selectfont\color{goldsoft}Rs 9 crore\par}\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}{\color{white}\small An IIT Kharagpur student reportedly received an annual offer of around Rs~9 crore from US quant firm Hudson River Trading, for its Singapore office, in the 2026--27 placement season.\par}\vspace{2pt}{\scriptsize\color{mist}Source: NDTV; The Economic Times.\par}\end{minipage}
+\end{tcolorbox}
+\vspace{6pt}
+{\color{ink}Business Today also reported December 2026 IIT offers from NK Securities (about Rs~2.6 crore) and Quadeye (about Rs~2.3 crore), with base pay of Rs~50--70 lakh.\par}
+\vspace{6pt}
+{\footnotesize\color{muted}Firm names describe the industry benchmark only. AlgoProfessor is not affiliated with or endorsed by these firms. The course builds skills and a track record; it does not guarantee placement.\par}
+\newpage
+
+% =====================================================================
+% PAGE 3 -- GLOBAL CLASSROOM
+% =====================================================================
+\pageframe{03}
+\vspace*{4mm}
+\eyebrow{A global classroom}
+\bighead{Join live from anywhere in the world}
+\lead{Two live sessions every day, scheduled so learners in Asia, the Middle East, Europe and the Americas can attend at least one live and catch the other on recording.}
+
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\textwidth}{@{}L{34mm}YY@{}}
+\rowcolor{navy}{\sffamily\bfseries\color{white}City} & {\sffamily\bfseries\color{white}Morning session} & {\sffamily\bfseries\color{white}Evening session}\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}India (IST) & \sffamily\bfseries 5:30 -- 7:00 AM & \sffamily\bfseries 8:00 -- 9:00 PM\\
+\sffamily\bfseries\color{navy}Dubai (GST) & 4:00 -- 5:30 AM & 6:30 -- 7:30 PM\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Singapore (SGT) & 8:00 -- 9:30 AM & 10:30 -- 11:30 PM\\
+\sffamily\bfseries\color{navy}London (GMT) & 12:00 -- 1:30 AM & 2:30 -- 3:30 PM\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}New York (EST) & 7:00 -- 8:30 PM, previous day & 9:30 -- 10:30 AM\\
+\sffamily\bfseries\color{navy}San Francisco (PST) & 4:00 -- 5:30 PM, previous day & 6:30 -- 7:30 AM\\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+{\footnotesize\color{muted}Times for January 2027 (standard time). All sessions are recorded.\par}
+
+\vspace{12mm}
+\eyebrow{Five markets, two worlds}
+\sub{Trade India and the world, side by side}
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}L{28mm}YY@{}}
+\rowcolor{navy}{\sffamily\bfseries\color{white}Asset class} & {\sffamily\bfseries\color{goldsoft}Global markets} & {\sffamily\bfseries\color{goldsoft}Indian markets}\\
+\sffamily\bfseries\color{navy}Equity & NYSE, NASDAQ, S\&P 500, Nasdaq-100 ETFs & NSE/BSE cash, NIFTY 500, ETFs, GIFT Nifty\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Options \& futures & SPX, SPY, QQQ options; CME index futures; CBOE VIX & NIFTY, BANKNIFTY, SENSEX options; India VIX\\
+\sffamily\bfseries\color{navy}Currency & EURUSD, USDJPY, DXY, CME FX futures & USDINR, EURINR, GBPINR, JPYINR\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Metals & COMEX gold and silver, LME base metals & MCX Gold, Silver, Copper\\
+\sffamily\bfseries\color{navy}Crypto & BTC and ETH spot, perpetuals, options & FIU-registered exchanges, Indian tax rules\\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+{\footnotesize\color{muted}International learners trade through brokers and exchanges available in their own country, under their local rules.\par}
+\vspace{10mm}
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=4mm]
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\small\color{goldsoft}LIVE FEEDS\par}\vspace{4pt}
+{\small\color{white}Broker APIs: Interactive Brokers, Upstox, Dhan, Angel, Kite. Live quotes, depth and option chains.\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\small\color{goldsoft}CRYPTO EXCHANGES\par}\vspace{4pt}
+{\small\color{white}Live order books, trades and funding rates through public exchange APIs and testnets.\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\small\color{goldsoft}OFFICIAL DATA\par}\vspace{4pt}
+{\small\color{white}Exchange instrument masters and end-of-day files, central bank reference rates, global price history.\par}
+\end{tcolorbox}
+\end{tcbraster}
+\newpage
+
+% =====================================================================
+% PAGE 4 -- 30-DAY PLAN
+% =====================================================================
+\pageframe{04}
+\vspace*{4mm}
+\eyebrow{The 30-day plan}
+\bighead{Five weeks. One live strategy.}
+{\color{ink}Morning: concept and a live market walk-through. Evening: task review and doubts. Every day ends with a task pushed to GitHub.\par}
+\vspace{10pt}
+
+\newcommand{\wkhead}[2]{\rowcolor{navy}\multicolumn{2}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}#1\quad\color{white}#2}\\}
+\newcommand{\dy}[2]{{\sffamily\bfseries\color{gold}#1} & #2\\}
+\renewcommand{\arraystretch}{1.75}
+\small
+\begin{minipage}[t]{0.485\textwidth}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\centering\arraybackslash}p{9mm}Y@{}}
+\wkhead{WEEK 1}{Foundations}
+\dy{1}{Global market clock: 5 assets in one time zone}
+\rowcolor{goldlight}\dy{2}{Contract specs from live instrument masters}
+\dy{3}{Regulation, compliance, exposure per contract}
+\rowcolor{goldlight}\dy{4}{Broker and exchange APIs, live quotes}
+\dy{5}{Market data pipeline \hfill P1}
+\rowcolor{goldlight}\dy{6}{Performance and risk metrics}
+\dy{7}{Week-1 review, release v0.1}
+\wkhead{WEEK 2}{Strategy and backtesting}
+\dy{8}{Indicator library \hfill P2}
+\rowcolor{goldlight}\dy{9}{Momentum: India vs US}
+\dy{10}{Mean reversion and regimes}
+\rowcolor{goldlight}\dy{11}{Intraday ORB and VWAP \hfill P3}
+\dy{12}{Event-driven backtester \hfill P4}
+\rowcolor{goldlight}\dy{13}{Real trading costs and slippage}
+\dy{14}{Robustness tests, release v0.2}
+\wkhead{WEEK 3}{Options, currency, metals}
+\dy{15}{Live option chains \hfill P5}
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\centering\arraybackslash}p{9mm}Y@{}}
+\wkhead{WEEK 3}{continued}
+\rowcolor{goldlight}\dy{16}{Greeks and implied volatility}
+\dy{17}{Option selling, forward paper test}
+\rowcolor{goldlight}\dy{18}{Spreads and event trades}
+\dy{19}{Futures basis and calendar spreads}
+\rowcolor{goldlight}\dy{20}{Currency algo system \hfill P6}
+\dy{21}{Metals: MCX vs COMEX \hfill P7}
+\wkhead{WEEK 4}{Crypto, stat-arb, ML, risk}
+\dy{22}{Crypto funding and basis bot \hfill P8}
+\rowcolor{goldlight}\dy{23}{Statistical arbitrage and pairs}
+\dy{24}{Machine learning signals}
+\rowcolor{goldlight}\dy{25}{Portfolio and risk engine \hfill P9}
+\dy{26}{Execution and slippage}
+\wkhead{WEEK 5}{Live deployment}
+\dy{27}{Production architecture \hfill P10}
+\rowcolor{goldlight}\dy{28}{Paper to live}
+\dy{29}{Monitoring and post-trade analytics}
+\rowcolor{goldlight}\dy{30}{Demo day, release v1.0, certificate}
+\end{tabularx}
+\end{minipage}
+\normalsize
+\vspace{10mm}
+
+{\sffamily\bfseries\large\color{navy}A day in the programme\par}
+\vspace{6pt}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \foreach \i/\t/\w/\d in {0/5:30 AM IST/Live concept/{Theory + live market walk-through},1/Daytime/Build/{Fetch real data, code, test},2/8:00 PM IST/Live review/{Task review, doubts, feedback},3/11:59 PM IST/Push/{Commit and push to GitHub}}{
+    \node[draw=gold,line width=0.8pt,fill=goldlight,rounded corners=4pt,minimum width=40mm,minimum height=22mm,align=center,text width=36mm] (d\i) at (\i*44.5+20,0) {{\sffamily\bfseries\scriptsize\color{golddark}\t}\\[2pt]{\sffamily\bfseries\color{navy}\w}\\[2pt]{\scriptsize\color{muted}\d}};}
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[->,navy,line width=1.2pt] (d\i) -- (d\j);}
+\end{tikzpicture}
+\vspace{8mm}
+
+\begin{goldbox}
+{\sffamily\bfseries\color{navy}75 live hours \textbullet\ 30 daily tasks \textbullet\ 10 projects \textbullet\ 3 GitHub releases \textbullet\ 1 live strategy\par}
+\end{goldbox}
+\newpage
+
+% =====================================================================
+% PAGE 5 -- PROJECTS + GITHUB
+% =====================================================================
+\pageframe{05}
+\vspace*{4mm}
+\eyebrow{10 projects}
+\bighead{From your first data pipeline to a live strategy}
+
+\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{gold}}p{10mm}L{52mm}Y>{\leavevmode\sffamily\bfseries\scriptsize}p{24mm}@{}}
+\rowcolor{navy}{\color{white}\#} & {\sffamily\bfseries\color{white}Project} & {\sffamily\bfseries\color{white}What you build} & {\color{white}Level}\\
+P1 & Multi-market data pipeline & NSE, MCX, FX, US and crypto data, cleaned and stored & \color{up}FOUNDATION\\
+\rowcolor{goldlight}P2 & Momentum: India vs US & NIFTY 500 vs S\&P 500 momentum portfolio & \color{up}FOUNDATION\\
+P3 & Intraday ORB/VWAP system & NIFTY futures with a full cost model & \color{navymid}INTERMEDIATE\\
+\rowcolor{goldlight}P4 & Event-driven backtester & Walk-forward and Monte Carlo testing engine & \color{navymid}INTERMEDIATE\\
+P5 & Index options system & Rule-based options with Greeks-based adjustments & \color{navymid}INTERMEDIATE\\
+\rowcolor{goldlight}P6 & Currency system & USDINR range and carry, benchmarked on EURUSD & \color{golddark}ADVANCED\\
+P7 & Metals system & Gold trend system + MCX vs COMEX spread monitor & \color{golddark}ADVANCED\\
+\rowcolor{goldlight}P8 & Crypto funding/basis bot & BTC perpetual strategy on exchange testnet & \color{golddark}ADVANCED\\
+P9 & Multi-asset risk engine & Volatility targeting, loss limits, kill switch & \color{golddark}ADVANCED\\
+\rowcolor{navy}{\color{goldsoft}P10} & {\color{white}\textbf{Live trading capstone}} & {\color{white}Paper first, then small live capital; 2-week live report} & {\color{goldsoft}LIVE}\\
+\end{tabularx}
+
+\vspace{12mm}
+\eyebrow{Your GitHub portfolio}
+\sub{Commit every day. Real data only.}
+\vspace{6pt}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \foreach \i/\t/\s in {0/Fetch real data/{broker APIs, exchanges, official files},1/Build and test/{code, charts, report},2/Push to GitHub/{one branch per day},3/Automatic checks/{tests and data-source record}}{
+    \node[draw=navy,line width=0.8pt,fill=white,rounded corners=4pt,minimum width=38mm,minimum height=18mm,align=center,text width=34mm] (n\i) at (\i*44+19,0) {{\sffamily\bfseries\small\color{navy}\t}\\[1pt]{\scriptsize\color{muted}\s}};}
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[->,gold,line width=1.4pt] (n\i) -- (n\j);}
+\end{tikzpicture}
+\vspace{8pt}
+\begin{itemize}\color{ink}
+\item Every task records where its data came from and when it was fetched
+\item Tagged releases v0.1, v0.2 and v1.0 show steady progress
+\item A public portfolio recruiters and interviewers can open
+\end{itemize}
+\vspace{8mm}
+\begin{minipage}[t]{0.58\textwidth}
+\eyebrow{Tools you will use}
+{\color{ink}Python, pandas, DuckDB, vectorbt, backtrader, LightGBM, PyTorch, Gymnasium, Interactive Brokers API, Indian broker APIs (Upstox, Dhan, Angel, Kite), ccxt, Tradetron, Docker, Git and GitHub Actions.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\eyebrow{Assessment}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+Weekly tests & 20\%\\
+\rowcolor{goldlight}Projects P1--P9 & 40\%\\
+Live capstone P10 & 30\%\\
+\rowcolor{goldlight}Viva & 10\%\\
+\end{tabularx}
+\end{minipage}
+\newpage
+
+% =====================================================================
+% NEW PAGE -- STATISTICS + ML
+% =====================================================================
+\pageframe{06}
+\vspace*{4mm}
+\eyebrow{Complete concept coverage}
+\bighead{Statistics and probability for trading}
+{\color{ink}The maths every quant interview tests, taught on real market data in the morning sessions.\par}
+\vspace{8pt}
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=4mm,raster row skip=4mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Returns and distributions}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 1--6}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Simple vs log returns, compounding, annualisation
+\item Normal, lognormal and Student-t; fat tails, skew, kurtosis
+\item Random walk, Brownian motion, geometric Brownian motion
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Risk measurement}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 6, 25}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Volatility, downside deviation, drawdown
+\item Value at Risk and Expected Shortfall (CVaR)
+\item Sharpe, Sortino, Calmar; Kelly criterion and expectancy
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Inference and testing}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 12--14}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Hypothesis tests, p-values, confidence intervals, bootstrap
+\item Multiple testing and the deflated Sharpe ratio
+\item Monte Carlo simulation of strategies
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Regression and factors}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 9, 23}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item OLS, multiple and robust regression; alpha and beta
+\item CAPM, Fama--French and custom factor models
+\item Covariance shrinkage (Ledoit--Wolf) and PCA
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Time series}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 10, 16, 20}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Stationarity, ADF and KPSS tests; ACF and PACF
+\item ARIMA, EWMA and GARCH volatility models
+\item Structural breaks and regime shifts
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Relationships and states}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 19, 23}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Cointegration: Engle--Granger, Johansen
+\item Ornstein--Uhlenbeck process and half-life
+\item Kalman filter hedge ratios; hidden Markov regimes
+\end{itemize}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{8mm}
+\eyebrow{The quant toolkit}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \foreach \i/\t/\d in {0/Statistics/{measure and test},1/Machine learning/{find signals},2/Deep learning/{model sequences and order books},3/Reinforcement learning/{learn to act: execution, sizing}}{
+    \node[draw=gold,line width=0.8pt,fill=goldlight,rounded corners=4pt,minimum width=39mm,minimum height=20mm,align=center,text width=35mm] (k\i) at (\i*44.5+20,0) {{\sffamily\bfseries\color{navy}\t}\\[2pt]{\scriptsize\color{muted}\d}};}
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[->,navy,line width=1.2pt] (k\i) -- (k\j);}
+\end{tikzpicture}
+\newpage
+% =====================================================================
+% NEW PAGE -- DL + RL
+% =====================================================================
+\pageframe{07}
+\vspace*{4mm}
+\eyebrow{Complete concept coverage}
+\bighead{Machine learning, deep learning and reinforcement learning}
+{\color{ink}Modern AI methods used on trading desks, each tested against a simple baseline and real trading costs.\par}
+\vspace{6pt}
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=4mm,raster row skip=4mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Framing and labels}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAY 24}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Classification vs regression of returns
+\item Triple-barrier labels and meta-labelling
+\item Feature engineering: technical, microstructure, cross-asset; fractional differencing
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Models}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAY 24}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Ridge, lasso, elastic net, logistic regression
+\item Random forest, XGBoost, LightGBM, CatBoost
+\item Clustering (k-means, hierarchical) for regimes and asset groups
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Validation done right}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 14, 24}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Walk-forward, purged k-fold with embargo
+\item Combinatorial purged cross-validation
+\item Leakage checks; feature importance with SHAP
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=mist!70,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Text and AI signals}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 18, 24}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item News sentiment with FinBERT
+\item LLMs for event extraction and research assistants
+\item Model monitoring and drift in live trading
+\end{itemize}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{4mm}
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=4mm,raster row skip=4mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Deep learning for markets}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 24--26}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Neural networks in PyTorch; MLPs for tabular signals
+\item 1D CNNs, LSTM, GRU and temporal convolutional networks
+\item Transformers for time series (Temporal Fusion Transformer, PatchTST)
+\item Autoencoders for denoising and anomaly detection
+\item DeepLOB: learning from the limit order book
+\item Volatility forecasting; regularising for low signal-to-noise data
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.6pt,arc=4pt,left=7pt,right=7pt,top=6pt,bottom=6pt]
+{\sffamily\bfseries\color{navy}Reinforcement learning for trading}\hfill{\sffamily\bfseries\scriptsize\color{golddark}DAYS 25--28}\par\vspace{3pt}
+\begin{itemize}[itemsep=1pt,topsep=1pt,leftmargin=10pt]\small\color{ink}
+\item Markov decision processes: state, action, risk-adjusted reward
+\item Building a Gymnasium trading environment with costs
+\item Q-learning, DQN, policy gradients, PPO, A2C, SAC
+\item Optimal execution vs the Almgren--Chriss baseline
+\item Market making vs the Avellaneda--Stoikov baseline
+\item Portfolio allocation agents; FinRL and Stable-Baselines3; the sim-to-real gap
+\end{itemize}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{4mm}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=4pt,left=10pt,right=10pt,top=7pt,bottom=7pt]
+{\sffamily\bfseries\color{goldsoft}How AI is taught here\par}\vspace{4pt}
+{\small\color{white}\textbullet\ Every model must beat a simple baseline out-of-sample, after costs, or we say it did not.\par
+\textbullet\ No random shuffling of time-series data; purged, walk-forward validation only.\par
+\textbullet\ Deep learning and RL are covered at applied depth in 30 days. The 24-week Quant \& HFT Career Track goes further.\par}
+\end{tcolorbox}
+\newpage
+% =====================================================================
+% NEW PAGE -- STRATEGY LIBRARY 1
+% =====================================================================
+\pageframe{08}
+\vspace*{4mm}
+\eyebrow{Strategy library}
+\bighead{The most-used trading strategies, built and tested}
+{\color{ink}Each strategy is coded, backtested on real data with full costs, and stress-tested. Many do not survive costs; learning why is part of the course.\par}
+\vspace{6pt}
+{\scriptsize\color{muted}\textbf{Markets:} EQ equity \textbullet\ FUT futures \textbullet\ OPT options \textbullet\ FX currency \textbullet\ MET metals \textbullet\ CRY crypto \textbullet\ ALL multi-asset\par}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\textwidth}{@{}L{52mm}Y>{\leavevmode\raggedleft\arraybackslash}p{20mm}@{}}
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Trend and momentum}\\
+{\sffamily\bfseries\small\color{navy}Moving-average crossover} & {\small\color{ink}Follow trends with fast/slow averages} & {\sffamily\scriptsize\bfseries\color{golddark}EQ FUT FX}\\
+{\sffamily\bfseries\small\color{navy}Donchian / turtle breakout} & {\small\color{ink}Buy new highs, sell new lows, ATR stops} & {\sffamily\scriptsize\bfseries\color{golddark}FUT MET}\\
+{\sffamily\bfseries\small\color{navy}Time-series momentum} & {\small\color{ink}Managed-futures style trend across assets} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+{\sffamily\bfseries\small\color{navy}Cross-sectional momentum} & {\small\color{ink}Hold the strongest stocks, rebalance monthly} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}SuperTrend} & {\small\color{ink}ATR-based trend filter for intraday and swing} & {\sffamily\scriptsize\bfseries\color{golddark}EQ OPT}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Mean reversion}\\
+{\sffamily\bfseries\small\color{navy}RSI(2) / Bollinger reversion} & {\small\color{ink}Buy short-term oversold in an uptrend} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}Opening-gap fade} & {\small\color{ink}Trade gaps that tend to fill} & {\sffamily\scriptsize\bfseries\color{golddark}EQ FUT}\\
+{\sffamily\bfseries\small\color{navy}VWAP reversion} & {\small\color{ink}Fade moves stretched far from VWAP} & {\sffamily\scriptsize\bfseries\color{golddark}FUT}\\
+{\sffamily\bfseries\small\color{navy}Z-score bands} & {\small\color{ink}Range trading on stable pairs like USDINR} & {\sffamily\scriptsize\bfseries\color{golddark}FX}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Statistical arbitrage}\\
+{\sffamily\bfseries\small\color{navy}Pairs trading} & {\small\color{ink}Cointegrated pairs, z-score entries} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}Kalman-filter pairs} & {\small\color{ink}Hedge ratio that adapts over time} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}Basket / PCA stat-arb} & {\small\color{ink}Trade residuals from factor models} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}ETF vs constituents} & {\small\color{ink}Price gaps between an ETF and its basket} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Arbitrage and relative value}\\
+{\sffamily\bfseries\small\color{navy}Cash--futures basis} & {\small\color{ink}Spot vs futures cost-of-carry} & {\sffamily\scriptsize\bfseries\color{golddark}FUT}\\
+{\sffamily\bfseries\small\color{navy}Calendar spreads} & {\small\color{ink}Near vs far month futures} & {\sffamily\scriptsize\bfseries\color{golddark}FUT MET}\\
+{\sffamily\bfseries\small\color{navy}Cross-market spreads} & {\small\color{ink}MCX vs COMEX gold; NSE vs ADR} & {\sffamily\scriptsize\bfseries\color{golddark}MET EQ}\\
+{\sffamily\bfseries\small\color{navy}Crypto cash-and-carry} & {\small\color{ink}Funding rate and basis capture} & {\sffamily\scriptsize\bfseries\color{golddark}CRY}\\
+\end{tabularx}
+\newpage
+% =====================================================================
+% NEW PAGE -- STRATEGY LIBRARY 2
+% =====================================================================
+\pageframe{09}
+\vspace*{4mm}
+\eyebrow{Strategy library, continued}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\textwidth}{@{}L{52mm}Y>{\leavevmode\raggedleft\arraybackslash}p{20mm}@{}}
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Options and volatility}\\
+{\sffamily\bfseries\small\color{navy}Short straddle / strangle} & {\small\color{ink}Sell premium with strict stop rules} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+{\sffamily\bfseries\small\color{navy}Iron condor, credit spreads} & {\small\color{ink}Defined-risk premium selling} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+{\sffamily\bfseries\small\color{navy}Calendar and diagonal spreads} & {\small\color{ink}Trade the term structure of volatility} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+{\sffamily\bfseries\small\color{navy}Volatility risk premium} & {\small\color{ink}Implied vs realised volatility} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+{\sffamily\bfseries\small\color{navy}Gamma scalping} & {\small\color{ink}Delta-hedged long options} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+{\sffamily\bfseries\small\color{navy}Skew and dispersion} & {\small\color{ink}Relative value across strikes and stocks} & {\sffamily\scriptsize\bfseries\color{golddark}OPT}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Intraday and microstructure}\\
+{\sffamily\bfseries\small\color{navy}Opening-range breakout} & {\small\color{ink}Trade the first 15 minutes' range} & {\sffamily\scriptsize\bfseries\color{golddark}FUT EQ}\\
+{\sffamily\bfseries\small\color{navy}Order-book imbalance} & {\small\color{ink}Short-term signals from bid/ask depth} & {\sffamily\scriptsize\bfseries\color{golddark}EQ CRY}\\
+{\sffamily\bfseries\small\color{navy}Market making} & {\small\color{ink}Avellaneda--Stoikov quoting with inventory limits} & {\sffamily\scriptsize\bfseries\color{golddark}CRY}\\
+{\sffamily\bfseries\small\color{navy}Execution algorithms} & {\small\color{ink}TWAP, VWAP, implementation shortfall} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Factor and portfolio}\\
+{\sffamily\bfseries\small\color{navy}Value, quality, low volatility} & {\small\color{ink}Classic equity factors} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}FX carry} & {\small\color{ink}Earn interest-rate differentials} & {\sffamily\scriptsize\bfseries\color{golddark}FX}\\
+{\sffamily\bfseries\small\color{navy}Risk parity} & {\small\color{ink}Equal risk across asset classes} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+{\sffamily\bfseries\small\color{navy}Volatility targeting} & {\small\color{ink}Scale positions to a fixed risk level} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}Event-driven and seasonal}\\
+{\sffamily\bfseries\small\color{navy}Earnings drift (PEAD)} & {\small\color{ink}Price drift after earnings surprises} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}Central bank events} & {\small\color{ink}RBI and FOMC volatility trades} & {\sffamily\scriptsize\bfseries\color{golddark}OPT FX}\\
+{\sffamily\bfseries\small\color{navy}Index rebalancing} & {\small\color{ink}Flows around index changes} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}Expiry and turn-of-month effects} & {\small\color{ink}Calendar patterns, tested for decay} & {\sffamily\scriptsize\bfseries\color{golddark}EQ OPT}\\
+\rowcolor{navy}\multicolumn{3}{@{\hspace{6pt}}l}{\sffamily\bfseries\small\color{goldsoft}AI-driven}\\
+{\sffamily\bfseries\small\color{navy}Gradient-boosting signals} & {\small\color{ink}LightGBM ranking of stocks} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+{\sffamily\bfseries\small\color{navy}LSTM / transformer forecasts} & {\small\color{ink}Sequence models for direction and volatility} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+{\sffamily\bfseries\small\color{navy}RL execution and sizing agents} & {\small\color{ink}Learn when and how much to trade} & {\sffamily\scriptsize\bfseries\color{golddark}ALL}\\
+{\sffamily\bfseries\small\color{navy}LLM news sentiment} & {\small\color{ink}Signals from news and filings} & {\sffamily\scriptsize\bfseries\color{golddark}EQ}\\
+\end{tabularx}
+\vspace{6pt}
+{\footnotesize\color{muted}Strategies are taught for education and testing. Past performance and backtests do not promise future returns.\par}
+\newpage
+% =====================================================================
+% PAGE 6 -- CERTIFICATE
+% =====================================================================
+\pageframe{10}
+\vspace*{4mm}
+\eyebrow{On completion}
+\bighead{Earn your AlgoProfessor certificate}
+\lead{Awarded on demo day to every learner who completes the programme, with a unique ID that employers can check.}
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \fill[black,opacity=0.08] (2,-2) rectangle (162,108);
+  \fill[white] (0,0) rectangle (160,110);
+  \draw[gold,line width=3pt] (0,0) rectangle (160,110);
+  \draw[navy,line width=0.8pt] (4,4) rectangle (156,106);
+  \draw[gold,line width=0.4pt] (6,6) rectangle (154,104);
+  \node at (80,93) {\includegraphics[height=17mm]{algoprofessor-logo.png}};
+  \node[font=\sffamily\bfseries\scriptsize,text=golddark] at (80,82) {ALGOPROFESSOR AI R\&D SOLUTIONS \textbullet\ HYDERABAD, INDIA};
+  \node[font=\sffamily\bfseries\fontsize{22}{26}\selectfont,text=navy] at (80,72) {Certificate of Completion};
+  \node[font=\small,text=muted] at (80,63) {This certifies that};
+  \node[font=\itshape\fontsize{20}{24}\selectfont,text=navy] at (80,55) {Learner Name};
+  \draw[gold,line width=0.8pt] (40,50.5) -- (120,50.5);
+  \node[font=\small,text=ink,align=center] at (80,42) {has successfully completed the};
+  \node[font=\sffamily\bfseries\normalsize,text=navy,align=center] at (80,35) {30-Day Multi-Asset Algorithmic Trading Programme};
+  \node[font=\small,text=ink] at (80,29) {Foundation to Live Trading \textbullet\ January 2027 \textbullet\ Grade: A};
+  \draw[muted] (16,15) -- (58,15);
+  \node[font=\sffamily\scriptsize,text=ink,align=center] at (37,10.5) {Dr S Satyanarayana, Ph.D., PDF(AI), FARSC\\Founder \& CEO, AlgoProfessor};
+  \fill[gold] (80,15) circle (9); \fill[goldlight] (80,15) circle (7); \draw[gold,line width=0.5pt] (80,15) circle (6);
+  \node[font=\sffamily\bfseries\scriptsize,text=navy,align=center] at (80,15) {AP\\[-2pt]\tiny 2027};
+  \node[font=\sffamily\scriptsize,text=ink,align=center] at (124,12.5) {Certificate ID: AP-ALGO-2027-0001\\github.com/learner/algo-30d};
+\end{tikzpicture}
+\end{center}
+\vspace{8mm}
+\begin{minipage}[t]{0.48\textwidth}
+\sub{How you earn it}
+\begin{itemize}\color{ink}
+\item All 30 daily GitHub tasks
+\item Projects P1--P10, including the live capstone
+\item Written exam and viva
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\sub{What it includes}
+\begin{itemize}\color{ink}
+\item A unique certificate ID
+\item A link to your GitHub portfolio
+\item Your project grade, ready for LinkedIn
+\end{itemize}
+\end{minipage}
+\vspace{8pt}
+{\footnotesize\color{muted}AlgoProfessor course certificate; not a SEBI, NISM or other regulatory certification.\par}
+\newpage
+
+% =====================================================================
+% PAGE 7 -- FACULTY, TOOLS, WHO
+% =====================================================================
+\pageframe{11}
+\vspace*{4mm}
+\eyebrow{Programme lead}
+\begin{navybox}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{white}Dr S Satyanarayana\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{goldsoft}Ph.D., PDF(AI), FARSC\par}
+\vspace{8pt}
+{\color{white}Founder \& CEO and Agentic AI Scientist, AlgoProfessor AI R\&D Solutions. International Postdoctoral Research Co-Supervisor at NYUST (YunTech) and NKUST, Taiwan. Creator of AlgoLang.\par}
+\vspace{8pt}
+{\sffamily\bfseries\color{goldsoft}Teaching live algo trading since 2018\par}
+\vspace{3pt}
+{\color{white}\textbullet\ Live algorithmic trading courses since 2018 for learners across India and the world\par
+\textbullet\ A pioneer of live, hands-on algo trading training in India\par
+\textbullet\ Published research on algorithmic trading strategies in peer-reviewed journals\par}
+\end{navybox}
+
+\vspace{8mm}
+\eyebrow{After the course}
+\bighead{Jobs and salaries worldwide}
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=3mm,raster row skip=3mm]
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Quant Analyst\par}{\scriptsize\color{muted}Models, data, pricing\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Quant Developer\par}{\scriptsize\color{muted}Trading systems, backtesters\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Quant Researcher\par}{\scriptsize\color{muted}Signals, statistics, ML\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Algo Trader\par}{\scriptsize\color{muted}Systematic strategies, execution\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Risk Analyst\par}{\scriptsize\color{muted}Limits, monitoring, portfolios\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,colframe=gold,boxrule=0.8pt,arc=4pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\bfseries\small\color{navy}Data Scientist, Finance\par}{\scriptsize\color{muted}ML for banks, brokers, fintech\par}
+\end{tcolorbox}
+\end{tcbraster}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabularx}{\textwidth}{@{}L{24mm}YL{40mm}L{30mm}@{}}
+\rowcolor{navy}{\sffamily\bfseries\color{white}Country} & {\sffamily\bfseries\color{white}Role and level} & {\sffamily\bfseries\color{white}Typical pay (per year)} & {\sffamily\bfseries\color{white}Source}\\
+\sffamily\bfseries\color{navy}India & Quant analyst, early career & Avg base Rs 12 lakh; about Rs 5--20 lakh & PayScale, 2026\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}India & Quant researcher, early career & Avg base Rs 24 lakh; middle half Rs 6.6--40 lakh & PayScale, 2026\\
+\sffamily\bfseries\color{navy}India & Top IIT offers at quant / HFT firms, 2026--27 & Rs 1--9 crore, for a few students & Business Today; NDTV; ET\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}USA & Quant researcher, early career & Avg base USD 104k; about USD 72k--180k & PayScale, 2026\\
+\sffamily\bfseries\color{navy}USA & New grad at top prop firms and hedge funds & Reported USD 250k--450k total & QuantVault, mid-2026\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}UK (London) & Quant analyst, graduate & GBP 60k--110k total & Quantt, 2026\\
+\sffamily\bfseries\color{navy}UK (London) & Quant developer, buy-side analyst & GBP 85k--140k total & Barclay Simpson, 2026\\
+\rowcolor{goldlight}\sffamily\bfseries\color{navy}Singapore & Quant trader & Average about SGD 158k & Jooble, Aug 2026\\
+\sffamily\bfseries\color{navy}UAE (Dubai) & Quant developer and research roles & Growing hub; few public pay figures & Firm job listings\\
+\end{tabularx}
+\normalsize
+\vspace{5pt}
+{\footnotesize\color{muted}Market figures for these roles, not promised outcomes of this course. Pay depends on degree, skills, interviews, firm and city. Top-firm roles usually also need a strong degree, competition results and the 24-week Quant \& HFT Career Track.\par}
+\newpage
+
+% =====================================================================
+% PAGE 8 -- ENROL (back cover)
+% =====================================================================
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navydeep] (current page.south west) rectangle (current page.north east);
+  \fill[navymid,opacity=0.5] ($(current page.south west)+(30mm,20mm)$) circle (95mm);
+  \fill[gold] ($(current page.north west)+(0,-1.2mm)$) rectangle (current page.north east);
+\end{tikzpicture}}
+\vspace*{6mm}
+{\sffamily\bfseries\footnotesize\color{gold}ENROL NOW\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{30}{34}\selectfont\color{white}January 2027 cohort\par}
+\vspace{4pt}
+{\sffamily\large\color{mist}30--40 seats \textbullet\ entry by a short aptitude test in probability, mental maths and coding\par}
+\vspace{12mm}
+
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \draw[gold,line width=1pt,rounded corners=5pt,fill=navy] (0,0) rectangle (82,44);
+  \node[font=\sffamily\bfseries\scriptsize,text=goldsoft] at (41,36) {LEARNERS IN INDIA};
+  \node[font=\sffamily\bfseries\fontsize{28}{32}\selectfont,text=white] at (41,23) {Rs 2,00,000};
+  \node[font=\sffamily\footnotesize,text=mist] at (41,10) {course fee};
+  \draw[gold,line width=1pt,rounded corners=5pt,fill=navy] (92,0) rectangle (174,44);
+  \node[font=\sffamily\bfseries\scriptsize,text=goldsoft] at (133,36) {INTERNATIONAL LEARNERS};
+  \node[font=\sffamily\bfseries\fontsize{28}{32}\selectfont,text=white] at (133,23) {USD 3,000};
+  \node[font=\sffamily\footnotesize,text=mist] at (133,10) {course fee};
+\end{tikzpicture}
+\vspace{10mm}
+
+\begin{minipage}[t]{0.5\textwidth}
+{\sffamily\bfseries\footnotesize\color{gold}DAILY LIVE SESSIONS (IST)\par}
+\vspace{4pt}
+{\sffamily\large\color{white}Morning \quad 5:30 -- 7:00 AM\\Evening \quad 8:00 -- 9:00 PM\par}
+\vspace{4pt}
+{\sffamily\small\color{mist}Recorded for every time zone. See page 3.\par}
+\vspace{10pt}
+{\sffamily\bfseries\footnotesize\color{gold}INCLUDED\par}
+\vspace{4pt}
+{\sffamily\small\color{white}75 live hours \textbullet\ 30 daily tasks \textbullet\ 10 projects\\Recordings \textbullet\ GitHub portfolio \textbullet\ Certificate\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+{\sffamily\bfseries\footnotesize\color{gold}CONTACT\par}
+\vspace{4pt}
+{\sffamily\color{white}ceo@algoprofessor.com\\www.algoprofessor.com\par}
+\vspace{6pt}
+{\sffamily\small\color{mist}AlgoProfessor AI R\&D Solutions\\Hyderabad, India\par}
+\end{minipage}
+\vspace{9mm}
+
+\begin{minipage}[t]{0.5\textwidth}
+{\sffamily\bfseries\footnotesize\color{gold}WHO SHOULD JOIN\par}
+\vspace{4pt}
+{\small\color{white}Students in CS, AI \& data science, engineering, maths and finance \textbullet\ working engineers moving into fintech \textbullet\ traders who want to automate \textbullet\ learners anywhere in the world\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+{\sffamily\bfseries\footnotesize\color{gold}YOU NEED\par}
+\vspace{4pt}
+{\small\color{white}Basic Python and school-level statistics \textbullet\ a laptop and stable internet \textbullet\ a broker or exchange account for the live phase only\par}
+\end{minipage}
+\vfill
+\begin{tikzpicture}
+  \node[fill=white,rounded corners=5pt,inner sep=5pt]{\includegraphics[height=16mm]{algoprofessor-logo.png}};
+\end{tikzpicture}
+\vspace{6mm}
+
+{\scriptsize\color{mist}Educational programme. Trading involves a real risk of loss and most retail derivatives traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision, through brokers and exchanges permitted in their country. Not investment advice. Firm names on this brochure describe the industry benchmark only; AlgoProfessor is not affiliated with or endorsed by them.\par}
+\end{document}

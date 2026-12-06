@@ -1,0 +1,32 @@
+# Secrets: never commit API keys
+.env
+*.key
+secrets*.json
+
+# Raw market data (commit small samples only)
+data/
+*.parquet
+*.duckdb
+*.h5
+*.feather
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

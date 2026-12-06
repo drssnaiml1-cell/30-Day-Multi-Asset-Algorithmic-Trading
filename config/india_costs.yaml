@@ -1,0 +1,35 @@
+# Indian trading cost rates used by src/algolab/india_costs.py
+# VERIFY BEFORE USE: statutory rates change with budgets and exchange circulars.
+# Day 13 task: confirm each rate on the official page and update `checked_on`.
+checked_on: "2026-12-06"
+verify_before_use: true
+sources:
+  stt: "https://www.incometaxindia.gov.in (Securities Transaction Tax)"
+  exchange: "https://www.nseindia.com (transaction charges circulars)"
+  stamp: "Indian Stamp Act amendments (stamp duty on securities, via exchanges)"
+common:
+  brokerage_per_order: 20.0     # discount-broker style flat fee, rupees
+  brokerage_pct_cap: 0.03       # % of turnover cap used by many brokers
+  sebi_fee_per_crore: 10.0      # rupees per crore of turnover
+  gst_pct: 18.0                 # on brokerage + exchange + SEBI fees
+segments:
+  equity_delivery:
+    stt_buy_pct: 0.1
+    stt_sell_pct: 0.1
+    exchange_txn_pct: 0.00297
+    stamp_buy_pct: 0.015
+  equity_intraday:
+    stt_buy_pct: 0.0
+    stt_sell_pct: 0.025
+    exchange_txn_pct: 0.00297
+    stamp_buy_pct: 0.003
+  futures:
+    stt_buy_pct: 0.0
+    stt_sell_pct: 0.02
+    exchange_txn_pct: 0.00173
+    stamp_buy_pct: 0.002
+  options:                      # values are on premium turnover
+    stt_buy_pct: 0.0
+    stt_sell_pct: 0.1
+    exchange_txn_pct: 0.03503
+    stamp_buy_pct: 0.003

@@ -1,0 +1,310 @@
+% AlgoProfessor 30-Day Multi-Asset Algo Trading -- Tri-fold brochure (A4 landscape, 2 sides)
+% Compile: pdflatex AlgoProfessor_Brochure_TriFold.tex (twice). Needs algoprofessor-logo.png alongside.
+% Fold: side 1 = outside (inner flap | back | cover), side 2 = inside (3 panels).
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\sfdefault}{ptm}% Times New Roman throughout
+\usepackage{microtype}
+\usepackage[a4paper,landscape,margin=0pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navydeep}{HTML}{081629}
+\definecolor{navymid}{HTML}{1C3B66}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{goldlight}{HTML}{F6EFD6}
+\definecolor{goldsoft}{HTML}{F4DC8C}
+\definecolor{ink}{HTML}{1A2433}
+\definecolor{muted}{HTML}{4A5A72}
+\definecolor{up}{HTML}{2BB673}
+\definecolor{down}{HTML}{D9534F}
+
+\newcommand{\pw}{99mm}   % panel width (297/3)
+\newcommand{\pin}{8mm}   % panel inner margin
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\scriptsize\color{gold}\MakeUppercase{#1}}\par\vspace{2pt}}
+\newcommand{\phead}[1]{{\sffamily\bfseries\Large\color{navy}#1}\par\vspace{5pt}}
+\newcommand{\pheadw}[1]{{\sffamily\bfseries\Large\color{white}#1}\par\vspace{5pt}}
+\newcommand{\goldrule}{{\color{gold}\rule{20mm}{1.2pt}}\par\vspace{6pt}}
+\setlist[itemize]{leftmargin=10pt,itemsep=2pt,topsep=2pt,label={\color{gold}\small$\blacktriangleright$}}
+
+% panel box helper: x offset (mm), content
+\newcommand{\panel}[2]{%
+  \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(#1mm+\pin,-\pin)$)
+  {\begin{minipage}[t][\dimexpr210mm-2\pin\relax][t]{\dimexpr\pw-2\pin\relax}#2\end{minipage}};}
+
+\begin{document}
+% =====================================================================
+% SIDE 1 -- OUTSIDE: [inner flap] [back panel] [front cover]
+% =====================================================================
+\begin{tikzpicture}[remember picture,overlay]
+  % backgrounds
+  \fill[white] (current page.north west) rectangle ($(current page.south west)+(198mm,0)$);
+  \fill[navy] ($(current page.north west)+(198mm,0)$) rectangle (current page.south east);
+  \fill[gold] ($(current page.north west)+(198mm,0)$) rectangle ($(current page.south west)+(199.2mm,0)$);
+  % fold guides
+  \draw[gray!25,dashed] ($(current page.north west)+(99mm,0)$) -- ($(current page.south west)+(99mm,0)$);
+
+  % ---------- COVER (right) ----------
+  % decorative candles
+  \begin{scope}[shift={($(current page.south west)+(222mm,40mm)$)},scale=0.62,opacity=0.9]
+    \foreach \x/\b/\h/\c in {0/10/14/down,6/12/16/up,12/20/12/up,18/22/9/down,24/26/15/up,30/32/12/up,36/34/8/down,42/38/14/up,48/44/13/up,54/48/9/down,60/52/15/up,66/60/12/up,72/64/14/up}{
+      \fill[\c] (\x mm,\b mm) rectangle ++(3.6mm,\h mm);
+      \draw[\c,line width=0.5pt] (\x mm+1.8mm,\b mm-2mm) -- ++(0,\h mm+4mm);}
+    \draw[gold,line width=1.6pt,line cap=round,line join=round]
+      (1.8mm,18mm) -- (7.8mm,22mm) -- (13.8mm,28mm) -- (19.8mm,29mm) -- (25.8mm,35mm) -- (31.8mm,40mm) -- (37.8mm,40mm) -- (43.8mm,46mm) -- (49.8mm,52mm) -- (55.8mm,54mm) -- (61.8mm,60mm) -- (67.8mm,67mm) -- (73.8mm,72mm);
+    \fill[goldsoft] (73.8mm,72mm) circle (1.6mm);
+  \end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture,overlay]
+% ---------- INNER FLAP (left) ----------
+\panel{0}{%
+\eyebrow{Inspired by the best}
+\phead{Built to the standard of top quant and HFT firms}
+\goldrule
+{\small\color{ink}Quant research and HFT firms led the December 2026 IIT placement season at IIT Bombay and IIT Kharagpur. This course is designed around the skills such firms test: probability, statistics, markets, clean code and disciplined risk.\par}
+\vspace{6pt}
+{\sffamily\footnotesize\bfseries\color{navy}Jane Street \textbullet\ Hudson River Trading \textbullet\ Optiver \textbullet\ Quadeye \textbullet\ Graviton \textbullet\ NK Securities\par}
+\vspace{6pt}
+\begin{tcolorbox}[colback=navy,colframe=gold,boxrule=0.8pt,arc=3pt,left=5pt,right=5pt,top=4pt,bottom=4pt]
+{\sffamily\bfseries\Large\color{goldsoft}Rs 9 crore\par}
+{\scriptsize\color{white}Reported annual offer to an IIT Kharagpur student from Hudson River Trading (Singapore office), 2026--27. Source: NDTV; The Economic Times.\par}
+\end{tcolorbox}
+{\footnotesize\color{ink}Business Today also reported NK Securities at about Rs~2.6 crore and Quadeye at about Rs~2.3 crore (2 Dec 2026).\par}
+\vspace{5pt}
+{\scriptsize\color{muted}Firm names are used only to describe the industry benchmark. AlgoProfessor is not affiliated with or endorsed by these firms, and the course does not guarantee placement.\par}
+\vspace{10pt}
+\eyebrow{Who should join}
+\begin{itemize}\small\color{ink}
+\item B.Tech, M.Tech, M.Sc students: CSE, AI \& DS, ECE, Maths
+\item Working engineers moving into fintech and trading
+\item Traders who want to automate with discipline
+\end{itemize}
+\vspace{8pt}
+\eyebrow{You need}
+\begin{itemize}\small\color{ink}
+\item Basic Python and school-level statistics
+\item A laptop and stable internet
+\item A broker trading account for the live phase only
+\end{itemize}
+\vspace{10pt}
+\begin{tcolorbox}[colback=goldlight,colframe=gold,boxrule=0.6pt,arc=2pt,left=5pt,right=5pt,top=4pt,bottom=4pt]
+\small\color{navy}\textbf{Real data, every day.} Daily tasks use live and official market data only, never made-up numbers, and every task is pushed to GitHub.
+\end{tcolorbox}
+}
+
+% ---------- BACK PANEL (middle) ----------
+\panel{99}{%
+\eyebrow{Programme lead}
+\phead{Dr S Satyanarayana}
+{\sffamily\small\bfseries\color{gold}Ph.D., PDF(AI), FARSC\par}
+\goldrule
+{\small\color{ink}Founder \& CEO and Agentic AI Scientist, AlgoProfessor AI R\&D Solutions. International Postdoctoral Research Co-Supervisor at NYUST (YunTech) and NKUST, Taiwan. Creator of AlgoLang.\par}
+\vspace{8pt}
+{\sffamily\bfseries\normalsize\color{navy}Teaching live algo trading since 2018\par}
+\vspace{4pt}
+\begin{itemize}\small\color{ink}
+\item AlgoProfessor has run live algorithmic trading courses since 2018, for learners across India and around the world.
+\item A pioneer of live, hands-on algo trading training in India: real markets, real data, real code.
+\item Published research on algorithmic trading strategies in peer-reviewed journals.
+\end{itemize}
+\vspace{10pt}
+
+\eyebrow{Enrol}
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=3pt,left=7pt,right=7pt,top=7pt,bottom=7pt]
+{\sffamily\color{goldsoft}\scriptsize\bfseries COURSE FEE\par}
+{\sffamily\bfseries\color{white}\fontsize{22}{26}\selectfont Rs 2,00,000\par}
+{\sffamily\small\color{goldsoft}International learners: USD 3,000\par}
+\vspace{4pt}
+{\sffamily\color{goldsoft}\scriptsize\bfseries DAILY LIVE SESSIONS (IST)\par}
+{\sffamily\color{white}\small Morning \hfill 5:30 -- 7:00 AM\par Evening \hfill 8:00 -- 9:00 PM\par}
+\vspace{4pt}
+{\sffamily\color{white}\scriptsize 100\% online \textbullet\ recordings \textbullet\ January 2027 cohort \textbullet\ 30--40 seats\par}
+\end{tcolorbox}
+\vspace{6pt}
+{\small\color{ink}\textbf{Apply:} ceo@algoprofessor.com\par
+\textbf{Web:} www.algoprofessor.com\par
+AlgoProfessor AI R\&D Solutions, Hyderabad\par}
+\vfill
+{\scriptsize\color{muted}Educational programme. Trading involves a real risk of loss and most retail F\&O traders lose money. Backtests do not promise future returns. Live trading uses the learner's own small capital at their own decision. Not investment advice.\par}
+}
+
+% ---------- FRONT COVER (right) ----------
+\panel{198}{%
+\vspace{2mm}
+\begin{tikzpicture}
+  \node[fill=white,rounded corners=4pt,inner sep=4pt]{\includegraphics[height=19mm]{algoprofessor-logo.png}};
+\end{tikzpicture}\par
+\vspace{4pt}
+{\sffamily\scriptsize\bfseries\color{gold}AI R\&D SOLUTIONS \textbullet\ QUANT \& HFT CAREER TRACK\par}
+\vspace{14mm}
+{\sffamily\bfseries\color{white}\fontsize{25}{29}\selectfont 30-Day\\Multi-Asset\\Algorithmic\\Trading\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{goldsoft}\Large Foundation to live trading\par}
+\vspace{6pt}
+{\sffamily\small\color{white}Equity \textbullet\ Options \textbullet\ Currency \textbullet\ Metals \textbullet\ Crypto\\Indian \& international markets\par}
+\vspace{8mm}
+{\sffamily\scriptsize\color{goldsoft}INSPIRED BY THE HIRING STANDARDS OF\par}
+\vspace{2pt}
+{\sffamily\footnotesize\color{white}Jane Street \textbullet\ Hudson River Trading \textbullet\ Optiver\\Quadeye \textbullet\ Graviton \textbullet\ NK Securities\par}
+\vfill
+\begin{tikzpicture}
+\node[draw=gold,line width=0.8pt,rounded corners=3pt,inner sep=5pt,text width=74mm,align=left]{%
+{\sffamily\color{goldsoft}\scriptsize\bfseries ONLINE \textbullet\ DAILY \textbullet\ JANUARY 2027\par}
+{\sffamily\color{white}\small 5:30--7:00 AM \& 8:00--9:00 PM IST\par}
+{\sffamily\bfseries\color{white}\normalsize Fee Rs 2,00,000\par}};
+\end{tikzpicture}
+\vspace{4mm}
+}
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% SIDE 2 -- INSIDE: three panels
+% =====================================================================
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.north west) rectangle (current page.south east);
+  \fill[navy] (current page.north west) rectangle ($(current page.north east)+(0,-7mm)$);
+  \fill[gold] ($(current page.north west)+(0,-7mm)$) rectangle ($(current page.north east)+(0,-7.8mm)$);
+  \node[anchor=west] at ($(current page.north west)+(8mm,-3.5mm)$) {\sffamily\scriptsize\bfseries\color{goldsoft}ALGOPROFESSOR \textbullet\ 30-DAY MULTI-ASSET ALGORITHMIC TRADING};
+  \node[anchor=east] at ($(current page.north east)+(-8mm,-3.5mm)$) {\sffamily\scriptsize\color{white}2.5 hrs daily \textbullet\ 75 live hours \textbullet\ 10 projects \textbullet\ GitHub every day};
+  \draw[gray!25,dashed] ($(current page.north west)+(99mm,-8mm)$) -- ($(current page.south west)+(99mm,0)$);
+  \draw[gray!25,dashed] ($(current page.north west)+(198mm,-8mm)$) -- ($(current page.south west)+(198mm,0)$);
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture,overlay]
+\renewcommand{\pin}{8mm}
+% ---------- INSIDE 1: markets ----------
+\node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(8mm,-13mm)$)
+{\begin{minipage}[t][186mm][t]{83mm}
+\eyebrow{Five markets, two worlds}
+\phead{Trade India and the world}
+\goldrule
+\renewcommand{\arraystretch}{1.25}
+{\scriptsize
+\begin{tabular}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{13mm}>{\leavevmode}p{33mm}>{\leavevmode}p{33mm}@{}}
+ & {\sffamily\bfseries\color{gold}INDIA} & {\sffamily\bfseries\color{navymid}GLOBAL}\\[1pt]
+\rowcolor{goldlight}Equity & NSE/BSE cash, NIFTY 500, ETFs & NYSE, NASDAQ, S\&P 500\\
+Options & NIFTY, BANKNIFTY, SENSEX, India VIX & SPX, SPY, QQQ, CBOE VIX\\
+\rowcolor{goldlight}Currency & USDINR, EURINR, GBPINR, JPYINR & EURUSD, USDJPY, DXY\\
+Metals & MCX Gold, Silver, Copper & COMEX, LME\\
+\rowcolor{goldlight}Crypto & FIU-registered exchanges, tax rules & BTC/ETH spot, perpetuals\\
+\end{tabular}}
+\vspace{10pt}
+
+\eyebrow{Real data sources}
+{\small\color{ink}Every daily task runs on real market data:\par}
+\begin{itemize}\small\color{ink}
+\item Live quotes, option chains and depth via broker APIs (Upstox, Dhan, Angel, Kite)
+\item Live crypto order books, trades and funding rates (ccxt)
+\item Official exchange and RBI reference data
+\item Global prices for US stocks, COMEX, FX
+\end{itemize}
+\vspace{8pt}
+\eyebrow{Tools}
+{\small\color{ink}Python, pandas, DuckDB, vectorbt/backtrader, LightGBM, broker APIs, Interactive Brokers API, ccxt, Tradetron, Docker, Git and GitHub Actions.\par}
+\vspace{8pt}
+\eyebrow{Assessment}
+{\small\color{ink}Weekly tests 20\% \textbullet\ Projects P1--P9 40\% \textbullet\ Live capstone P10 30\% \textbullet\ Viva 10\%\par}
+\end{minipage}};
+
+% ---------- INSIDE 2: 30-day journey ----------
+\node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(107mm,-13mm)$)
+{\begin{minipage}[t][186mm][t]{83mm}
+\eyebrow{The 30-day journey}
+\phead{Five weeks. One live strategy.}
+\goldrule
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \draw[gold,line width=1.4pt] (3,0) -- (3,-142);
+  \foreach \y/\d/\t/\b in {
+    0/Days 1--7/Foundations/{Market map, contract specs, SEBI and RBI rules, broker and data APIs, data pipeline, risk metrics},
+    -29/Days 8--14/Strategy \& backtesting/{Indicators, momentum, mean reversion, intraday ORB/VWAP, event-driven backtester, real costs},
+    -58/Days 15--21/{Options, FX \& metals}/{Live option chains, Greeks and IV, spreads, futures basis, USDINR system, MCX vs COMEX},
+    -87/Days 22--26/{Crypto, ML \& risk}/{Funding and basis bot, pairs trading, ML signals, multi-asset risk engine, execution},
+    -116/Days 27--30/Go live/{Production stack, paper to small live capital, monitoring, demo day}}{
+    \fill[navy] (3,\y) circle (2.6);
+    \fill[gold] (3,\y) circle (1.2);
+    \node[anchor=north west,text width=70mm,inner sep=0pt] at (9,\y+2.4) {%
+      {\sffamily\scriptsize\bfseries\color{gold}\MakeUppercase{\d}}\\[-1pt]
+      {\sffamily\bfseries\normalsize\color{navy}\t}\\[1pt]
+      {\footnotesize\color{ink}\b}};}
+\end{tikzpicture}
+\vspace{4pt}
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=3pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+{\sffamily\scriptsize\bfseries\color{goldsoft}EVERY DAY\par}
+{\footnotesize\color{white}Morning: concept + live market walk-through.\\Evening: task review and doubts.\\Push the day's task to GitHub by 11:59 PM.\par}
+\end{tcolorbox}
+\end{minipage}};
+
+% ---------- INSIDE 3: projects + GitHub ----------
+\node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(206mm,-13mm)$)
+{\begin{minipage}[t][186mm][t]{83mm}
+\eyebrow{10 projects}
+\phead{Foundation to live trading}
+\goldrule
+\renewcommand{\arraystretch}{1.18}
+{\footnotesize
+\begin{tabular}{@{}>{\leavevmode\sffamily\bfseries\color{gold}}p{6mm}>{\leavevmode}p{50mm}>{\leavevmode\sffamily\scriptsize\bfseries}p{18mm}@{}}
+P1 & Multi-market data pipeline & \color{up}FOUNDATION\\
+\rowcolor{goldlight}P2 & Momentum: India vs US & \color{up}FOUNDATION\\
+P3 & Intraday ORB/VWAP, NIFTY futures & \color{navymid}INTERMED.\\
+\rowcolor{goldlight}P4 & Event-driven backtester & \color{navymid}INTERMED.\\
+P5 & NIFTY/BANKNIFTY options system & \color{navymid}INTERMED.\\
+\rowcolor{goldlight}P6 & USDINR currency system & \color{gold!80!black}ADVANCED\\
+P7 & Gold: MCX vs COMEX system & \color{gold!80!black}ADVANCED\\
+\rowcolor{goldlight}P8 & Crypto funding/basis bot & \color{gold!80!black}ADVANCED\\
+P9 & Multi-asset risk engine & \color{gold!80!black}ADVANCED\\
+\rowcolor{navy}{\color{goldsoft}P10} & {\color{white}\textbf{Live trading capstone}} & {\color{goldsoft}LIVE}\\
+\end{tabular}}
+\vspace{10pt}
+
+\eyebrow{Your GitHub portfolio}
+\phead{Commit every day}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize,every node/.style={anchor=center}]
+  \foreach \i/\t in {0/Fetch real data,1/Build \& test,2/Push to GitHub,3/CI checks}{
+    \node[draw=navy,fill=white,rounded corners=2pt,minimum width=17mm,minimum height=9mm,align=center,text width=16mm] (n\i) at (\i*21,0) {\color{navy}\t};}
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[->,gold,line width=1pt] (n\i) -- (n\j);}
+\end{tikzpicture}
+\vspace{6pt}
+\begin{itemize}\footnotesize\color{ink}
+\item 30 daily tasks, each with a report and a data-source record
+\item Automatic checks on every push
+\item Tagged releases v0.1, v0.2, v1.0
+\item A public record recruiters can open
+\end{itemize}
+\vspace{6pt}
+\eyebrow{On completion}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={anchor=center}]
+  \fill[white] (0,0) rectangle (83,50);
+  \draw[gold,line width=1.6pt] (0,0) rectangle (83,50);
+  \draw[navy,line width=0.5pt] (1.8,1.8) rectangle (81.2,48.2);
+  \node at (41.5,42.5) {\includegraphics[height=8.5mm]{algoprofessor-logo.png}};
+  \node[font=\sffamily\bfseries\tiny,text=gold] at (41.5,35.8) {ALGOPROFESSOR AI R\&D SOLUTIONS};
+  \node[font=\sffamily\bfseries\large,text=navy] at (41.5,31) {Certificate of Completion};
+  \node[font=\tiny,text=muted] at (41.5,25.5) {awarded to};
+  \node[font=\itshape\normalsize,text=navy] at (41.5,20.5) {Learner Name};
+  \draw[gold] (22,17.5) -- (61,17.5);
+  \node[font=\sffamily\tiny,text=ink,align=center] at (41.5,12) {30-Day Multi-Asset Algorithmic Trading\\Foundation to Live Trading};
+  \draw[muted] (8,6) -- (28,6); \node[font=\sffamily\tiny,text=muted] at (18,3.6) {Dr S Satyanarayana};
+  \node[font=\sffamily\tiny,text=muted] at (66,3.6) {ID: AP-ALGO-2027-0001};
+  \fill[gold] (70,12) circle (5.2); \fill[goldlight] (70,12) circle (3.8);
+  \node[font=\sffamily\bfseries\tiny,text=navy] at (70,12) {AP};
+\end{tikzpicture}
+\vspace{4pt}
+{\footnotesize\color{ink}\textbf{Earned by:} all 30 daily GitHub tasks, projects P1--P10, written exam and viva.\\
+\textbf{Includes:} unique certificate ID, link to your GitHub portfolio, project grade.\par}
+\vspace{2pt}
+{\scriptsize\color{muted}AlgoProfessor course certificate; not a SEBI or NISM regulatory certification.\par}
+\end{minipage}};
+\end{tikzpicture}
+\end{document}

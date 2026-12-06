@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img" aria-label="Programme lead: Dr S Satyanarayana, Ph.D., PDF(AI), FARSC">
+<defs><linearGradient id="card" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6EFD6"/></linearGradient><clipPath id="typed"><rect x="150" y="40" height="60" width="0"><animate attributeName="width" values="0;0;372;372" keyTimes="0;0.08;0.45;1" dur="8s" repeatCount="indefinite"/></rect></clipPath></defs>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="2" y="2" width="956" height="146" rx="14" fill="url(#card)"/>
+<rect x="2" y="2" width="956" height="146" rx="14" fill="none" stroke="#C9A227" stroke-width="3" stroke-dasharray="2200" stroke-dashoffset="2200">
+<animate attributeName="stroke-dashoffset" values="2200;0;0" keyTimes="0;0.4;1" dur="8s" repeatCount="indefinite"/></rect>
+<g transform="translate(78,75)"><circle r="44" fill="#0B1F3A"/>
+<circle r="44" fill="none" stroke="#C9A227" stroke-width="2"><animate attributeName="r" values="44;58" dur="2.4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.9;0" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="0" y="10" font-family="'Times New Roman', Times, 'Liberation Serif', 'TeX Gyre Termes', serif" font-size="30" font-weight="700" fill="#C9A227" text-anchor="middle" >AP</text></g>
+<text x="152" y="40" font-family="'Times New Roman', Times, 'Liberation Serif', 'TeX Gyre Termes', serif" font-size="14" font-weight="700" fill="#A8861C" text-anchor="start" letter-spacing="4">PROGRAMME LEAD</text>
+<g clip-path="url(#typed)"><text x="150" y="84" font-family="'Times New Roman', Times, 'Liberation Serif', 'TeX Gyre Termes', serif" font-size="36" font-weight="700" fill="#0B1F3A" text-anchor="start" >Dr S Satyanarayana</text></g>
+<rect y="52" width="3" height="38" fill="#C9A227"><animate attributeName="x" values="150;150;514;514" keyTimes="0;0.08;0.45;1" dur="8s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.45;0.55;1" dur="8s" repeatCount="indefinite"/>
+<text x="152" y="112" font-family="'Times New Roman', Times, 'Liberation Serif', 'TeX Gyre Termes', serif" font-size="17" font-weight="700" fill="#0B1F3A" text-anchor="start" >Ph.D., PDF(AI), FARSC  ·  Founder &amp; CEO, AlgoProfessor AI R&amp;D Solutions</text>
+<text x="152" y="134" font-family="'Times New Roman', Times, 'Liberation Serif', 'TeX Gyre Termes', serif" font-size="14" font-weight="normal" fill="#1C3B66" text-anchor="start" >International Postdoctoral Research Co-Supervisor, NYUST (YunTech) &amp; NKUST, Taiwan  ·  Live algo trading courses since 2018</text>
+</g>
+</svg>

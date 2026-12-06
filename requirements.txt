@@ -1,0 +1,25 @@
+# Core
+numpy
+pandas
+pyyaml
+# Real market data
+yfinance
+ccxt
+pyarrow
+duckdb
+# Statistics and ML
+scipy
+statsmodels
+scikit-learn
+lightgbm
+shap
+# Plots and notebooks
+matplotlib
+jupyter
+# Dev
+pytest
+ruff
+# Deep learning and RL (install when you reach Days 24-28)
+# torch
+# gymnasium
+# stable-baselines3

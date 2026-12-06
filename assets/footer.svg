@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="AlgoProfessor AI R&amp;D Solutions — ceo@algoprofessor.com — www.algoprofessor.com">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#C9A227"/><stop offset=".5" stop-color="#F4DC8C"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
+    <style>
+      .t{font-family:'Times New Roman',Times,serif}
+      .w{animation:wave 6s ease-in-out infinite}
+      @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-60px)}}
+      @media (prefers-reduced-motion:reduce){.w{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="120" fill="#081629"/>
+  <rect width="1200" height="5" fill="url(#g)"/>
+  <path class="w" d="M0 100 C150 70 300 120 450 92 S750 60 900 95 S1150 70 1300 92 L1300 120 L0 120Z" fill="#0B1F3A"/>
+  <g class="t" text-anchor="middle">
+    <text x="600" y="50" font-size="20" font-weight="800" fill="#FFFFFF">AlgoProfessor AI R&amp;D Solutions · Hyderabad</text>
+    <text x="600" y="78" font-size="15" fill="#F4DC8C">ceo@algoprofessor.com · www.algoprofessor.com</text>
+  </g>
+</svg>

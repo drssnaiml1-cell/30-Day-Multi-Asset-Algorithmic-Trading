@@ -1,0 +1,14 @@
+{
+  "day": {{DAY}},
+  "synthetic_data": false,
+  "sources": [
+    {
+      "name": "REPLACE: e.g. yfinance / ccxt:binance / upstox-api",
+      "type": "REPLACE: realtime | delayed | eod",
+      "symbols": [],
+      "fetched_at_utc": "REPLACE: written by algolab.provenance.source()",
+      "rows": 0,
+      "api_or_url": ""
+    }
+  ]
+}
