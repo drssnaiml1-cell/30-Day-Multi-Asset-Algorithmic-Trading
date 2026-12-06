@@ -28,6 +28,8 @@
   <a href="#-daily-tasks--projects"><img src="https://img.shields.io/badge/🧪_Daily_Tasks-E2655A?style=flat-square" alt="Daily tasks"></a>
   <a href="#-strategy-library"><img src="https://img.shields.io/badge/📈_Strategies-C9A227?style=flat-square" alt="Strategies"></a>
   <a href="#-the-algoprofessor-10-step-strategy-process"><img src="https://img.shields.io/badge/🪜_10--Step_Process-2BB673?style=flat-square" alt="10-step process"></a>
+  <a href="#-the-30-factor-strategy-checklist"><img src="https://img.shields.io/badge/✅_30--Factor_Checklist-7ED9A8?style=flat-square" alt="30-factor checklist"></a>
+  <a href="#-algoprofessor-products"><img src="https://img.shields.io/badge/🧩_Products-C9A227?style=flat-square" alt="AlgoProfessor products"></a>
   <a href="#-earlier-algoprofessor-strategy-courses"><img src="https://img.shields.io/badge/🏅_Earlier_Courses-0B1F3A?style=flat-square" alt="Earlier courses"></a>
   <a href="#-assessment"><img src="https://img.shields.io/badge/📊_Assessment-E2655A?style=flat-square" alt="Assessment"></a>
   <a href="#-programme-materials"><img src="https://img.shields.io/badge/🗂️_Materials-0B1F3A?style=flat-square" alt="Materials"></a>
@@ -295,6 +297,28 @@ Every strategy in this programme follows the same 10 steps that AlgoProfessor ha
 | 8 | **First 1× deployment**: smallest size, one lot or one unit | Day 28 |
 | 9 | **Scale up** only after live results match the backtest | Days 28–29 |
 | 10 | **Monitor**: Sharpe ratio, drawdown and live-vs-backtest drift, every day | Day 29 |
+
+## ✅ The 30-factor strategy checklist
+
+Before a strategy goes live, it is checked against 30 factors in five groups. The same checklist is interactive on the [AlgoProfessor Algo Trading site](https://www.algotrading.algoprofessor.com/) and on the [programme website](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/#checklist).
+
+| Group | Factors |
+|:--|:--|
+| 📊 **Market data and regime** | Time series analysis · India VIX · Global VIX · 52-week high or low · Every 500-point move up or down · NIFTY vs gold vs crude oil · Gap-up or gap-down days · Non-correlation of different patterns |
+| 🗓️ **Event calendar** | News events: RBI policy, GDP, Budget days · Earnings dates · Weekly expiry-day performance · Monthly expiry-day performance · Pandemic days · Election result days |
+| 🧮 **Options structure** | Option Greeks · Option size · Strike identification · Counter idea · Entry time, stop-loss and exit |
+| 🛡️ **Risk and performance** | Initial risk management · Different stop-loss mechanisms · ROI · Sharpe ratio · Equity curve · Cumulative profit · Return target judged against drawdown and risk |
+| 🧠 **Mathematics and machine learning** | Mathematical formula · Normal distribution curve · Optimisation · Latest machine-learning methods |
+
+## 🧩 AlgoProfessor products
+
+| Product | What it is | Link |
+|:--|:--|:--|
+| 📚 **Algo Trading Strategy Courses** | Strategy courses for NIFTY and BANK NIFTY index options: six-module curriculum, five strategy courses from maths to monitored live deployment, the 30-factor checklist, an options backtester with 45 metrics, an option pricer with Greeks, and an AI tutor that explains concepts | [algotrading.algoprofessor.com](https://www.algotrading.algoprofessor.com/) |
+| 🔮 **QuantOracle™** | AI market-intelligence platform for NIFTY, BANKNIFTY and top NSE stocks: two forecasting engines (CoreSignal™ and AlphaEdge™), support and resistance zones, multi-leg options strategy backtests, data upload, API integrations and PDF reports | [quant.algoprofessor.com](https://www.quant.algoprofessor.com/) |
+| 🎓 **30-Day Multi-Asset Algorithmic Trading** | This programme: five asset classes, India and global, foundation to live | [programme website](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) |
+
+> Both platforms state that they are for education only, are not SEBI-registered advice and are not investment advice.
 
 ## 🏅 Earlier AlgoProfessor strategy courses
 

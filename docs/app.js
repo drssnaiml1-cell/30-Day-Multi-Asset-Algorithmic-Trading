@@ -124,3 +124,20 @@
   m.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
   addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
 })();
+
+/* 30-factor checklist (saved in this browser) */
+(function(){
+  var grid=document.getElementById("ck-grid"); if(!grid) return;
+  var KEY="ap30-checklist-v1", boxes=grid.querySelectorAll("input[type=checkbox]");
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){saved={};}
+  function paint(){
+    var n=0; boxes.forEach(function(b){if(b.checked)n++});
+    document.getElementById("ck-count").textContent=n+" / "+boxes.length;
+    document.getElementById("ck-bar").style.width=(n/boxes.length*100)+"%";
+  }
+  boxes.forEach(function(b){ b.checked=!!saved[b.dataset.k];
+    b.addEventListener("change",function(){ saved[b.dataset.k]=b.checked; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} paint(); });
+  });
+  document.getElementById("ck-reset").addEventListener("click",function(){ saved={}; boxes.forEach(function(b){b.checked=false}); try{localStorage.removeItem(KEY);}catch(e){} paint(); });
+  paint();
+})();

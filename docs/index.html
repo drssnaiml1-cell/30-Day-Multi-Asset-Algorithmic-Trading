@@ -196,6 +196,31 @@ header.solid{background:rgba(5,14,28,.88);backdrop-filter:blur(10px);border-bott
 .tv-box .tradingview-widget-container{width:100%}
 .tradingview-widget-copyright{font-size:11px;color:#8FA0BA;padding:4px 6px}
 .tradingview-widget-copyright a{color:#8FA0BA}
+
+/* checklist */
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.ck-meter{flex:1;min-width:220px;height:10px;border-radius:10px;background:var(--mid);overflow:hidden}
+.ck-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--up),var(--gold));transition:width .4s}
+.ck-count{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--gold2)}
+.ck-reset{font:600 13px var(--sans);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.ck-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+@media(max-width:1100px){.ck-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.ck-grid{grid-template-columns:1fr}}
+.ck{padding:20px 18px;border-top:3px solid var(--c)}
+.ck h3{font-size:19px;margin-bottom:12px;color:#fff}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;color:var(--muted);cursor:pointer;line-height:1.4}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--c);margin-top:1px;display:grid;place-items:center;cursor:pointer;background:rgba(5,14,28,.6)}
+.ck input:checked{background:var(--c)}
+.ck input:checked::after{content:"✓";color:var(--navy2);font-weight:900;font-size:13px}
+.ck input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ck label:has(input:checked){color:#fff}
+/* products */
+.prod{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pd{padding:28px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c)}
+.pd .ico{font-size:34px}
+.pd h3{font-size:26px}
+.pd p{color:var(--muted);font-size:15px;flex:1}
+.pd .btn{align-self:flex-start;margin-top:8px}
 /* concepts */
 .concepts{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .cc{padding:24px;border-top:4px solid var(--c)}
@@ -258,7 +283,7 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
     <a class="brand" href="#top" aria-label="AlgoProfessor home"><img src="logo.png" alt="AlgoProfessor logo">AlgoProfessor</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu">
-      <a href="#markets">Markets</a><a href="#live">Live charts</a><a href="#roadmap">30-day plan</a><a href="#projects">Projects</a><a href="#process">10-step process</a>
+      <a href="#markets">Markets</a><a href="#live">Live charts</a><a href="#roadmap">30-day plan</a><a href="#projects">Projects</a><a href="#process">10-step process</a><a href="#checklist">Checklist</a><a href="#products">Products</a>
       <a href="#concepts">Concepts</a><a href="#careers">Careers</a><a href="#enrol" class="btn gold">Enrol</a>
     </nav>
   </div>
@@ -420,6 +445,16 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
   </div>
 </section>
 
+<!-- 30-FACTOR CHECKLIST -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">The 30-factor strategy checklist</div><h2>Check every strategy before it goes live.</h2>
+      <p class="lead">Thirty factors in five groups. Tick them off for your own strategy; your progress is saved in this browser only.</p></div>
+    <div class="ck-head"><span class="ck-count" id="ck-count">0 / 30</span><div class="ck-meter" aria-hidden="true"><i id="ck-bar"></i></div><button class="ck-reset" id="ck-reset" type="button">Reset</button></div>
+    <div class="ck-grid" id="ck-grid"><div class="glass ck reveal" style="--c:var(--lup)"><h3>📊 Market data and regime</h3><label><input type="checkbox" data-k="1">Time series analysis</label><label><input type="checkbox" data-k="2">India VIX</label><label><input type="checkbox" data-k="3">Global VIX</label><label><input type="checkbox" data-k="4">52-week high or low</label><label><input type="checkbox" data-k="5">Every 500-point move up or down</label><label><input type="checkbox" data-k="6">NIFTY vs gold vs crude oil</label><label><input type="checkbox" data-k="7">Gap-up or gap-down days</label><label><input type="checkbox" data-k="8">Non-correlation of different patterns</label></div><div class="glass ck reveal" style="--c:var(--gold)"><h3>🗓️ Event calendar</h3><label><input type="checkbox" data-k="9">News events: RBI policy, GDP, Budget days</label><label><input type="checkbox" data-k="10">Earnings dates</label><label><input type="checkbox" data-k="11">Weekly expiry-day performance</label><label><input type="checkbox" data-k="12">Monthly expiry-day performance</label><label><input type="checkbox" data-k="13">Pandemic days</label><label><input type="checkbox" data-k="14">Election result days</label></div><div class="glass ck reveal" style="--c:var(--up)"><h3>🧮 Options structure</h3><label><input type="checkbox" data-k="15">Option Greeks</label><label><input type="checkbox" data-k="16">Option size</label><label><input type="checkbox" data-k="17">Strike identification</label><label><input type="checkbox" data-k="18">Counter idea</label><label><input type="checkbox" data-k="19">Entry time, stop-loss and exit</label></div><div class="glass ck reveal" style="--c:var(--down)"><h3>🛡️ Risk and performance</h3><label><input type="checkbox" data-k="20">Initial risk management</label><label><input type="checkbox" data-k="21">Different stop-loss mechanisms</label><label><input type="checkbox" data-k="22">ROI</label><label><input type="checkbox" data-k="23">Sharpe ratio</label><label><input type="checkbox" data-k="24">Equity curve</label><label><input type="checkbox" data-k="25">Cumulative profit</label><label><input type="checkbox" data-k="26">Return target judged against drawdown and risk</label></div><div class="glass ck reveal" style="--c:var(--ldown)"><h3>🧠 Mathematics and machine learning</h3><label><input type="checkbox" data-k="27">Mathematical formula</label><label><input type="checkbox" data-k="28">Normal distribution curve</label><label><input type="checkbox" data-k="29">Optimisation</label><label><input type="checkbox" data-k="30">Latest machine-learning methods</label></div></div>
+  </div>
+</section>
+
 <!-- CONCEPTS -->
 <section id="concepts">
   <div class="wrap">
@@ -518,6 +553,25 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
   </div>
 </section>
 
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="reveal"><div class="kicker">AlgoProfessor products</div><h2>More from AlgoProfessor.</h2></div>
+    <div class="grid prod" style="margin-top:28px">
+      <div class="glass pd reveal tilt" style="--c:var(--up)"><div class="ico">📚</div><h3>Algo Trading Strategy Courses</h3>
+        <p>NIFTY and BANK NIFTY index-options strategy courses: a six-module curriculum, five strategy courses from maths to monitored live deployment, the 30-factor checklist, an options backtester with 45 metrics, an option pricer with Greeks and an AI tutor.</p>
+        <a class="btn ghost" href="https://www.algotrading.algoprofessor.com/" target="_blank" rel="noopener noreferrer">algotrading.algoprofessor.com ↗</a></div>
+      <div class="glass pd reveal tilt" style="--c:var(--gold)"><div class="ico">🔮</div><h3>QuantOracle™</h3>
+        <p>AI market-intelligence platform for NIFTY, BANKNIFTY and top NSE stocks: CoreSignal™ and AlphaEdge™ forecasting engines, support and resistance zones, multi-leg options backtests, data upload, API integrations and PDF reports.</p>
+        <a class="btn ghost" href="https://www.quant.algoprofessor.com/" target="_blank" rel="noopener noreferrer">quant.algoprofessor.com ↗</a></div>
+      <div class="glass pd reveal tilt" style="--c:var(--down)"><div class="ico">🎓</div><h3>30-Day Multi-Asset Algorithmic Trading</h3>
+        <p>This programme: equity, options, currency, commodities and crypto, India and global, from foundations to a strategy running live.</p>
+        <a class="btn gold" href="#enrol">Enrol for January 2027</a></div>
+    </div>
+    <p class="small" style="margin-top:12px">Both platforms state that they are for education only, are not SEBI-registered advice and are not investment advice.</p>
+  </div>
+</section>
+
 <!-- ENROL -->
 <section id="enrol">
   <div class="wrap">
@@ -532,7 +586,7 @@ footer{background:var(--navy3);border-top:1px solid var(--line);padding:40px 0;t
     <div class="reveal" style="text-align:center;margin-top:34px">
       <a class="btn gold" href="mailto:ceo@algoprofessor.com?subject=Apply%20-%2030-Day%20Algo%20Trading%20Programme">Apply: ceo@algoprofessor.com</a>
       <a class="btn ghost" href="https://www.algoprofessor.com" style="margin-left:10px">www.algoprofessor.com</a>
-      <p style="margin-top:22px"><a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading">GitHub repository</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/tree/main/slides">Programme slides</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/blob/main/syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf">Syllabus PDF</a> · <a href="brochure.html">Classic brochure</a></p>
+      <p style="margin-top:22px"><a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading">GitHub repository</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/tree/main/slides">Programme slides</a> · <a href="https://github.com/drssnaiml1-cell/30-Day-Multi-Asset-Algorithmic-Trading/blob/main/syllabus/AlgoProfessor_30Day_AlgoTrading_Syllabus.pdf">Syllabus PDF</a> · <a href="brochure.html">Classic brochure</a> · <a href="https://www.algotrading.algoprofessor.com/" target="_blank" rel="noopener noreferrer">Algo Trading courses</a> · <a href="https://www.quant.algoprofessor.com/" target="_blank" rel="noopener noreferrer">QuantOracle</a></p>
     </div>
   </div>
 </section>
