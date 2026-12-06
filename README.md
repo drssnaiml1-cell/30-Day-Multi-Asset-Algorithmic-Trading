@@ -497,7 +497,7 @@ print(metrics.summary(nifty["Close"].pct_change().dropna()))
 ├── brochures/             international booklet + tri-fold (LaTeX + PDF)
 ├── slides/                55-slide animated programme deck + handout (LaTeX Beamer + PDF)
 ├── syllabus/              2-page syllabus + Quant & HFT career track (LaTeX + PDF)
-├── docs/                  animated web brochure (GitHub Pages)
+├── docs/                  3D website + classic brochure (GitHub Pages)
 ├── assets/                README graphics, logo, certificate
 ├── CONCEPTS.md  STRATEGIES.md  DATA_SOURCES.md  GIT_WORKFLOW.md  CAREERS.md
 └── requirements.txt  pyproject.toml  .github/workflows/ci.yml
