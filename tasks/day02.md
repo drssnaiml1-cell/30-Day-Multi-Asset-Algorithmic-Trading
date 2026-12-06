@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Read real contract specs from instrument masters instead of copying them from websites.
 
+<p align="center">
+  <a href="../lessons/day02/Day02_Contract_Specifications_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day02_Contract_Specifications_Slides.pdf"></a>
+  <a href="../lessons/day02/Day02_Contract_Specifications.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day02_Contract_Specifications.ipynb"></a>
+  <a href="../lessons/day02/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day02/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -18,6 +25,18 @@
 | ccxt (Binance / OKX / Kraken public API) | 🟢 real-time | markets() spec for BTC/USDT perpetual |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day02/Day02_Contract_Specifications_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day02/Day02_Contract_Specifications_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day02/Day02_Contract_Specifications.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day02/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day02/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day02](../lessons/day02/README.md)
 
 ## 🛠️ Tasks
 

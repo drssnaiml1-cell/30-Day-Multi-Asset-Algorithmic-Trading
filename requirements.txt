@@ -7,6 +7,7 @@ yfinance
 ccxt
 pyarrow
 duckdb
+tabulate
 # Statistics and ML
 scipy
 statsmodels

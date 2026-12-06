@@ -1,0 +1,145 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\renewcommand{\sfdefault}{ptm}
+\renewcommand{\familydefault}{\rmdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs,tabularx,array,colortbl}
+\usepackage{multicol}
+\usepackage{animate}
+\tikzset{
+  invisible/.style={opacity=0,text opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+}
+\beamerdefaultoverlayspecification{<+->}
+\setbeamercovered{transparent=12}
+\addtobeamertemplate{background canvas}{\transfade[duration=0.35]}{}
+
+% ---- animated candlestick chart (plays in Adobe Reader / Okular; other viewers show the full chart)
+\def\candledata{1/2.00/2.06/2.20/1.91,2/2.06/2.10/2.32/1.97,3/2.10/2.74/2.86/1.86,4/2.74/3.01/3.13/2.65,5/3.01/2.48/3.22/2.34,6/2.48/2.86/3.22/2.12,7/2.86/2.66/3.00/2.55,8/2.66/2.81/2.95/2.49,9/2.81/3.11/3.23/2.64,10/3.11/4.00/4.15/2.84,11/4.00/3.91/4.18/3.80,12/3.91/4.03/4.20/3.81,13/4.03/4.02/4.26/3.87,14/4.02/4.70/4.89/3.92,15/4.70/5.05/5.37/4.64,16/5.05/5.77/6.18/4.94,17/5.77/5.80/6.00/5.63,18/5.80/5.80/6.11/5.60,19/5.80/5.80/6.02/5.49,20/5.80/5.80/5.87/5.52,21/5.80/5.80/5.96/5.67,22/5.80/5.44/6.02/5.29,23/5.44/5.80/6.22/5.13,24/5.80/5.80/6.11/5.65,25/5.80/5.17/6.30/5.06,26/5.17/5.03/5.42/4.81}
+\def\emaseg{2/2.08/1/2.06,3/2.30/2/2.08,4/2.53/3/2.30,5/2.52/4/2.53,6/2.63/5/2.52,7/2.64/6/2.63,8/2.70/7/2.64,9/2.83/8/2.70,10/3.22/9/2.83,11/3.45/10/3.22,12/3.65/11/3.45,13/3.77/12/3.65,14/4.08/13/3.77,15/4.40/14/4.08,16/4.86/15/4.40,17/5.17/16/4.86,18/5.38/17/5.17,19/5.52/18/5.38,20/5.61/19/5.52,21/5.68/20/5.61,22/5.60/21/5.68,23/5.66/22/5.60,24/5.71/23/5.66,25/5.53/24/5.71,26/5.36/25/5.53}
+\newcommand{\candleanim}[1]{%
+\begin{animateinline}[autoplay,loop,poster=last]{5}
+\multiframe{26}{iN=1+1}{%
+\begin{tikzpicture}[x=#1cm,y=#1cm]
+\path (0,0.9) rectangle (12.9,6.5);
+\foreach \k/\ko/\kc/\kh/\kl in \candledata {%
+  \ifnum\k>\iN\relax\else
+    \pgfmathsetmacro\ktop{max(\ko,\kc)}\pgfmathsetmacro\kbot{min(\ko,\kc)}
+    \ifdim\kc pt<\ko pt\def\kcol{down}\else\def\kcol{up}\fi
+    \ifnum\k=\iN\relax\def\kcol{goldsoft}\fi
+    \draw[\kcol,line width=0.7pt] (\k*0.48,\kl) -- (\k*0.48,\kh);
+    \fill[\kcol] (\k*0.48-0.16,\kbot) rectangle (\k*0.48+0.16,\ktop+0.02);
+  \fi}
+\foreach \k/\kv/\pk/\pv in \emaseg {\ifnum\k>\iN\relax\else\draw[gold,line width=1.3pt] (\pk*0.48,\pv) -- (\k*0.48,\kv);\fi}
+\ifnum\iN>9\relax
+  \node[fill=up,text=white,font=\bfseries\tiny,rounded corners=2pt,inner sep=2pt] at (10*0.48,1.6) {BUY};
+  \draw[up,-{Stealth},line width=0.9pt] (10*0.48,1.85) -- (10*0.48,2.6);
+\fi
+\node[anchor=north east,font=\bfseries\tiny,text=white,fill=down,rounded corners=2pt,inner sep=2pt] at (12.9,6.5) {\textbullet\ LIVE};
+\end{tikzpicture}}
+\end{animateinline}}
+
+% ---- quiz slide: #1 topic, #2 question, #3-#6 options, #7 correct (1-4), #8 explanation
+\newcommand{\quiz}[8]{%
+\begin{frame}{Quick check: #1}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=east,fill=gold,text=navy,font=\bfseries\small,rounded corners=10pt,inner sep=4pt] at ([xshift=-1.7cm,yshift=-0.62cm]current page.north east) {\textbf{?}\ \ 30 seconds};
+\end{tikzpicture}%
+{\large\bfseries\color{navy}#2}\par\vspace{12pt}
+\centering
+\begin{tikzpicture}[opt/.style={draw=navymid,line width=1.1pt,rounded corners=7pt,fill=white,minimum width=6.6cm,minimum height=1.1cm,text width=6.0cm,align=left,font=\small}]
+\foreach \n/\t [count=\j] in {A/{#3},B/{#4},C/{#5},D/{#6}}{%
+  \pgfmathsetmacro\xx{mod(\j-1,2)*7.0}\pgfmathsetmacro\yy{-floor((\j-1)/2)*1.4}
+  \ifnum\j=#7\relax
+    \node[opt,alt=<2->{fill=up!22,draw=up,line width=2.2pt}{}] at (\xx,\yy) {{\color{gold!80!black}\bfseries\n}\quad\t};
+    \node[visible on=<2->,circle,fill=up,text=white,font=\bfseries\small,inner sep=1.5pt] at (\xx+3.1,\yy+0.42) {$\checkmark$};
+  \else
+    \node[opt,alt=<2->{opacity=0.4}{}] at (\xx,\yy) {{\color{gold!80!black}\bfseries\n}\quad\t};
+  \fi}
+\end{tikzpicture}\par\vspace{12pt}
+\visible<2->{\begin{tikzpicture}\node[fill=goldlight,draw=gold,line width=1pt,rounded corners=6pt,text width=13.4cm,inner sep=8pt,font=\small,align=left]{{\bfseries\color{up!70!black}Answer.} #8};\end{tikzpicture}}
+\end{frame}}
+
+
+% ---------------- palette: navy, gold, candlestick ----------------
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navydeep}{HTML}{081629}
+\definecolor{navymid}{HTML}{1C3B66}
+\definecolor{gold}{HTML}{C9A227}
+\definecolor{goldsoft}{HTML}{F4DC8C}
+\definecolor{goldlight}{HTML}{F6EFD6}
+\definecolor{up}{HTML}{2BB673}
+\definecolor{lup}{HTML}{7ED9A8}
+\definecolor{down}{HTML}{E2655A}
+\definecolor{ldown}{HTML}{F08A80}
+\definecolor{ink}{HTML}{1A2433}
+\definecolor{muted}{HTML}{4A5A72}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=down}
+\setbeamercolor{itemize item}{fg=gold}
+\setbeamercolor{itemize subitem}{fg=up}
+\setbeamertemplate{itemize item}{\color{gold}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{up}\small$\bullet$}
+\setbeamertemplate{enumerate item}{\color{gold}\bfseries\insertenumlabel.}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-1.25cm]current page.north east);
+    \fill[gold] ([yshift=-1.25cm]current page.north west) rectangle ([yshift=-1.31cm]current page.north east);
+    % candle accent
+    \foreach \x/\h/\c in {0/0.34/up,0.16/0.22/down,0.32/0.42/up}{
+      \fill[\c] ([xshift=-1.15cm+\x cm,yshift=-0.82cm]current page.north east) rectangle ++(0.09,\h);}
+    \node[anchor=west,text=white,font=\Large\bfseries] at ([xshift=0.6cm,yshift=-0.62cm]current page.north west) {\insertframetitle};
+  \end{tikzpicture}\vspace{0.55cm}}
+
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[gold,line width=0.5pt] ([xshift=0.6cm,yshift=0.55cm]current page.south west) -- ([xshift=-0.6cm,yshift=0.55cm]current page.south east);
+    \node[anchor=west,font=\scriptsize,text=muted] at ([xshift=0.6cm,yshift=0.3cm]current page.south west) {AlgoProfessor \textbullet\ 30-Day Multi-Asset Algorithmic Trading \textbullet\ @@FOOT@@};
+    \node[anchor=east,font=\scriptsize\bfseries,text=navy] at ([xshift=-0.6cm,yshift=0.3cm]current page.south east) {\insertframenumber};
+  \end{tikzpicture}}
+
+\newcommand{\sectionslide}[2]{%
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navydeep] (current page.south west) rectangle (current page.north east);
+  \fill[gold] ([yshift=2.0cm]current page.south west) rectangle ([yshift=2.08cm]current page.south east);
+  \node[anchor=south east,inner sep=0pt] at ([xshift=-0.7cm,yshift=2.25cm]current page.south east) {\candleanim{0.4}};
+  \node[anchor=west,text=gold,font=\bfseries\large] at ([xshift=1.2cm,yshift=1.0cm]current page.west) {#1};
+  \node[anchor=west,text=white,font=\bfseries\Huge] at ([xshift=1.2cm,yshift=0.0cm]current page.west) {#2};
+\end{tikzpicture}
+\end{frame}}
+
+\newcommand{\cardbox}[3]{% colour, title, body
+\begin{tikzpicture}\node[draw=#1,line width=1.2pt,rounded corners=6pt,fill=#1!7,text width=0.27\textwidth,inner sep=7pt,align=left,minimum height=3.2cm,anchor=north]{{\bfseries\color{#1}#2}\\[3pt]\small #3};\end{tikzpicture}}
+
+% payoff mini-chart: #1 title, #2 expression in x (strike-centred), #3 colour
+\newcommand{\payoff}[3]{%
+\visible<+->{\begin{tikzpicture}
+\begin{axis}[width=4.7cm,height=3.5cm,axis lines=middle,xmin=-10,xmax=10,ymin=-6,ymax=6,
+  xtick=\empty,ytick=\empty,title={\small\bfseries #1},title style={yshift=-4pt},
+  axis line style={muted,-}]
+\addplot[domain=-10:10,samples=200,line width=1.6pt,color=#3]{#2};
+\end{axis}\end{tikzpicture}}}
+
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\definecolor{mist}{HTML}{B9C6DA}
+\newtcolorbox{goldbox}{enhanced,colback=goldlight,colframe=gold,boxrule=0.8pt,arc=4pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\lstdefinestyle{ap}{language=Python,basicstyle=\ttfamily\scriptsize\color{ink},keywordstyle=\color{navymid}\bfseries,
+  stringstyle=\color{up!70!black},commentstyle=\color{muted}\itshape,backgroundcolor=\color{goldlight},frame=single,
+  rulecolor=\color{gold},framerule=0.6pt,xleftmargin=4pt,xrightmargin=4pt,aboveskip=2pt,belowskip=2pt,showstringspaces=false,
+  columns=fullflexible,keepspaces=true}
+\lstset{style=ap}

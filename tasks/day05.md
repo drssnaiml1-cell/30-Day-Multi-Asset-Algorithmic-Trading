@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Build a clean, repeatable multi-asset database.
 
+<p align="center">
+  <a href="../lessons/day05/Day05_Market_Data_Pipeline_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day05_Market_Data_Pipeline_Slides.pdf"></a>
+  <a href="../lessons/day05/Day05_Market_Data_Pipeline.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day05_Market_Data_Pipeline.ipynb"></a>
+  <a href="../lessons/day05/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day05/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -18,6 +25,18 @@
 | ccxt (Binance / OKX / Kraken public API) | 🟢 real-time | 2 years daily BTC/USDT and ETH/USDT |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day05/Day05_Market_Data_Pipeline_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day05/Day05_Market_Data_Pipeline_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day05/Day05_Market_Data_Pipeline.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day05/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day05/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day05](../lessons/day05/README.md)
 
 ## 🛠️ Tasks
 

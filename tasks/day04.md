@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Connect to live data the way production systems do.
 
+<p align="center">
+  <a href="../lessons/day04/Day04_Broker_and_Exchange_APIs_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day04_Broker_and_Exchange_APIs_Slides.pdf"></a>
+  <a href="../lessons/day04/Day04_Broker_and_Exchange_APIs.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day04_Broker_and_Exchange_APIs.ipynb"></a>
+  <a href="../lessons/day04/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day04/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -18,6 +25,18 @@
 | ccxt (Binance / OKX / Kraken public API) | 🟢 real-time | BTC/USDT trades streamed or polled for 10 minutes |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day04/Day04_Broker_and_Exchange_APIs_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day04/Day04_Broker_and_Exchange_APIs_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day04/Day04_Broker_and_Exchange_APIs.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day04/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day04/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day04](../lessons/day04/README.md)
 
 ## 🛠️ Tasks
 

@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Know the rules before trading, and see how much money one contract really controls.
 
+<p align="center">
+  <a href="../lessons/day03/Day03_Regulation_and_Exposure_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day03_Regulation_and_Exposure_Slides.pdf"></a>
+  <a href="../lessons/day03/Day03_Regulation_and_Exposure.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day03_Regulation_and_Exposure.ipynb"></a>
+  <a href="../lessons/day03/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day03/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -18,6 +25,18 @@
 | ccxt (Binance / OKX / Kraken public API) | 🟢 real-time | BTC/USDT last price |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day03/Day03_Regulation_and_Exposure_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day03/Day03_Regulation_and_Exposure_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day03/Day03_Regulation_and_Exposure.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day03/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day03/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day03](../lessons/day03/README.md)
 
 ## 🛠️ Tasks
 

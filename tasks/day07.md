@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Ship a working tool, not just notebooks.
 
+<p align="center">
+  <a href="../lessons/day07/Day07_Week1_Review_and_Release_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day07_Week1_Review_and_Release_Slides.pdf"></a>
+  <a href="../lessons/day07/Day07_Week1_Review_and_Release.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day07_Week1_Review_and_Release.ipynb"></a>
+  <a href="../lessons/day07/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day07/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -17,6 +24,18 @@
 | Day 1-6 sources, refreshed today | 🟡 delayed | Re-run the pipeline on today's data |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day07/Day07_Week1_Review_and_Release_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day07/Day07_Week1_Review_and_Release_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day07/Day07_Week1_Review_and_Release.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day07/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day07/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day07](../lessons/day07/README.md)
 
 ## 🛠️ Tasks
 

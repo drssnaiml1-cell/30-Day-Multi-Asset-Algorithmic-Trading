@@ -229,7 +229,7 @@
 
 Every day has one task on **real market data**, submitted as a pull request. Every submission records its data sources in `provenance.json`, and **CI rejects simulated data**.
 
-> 📚 **New: daily lesson packs.** Each day comes with slides, a guided notebook, interview questions and three-level homework. Start with [Day 01: Global market clock](lessons/day01/README.md).
+> 📚 **Daily lesson packs for all of Week 1 (Days 01–07).** Each day comes with slides, a guided notebook, 25 interview questions and three-level homework. [Open the lesson index](lessons/README.md) or start with [Day 01: Global market clock](lessons/day01/README.md).
 
 <p align="center">
   <img src="assets/projects_path_animated.svg" alt="Ten projects climbing from a data pipeline (P1) to live trading (P10)" width="100%">
@@ -387,7 +387,7 @@ Certificate on demo day: all 30 daily tasks + P1–P10 + written exam + viva.
 | 14 | [**3D website**](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/) | Live 3D candlestick market, scroll-driven camera, live quotes · [classic brochure](https://drssnaiml1-cell.github.io/30-Day-Multi-Asset-Algorithmic-Trading/brochure.html) | `Three.js` · `HTML` |
 | 15 | [**Cost model**](config/india_costs.yaml) | STT, exchange, SEBI, stamp duty, GST with sources | `YAML` |
 | 16 | [**Programme slides**](slides/) | 57 animated Beamer slides with quizzes + printable handout | `LaTeX` · `PDF` |
-| 17 | [**Daily lesson packs**](lessons/) | Per-day slides, Jupyter notebook, interview questions and 3-level homework · [Day 01](lessons/day01/README.md) | `LaTeX` · `ipynb` · `MD` |
+| 17 | [**Daily lesson packs**](lessons/) | Per-day slides, Jupyter notebook, 25 interview questions and 3-level homework · Days [01](lessons/day01/README.md) [02](lessons/day02/README.md) [03](lessons/day03/README.md) [04](lessons/day04/README.md) [05](lessons/day05/README.md) [06](lessons/day06/README.md) [07](lessons/day07/README.md) | `LaTeX` · `ipynb` · `MD` |
 
 All documents use **Times New Roman** and the **navy-and-gold** colour scheme.
 

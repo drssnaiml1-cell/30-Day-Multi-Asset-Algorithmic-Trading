@@ -10,6 +10,13 @@
 
 > 🎯 **Goal:** Measure markets the way risk desks do.
 
+<p align="center">
+  <a href="../lessons/day06/Day06_Performance_and_Risk_Metrics_Slides.pdf"><img src="https://img.shields.io/badge/🎞️_Slides-0B1F3A?style=for-the-badge" alt="Day06_Performance_and_Risk_Metrics_Slides.pdf"></a>
+  <a href="../lessons/day06/Day06_Performance_and_Risk_Metrics.ipynb"><img src="https://img.shields.io/badge/📓_Notebook-2BB673?style=for-the-badge" alt="Day06_Performance_and_Risk_Metrics.ipynb"></a>
+  <a href="../lessons/day06/INTERVIEW_QUESTIONS.md"><img src="https://img.shields.io/badge/🎤_Interview_Qs-C9A227?style=for-the-badge" alt="INTERVIEW_QUESTIONS.md"></a>
+  <a href="../lessons/day06/HOMEWORK.md"><img src="https://img.shields.io/badge/🏠_Homework-E2655A?style=for-the-badge" alt="HOMEWORK.md"></a>
+</p>
+
 ## 📡 Real data for today
 
 | Source | Freshness | What to pull |
@@ -17,6 +24,18 @@
 | Your Day 5 database | 🟡 delayed | 3 years where available |
 
 > **Real data only.** No `np.random` prices, no made-up numbers. Record every source in `provenance.json`.
+
+## 📚 Lesson pack
+
+| | Material | |
+|:--:|:--|:--|
+| 🎞️ | [**Slides (PDF)**](../lessons/day06/Day06_Performance_and_Risk_Metrics_Slides.pdf) | live-session deck |
+| 🖨️ | [**Handout (PDF)**](../lessons/day06/Day06_Performance_and_Risk_Metrics_Handout.pdf) | one page per slide |
+| 📓 | [**Notebook**](../lessons/day06/Day06_Performance_and_Risk_Metrics.ipynb) | guided lab on real data |
+| 🎤 | [**Interview questions**](../lessons/day06/INTERVIEW_QUESTIONS.md) | with model answers |
+| 🏠 | [**Homework**](../lessons/day06/HOMEWORK.md) | three levels with rubrics |
+
+All files: [lessons/day06](../lessons/day06/README.md)
 
 ## 🛠️ Tasks
 
