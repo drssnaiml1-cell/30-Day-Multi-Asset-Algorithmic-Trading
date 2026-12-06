@@ -33,6 +33,7 @@
   <a href="#-careers-and-salaries"><img src="https://img.shields.io/badge/💼_Careers-E2655A?style=flat-square" alt="Careers"></a>
   <a href="#-end-of-programme-skill-outcome"><img src="https://img.shields.io/badge/🎓_Skill_Outcome-C9A227?style=flat-square" alt="Skill outcome"></a>
   <a href="#-enrol"><img src="https://img.shields.io/badge/📝_Enrol-2BB673?style=flat-square" alt="Enrol"></a>
+  <a href="#-tech-stack"><img src="https://img.shields.io/badge/🛠️_Tech_Stack-0B1F3A?style=flat-square" alt="Tech stack"></a>
 </p>
 
 <p align="center">
@@ -442,6 +443,17 @@ Entry by a short aptitude test in probability, mental maths and coding.<br>
 |:-:|---|---|
 | <img src="assets/preview-booklet-cover.png" width="110"> | **International brochure** — 12-page A4 booklet | [PDF](brochures/AlgoProfessor_International_Brochure.pdf) · [LaTeX](brochures/AlgoProfessor_International_Brochure.tex) |
 | <img src="assets/preview-trifold.png" width="160"> | **Tri-fold brochure** — A4 landscape | [PDF](brochures/AlgoProfessor_Brochure_TriFold.pdf) · [LaTeX](brochures/AlgoProfessor_Brochure_TriFold.tex) |
+
+---
+
+## 🛠️ Tech stack
+
+<table>
+<tr><td><b>Language & data</b></td><td><img src="https://img.shields.io/badge/Python-0B1F3A?style=for-the-badge&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/pandas-0B1F3A?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas"> <img src="https://img.shields.io/badge/NumPy-0B1F3A?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"> <img src="https://img.shields.io/badge/SciPy-0B1F3A?style=for-the-badge&logo=scipy&logoColor=white" alt="SciPy"> <img src="https://img.shields.io/badge/DuckDB-0B1F3A?style=for-the-badge&logo=duckdb&logoColor=white" alt="DuckDB"> <img src="https://img.shields.io/badge/Apache_Parquet-0B1F3A?style=for-the-badge&logo=apacheparquet&logoColor=white" alt="Apache Parquet"> <img src="https://img.shields.io/badge/Jupyter-0B1F3A?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter"></td></tr>
+<tr><td><b>ML · DL · RL</b></td><td><img src="https://img.shields.io/badge/scikit--learn-2BB673?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn"> <img src="https://img.shields.io/badge/LightGBM-2BB673?style=for-the-badge" alt="LightGBM"> <img src="https://img.shields.io/badge/XGBoost-2BB673?style=for-the-badge" alt="XGBoost"> <img src="https://img.shields.io/badge/PyTorch-2BB673?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/Gymnasium-2BB673?style=for-the-badge" alt="Gymnasium"> <img src="https://img.shields.io/badge/Stable--Baselines3-2BB673?style=for-the-badge" alt="Stable-Baselines3"></td></tr>
+<tr><td><b>Markets & brokers</b></td><td><img src="https://img.shields.io/badge/yfinance-C9A227?style=for-the-badge" alt="yfinance"> <img src="https://img.shields.io/badge/ccxt-C9A227?style=for-the-badge" alt="ccxt"> <img src="https://img.shields.io/badge/Interactive_Brokers_API-C9A227?style=for-the-badge" alt="Interactive Brokers API"> <img src="https://img.shields.io/badge/Upstox_·_Dhan_·_Angel_·_Kite-C9A227?style=for-the-badge" alt="Upstox · Dhan · Angel · Kite"> <img src="https://img.shields.io/badge/TradeTron-C9A227?style=for-the-badge" alt="TradeTron"></td></tr>
+<tr><td><b>Engineering</b></td><td><img src="https://img.shields.io/badge/Git-E2655A?style=for-the-badge&logo=git&logoColor=white" alt="Git"> <img src="https://img.shields.io/badge/GitHub_Actions-E2655A?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Docker-E2655A?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/pytest-E2655A?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"> <img src="https://img.shields.io/badge/Ruff-E2655A?style=for-the-badge&logo=ruff&logoColor=white" alt="Ruff"> <img src="https://img.shields.io/badge/LaTeX-E2655A?style=for-the-badge&logo=latex&logoColor=white" alt="LaTeX"></td></tr>
+</table>
 
 ---
 

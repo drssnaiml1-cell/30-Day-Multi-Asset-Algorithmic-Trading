@@ -42,6 +42,14 @@ def lit_css(cls: str, dur: float, peak: float = 1.0, on: float = 18.0) -> str:
             f"@keyframes {cls}k{{0%{{opacity:0}}{on/3:.1f}%{{opacity:{peak}}}{on:.1f}%{{opacity:0}}100%{{opacity:0}}}}")
 
 
+def logo_img(x: float, y: float, w: float) -> str:
+    """AlgoProfessor logo embedded as a data URI (renders inside README <img> SVGs)."""
+    import base64
+    data = base64.b64encode((OUT / "algoprofessor-logo.png").read_bytes()).decode()
+    h = w * 137 / 232
+    return f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" href="data:image/png;base64,{data}"/>'
+
+
 def save(name: str, body: str, w: int, h: int, label: str, style: str = "", defs: str = "") -> None:
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'role="img" aria-label="{escape(label)}">\n<defs>{defs}</defs>\n<style>{style}{REDUCED}</style>\n{body}\n</svg>\n')
@@ -124,10 +132,10 @@ def programme_lead() -> None:
     body = f'''<rect x="2" y="2" width="956" height="146" rx="14" fill="url(#card)"/>
 <rect x="2" y="2" width="956" height="146" rx="14" fill="none" stroke="{GOLD}" stroke-width="3" stroke-dasharray="2200" stroke-dashoffset="2200">
 <animate attributeName="stroke-dashoffset" values="2200;0;0" keyTimes="0;0.4;1" dur="8s" repeatCount="indefinite"/></rect>
-<g transform="translate(78,75)"><circle r="44" fill="{NAVY}"/>
+<g transform="translate(78,75)"><circle r="44" fill="{WHITE}" stroke="{GOLD}" stroke-width="2"/>
 <circle r="44" fill="none" stroke="{GOLD}" stroke-width="2"><animate attributeName="r" values="44;58" dur="2.4s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0.9;0" dur="2.4s" repeatCount="indefinite"/></circle>
-{t(0, 10, "AP", 30, GOLD, "700")}</g>
+{logo_img(-34, -20, 68)}</g>
 {t(152, 40, "PROGRAMME LEAD", 14, "#A8861C", "700", "start", 'letter-spacing="4"')}
 <g clip-path="url(#typed)">{t(150, 84, "Dr S Satyanarayana", 36, NAVY, "700", "start")}</g>
 <rect y="52" width="3" height="38" fill="{GOLD}"><animate attributeName="x" values="150;150;514;514" keyTimes="0;0.08;0.45;1" dur="8s" repeatCount="indefinite"/>
@@ -599,11 +607,13 @@ def banner() -> None:
     strip = (f'<rect x="0" y="322" width="{W}" height="44" fill="{NAVY2}" fill-opacity=".75"/>'
              f'<line x1="0" y1="322" x2="{W}" y2="322" stroke="{GOLD}" stroke-opacity=".5"/>'
              f'<g clip-path="url(#strip)"><g class="tick">{items}</g></g>')
-    text = (f'<g class="rise"><circle cx="66" cy="62" r="5" fill="{UP}" class="blink"/>'
-            f'{t(80, 67, "ALGOPROFESSOR · QUANT & HFT CAREER TRACK · SINCE 2018", 14, GOLD, "700", "start", LS2)}</g>'
-            f'<g class="rise" style="animation-delay:.15s">{t(60, 134, "30-Day Multi-Asset", 50, WHITE, "800", "start")}</g>'
-            f'<g class="rise" style="animation-delay:.3s">{t(60, 192, "Algorithmic Trading", 50, "url(#gold)", "800", "start")}</g>'
-            f'<g class="rise" style="animation-delay:.45s">{t(60, 236, "Foundation to live trading · real data · one GitHub commit a day", 20, MIST, "normal", "start")}</g>'
+    text = (f'<g class="rise"><rect x="58" y="34" width="92" height="56" rx="10" fill="{WHITE}" stroke="{GOLD}" stroke-width="2"/>'
+            f'{logo_img(64, 40, 80)}'
+            f'<circle cx="168" cy="57" r="5" fill="{UP}" class="blink"/>'
+            f'{t(182, 62, "QUANT & HFT CAREER TRACK · SINCE 2018", 14, GOLD, "700", "start", LS2)}</g>'
+            f'<g class="rise" style="animation-delay:.15s">{t(60, 140, "30-Day Multi-Asset", 50, WHITE, "800", "start")}</g>'
+            f'<g class="rise" style="animation-delay:.3s">{t(60, 196, "Algorithmic Trading", 50, "url(#gold)", "800", "start")}</g>'
+            f'<g class="rise" style="animation-delay:.45s">{t(60, 238, "Foundation to live trading · real data · one GitHub commit a day", 20, MIST, "normal", "start")}</g>'
             f'<g class="rise" style="animation-delay:.6s">{t(60, 280, "Statistics · ML · Deep Learning · RL · 39 strategies · 10 projects", 15, MUTED, "normal", "start")}</g>')
     body = (f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{grid}{scroll}{live}{forming}{legend}{signal}{text}{strip}'
             f'<rect y="{H-6}" width="{W}" height="6" fill="{GOLD}"/>')
