@@ -1,0 +1,103 @@
+{
+  "updated_utc": "2026-12-12T11:24:28Z",
+  "updated_ist": "12 Dec 2026, 16:54 IST",
+  "source": "Yahoo Finance via yfinance (delayed)",
+  "quotes": [
+    {
+      "name": "NIFTY 50",
+      "symbol": "^NSEI",
+      "group": "India",
+      "decimals": 2,
+      "last": 25921.80078125,
+      "change_pct": 0.7750100342493349
+    },
+    {
+      "name": "BANKNIFTY",
+      "symbol": "^NSEBANK",
+      "group": "India",
+      "decimals": 2,
+      "last": 64552.8984375,
+      "change_pct": 1.0392238827980904
+    },
+    {
+      "name": "SENSEX",
+      "symbol": "^BSESN",
+      "group": "India",
+      "decimals": 2,
+      "last": 84605.1875,
+      "change_pct": 0.7584050206406845
+    },
+    {
+      "name": "INDIA VIX",
+      "symbol": "^INDIAVIX",
+      "group": "India",
+      "decimals": 2,
+      "last": 14.850000381469727,
+      "change_pct": 2.1144978436500095
+    },
+    {
+      "name": "USD/INR",
+      "symbol": "INR=X",
+      "group": "Currency",
+      "decimals": 4,
+      "last": 92.41999816894531,
+      "change_pct": -0.2557815574119382
+    },
+    {
+      "name": "EUR/USD",
+      "symbol": "EURUSD=X",
+      "group": "Currency",
+      "decimals": 4,
+      "last": 1.0761945247650146,
+      "change_pct": -0.01076561462688419
+    },
+    {
+      "name": "GOLD (COMEX)",
+      "symbol": "GC=F",
+      "group": "Commodities",
+      "decimals": 1,
+      "last": 3743.699951171875,
+      "change_pct": 1.9387325029782243
+    },
+    {
+      "name": "SILVER (COMEX)",
+      "symbol": "SI=F",
+      "group": "Commodities",
+      "decimals": 3,
+      "last": 43.29199981689453,
+      "change_pct": 1.2796839365499135
+    },
+    {
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "group": "Global",
+      "decimals": 2,
+      "last": 7066.169921875,
+      "change_pct": 0.28924907923046916
+    },
+    {
+      "name": "NASDAQ-100",
+      "symbol": "^NDX",
+      "group": "Global",
+      "decimals": 2,
+      "last": 26312.849609375,
+      "change_pct": 1.2839250969014504
+    },
+    {
+      "name": "BTC/USD",
+      "symbol": "BTC-USD",
+      "group": "Crypto",
+      "decimals": 0,
+      "last": 47717.1796875,
+      "change_pct": 1.6703923178066793
+    },
+    {
+      "name": "ETH/USD",
+      "symbol": "ETH-USD",
+      "group": "Crypto",
+      "decimals": 1,
+      "last": 1462.989990234375,
+      "change_pct": 0.9898847602002769
+    }
+  ]
+}
