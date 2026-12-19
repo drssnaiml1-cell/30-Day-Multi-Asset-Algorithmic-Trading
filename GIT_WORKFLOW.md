@@ -18,22 +18,7 @@ Add your instructor as a collaborator (Settings → Collaborators) so they can r
 
 ## Every day
 
-```mermaid
-gitGraph
-   commit id: "start"
-   branch day-01
-   checkout day-01
-   commit id: "fetch real data"
-   commit id: "build + test"
-   checkout main
-   merge day-01 id: "PR #1 ✓"
-   branch day-02
-   checkout day-02
-   commit id: "day02 work"
-   checkout main
-   merge day-02 id: "PR #2 ✓"
-   commit id: "tag v0.1" tag: "v0.1"
-```
+<p align="center"><img src="assets/git_workflow.svg" alt="Git workflow: each day gets its own branch from main with commits such as fetch real data and build + test, merged back into main by a pull request when CI is green; releases are tagged, starting with v0.1" width="100%"></p>
 
 ```bash
 git checkout main && git pull
