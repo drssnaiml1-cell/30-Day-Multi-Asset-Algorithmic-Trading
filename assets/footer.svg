@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="AlgoProfessor AI R&amp;D Solutions — ceo@algoprofessor.com — www.algoprofessor.com">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="AlgoProfessor AI R&amp;D Solutions — ceo@algoprofessor.com — www.algoprofessor.com" data-style="algoprofessor-letterhead">
   <defs>
-    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#C9A227"/><stop offset=".5" stop-color="#F4DC8C"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#C9A227" /><stop offset=".5" stop-color="#F4DC8C" /><stop offset="1" stop-color="#C9A227" /></linearGradient>
     <style>
       .t{font-family:'Times New Roman',Times,serif}
       .w{animation:wave 6s ease-in-out infinite}
       @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-60px)}}
       @media (prefers-reduced-motion:reduce){.w{animation:none}}
     </style>
-  </defs>
-  <rect width="1200" height="120" fill="#081629"/>
-  <rect width="1200" height="5" fill="url(#g)"/>
-  <path class="w" d="M0 100 C150 70 300 120 450 92 S750 60 900 95 S1150 70 1300 92 L1300 120 L0 120Z" fill="#0B1F3A"/>
+  <linearGradient id="lhBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEFA" /><stop offset=".6" stop-color="#FCF8EE" /><stop offset="1" stop-color="#F7EFDC" /></linearGradient><linearGradient id="lhWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8CC" /><stop offset="1" stop-color="#EADBB4" /></linearGradient></defs>
+  <rect width="1200" height="120" fill="url(#lhBg)" style="fill:url(#lhBg)" />
+  <path d="M0.0 105.6 C 264.0 96.0, 540.0 115.2, 840.0 106.8 S 1080.0 98.4, 1200.0 104.4 L1200.0 120.0 L0.0 120.0 Z" fill="url(#lhWave)" opacity=".8" /><path d="M0.0 112.8 C 360.0 105.6, 660.0 118.8, 960.0 111.6 S 1140.0 110.4, 1200.0 114.0 L1200.0 120.0 L0.0 120.0 Z" fill="#EADBB4" opacity=".5" /><rect width="1200" height="5" fill="url(#g)" />
+  <path class="w" d="M0 100 C150 70 300 120 450 92 S750 60 900 95 S1150 70 1300 92 L1300 120 L0 120Z" fill="#ffffff" style="fill:#ffffff" />
   <g class="t" text-anchor="middle">
-    <text x="600" y="50" font-size="20" font-weight="800" fill="#FFFFFF">AlgoProfessor AI R&amp;D Solutions · Hyderabad</text>
-    <text x="600" y="78" font-size="15" fill="#F4DC8C">ceo@algoprofessor.com · www.algoprofessor.com</text>
+    <text x="600" y="50" font-size="20" font-weight="800" fill="#14284B" style="fill:#14284B">AlgoProfessor AI R&amp;D Solutions · Hyderabad</text>
+    <text x="600" y="78" font-size="15" fill="#9A7414" style="fill:#9A7414">ceo@algoprofessor.com · www.algoprofessor.com</text>
   </g>
-</svg>
+<rect x="0.75" y="0.75" width="1198.5" height="118.5" fill="none" stroke="#E4D3A6" stroke-width="1.5" /></svg>

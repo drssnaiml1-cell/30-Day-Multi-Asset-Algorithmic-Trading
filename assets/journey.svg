@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Five-week journey: Foundations, Strategy and backtesting, Options FX and commodities, Crypto ML and risk, Go live">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Five-week journey: Foundations, Strategy and backtesting, Options FX and commodities, Crypto ML and risk, Go live" data-style="algoprofessor-letterhead">
   <defs>
     <style>
       .t{font-family:'Times New Roman',Times,serif}
       .bar{transform-origin:100px 70px;animation:fill 6s ease-in-out infinite}
       @keyframes fill{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
-      .n{animation:on 6s ease-in-out infinite;fill:#1C3B66}
-      @keyframes on{0%{fill:#1C3B66}100%{fill:#2BB673}}
+      .n{animation:on 6s ease-in-out infinite;fill: #FCF8EE}
+      @keyframes on{0%{fill: #FCF8EE}100%{fill:#2BB673}}
       .n1{animation-name:on1}.n2{animation-name:on2}.n3{animation-name:on3}.n4{animation-name:on4}.n5{animation-name:on5}
-      @keyframes on1{0%,2%{fill:#1C3B66}4%,100%{fill:#2BB673}}
-      @keyframes on2{0%,18%{fill:#1C3B66}20%,100%{fill:#2BB673}}
-      @keyframes on3{0%,35%{fill:#1C3B66}37%,100%{fill:#2BB673}}
-      @keyframes on4{0%,52%{fill:#1C3B66}54%,100%{fill:#2BB673}}
-      @keyframes on5{0%,68%{fill:#1C3B66}70%,100%{fill:#C9A227}}
+      @keyframes on1{0%,2%{fill: #FCF8EE}4%,100%{fill:#2BB673}}
+      @keyframes on2{0%,18%{fill: #FCF8EE}20%,100%{fill:#2BB673}}
+      @keyframes on3{0%,35%{fill: #FCF8EE}37%,100%{fill:#2BB673}}
+      @keyframes on4{0%,52%{fill: #FCF8EE}54%,100%{fill:#2BB673}}
+      @keyframes on5{0%,68%{fill: #FCF8EE}70%,100%{fill:#C9A227}}
       @media (prefers-reduced-motion:reduce){.bar,.n{animation:none}.bar{transform:none}.n{fill:#2BB673}}
     </style>
-  </defs>
-  <rect width="1200" height="250" rx="16" fill="#081629"/>
-  <rect x="100" y="66" width="1000" height="8" rx="4" fill="#1C3B66"/>
-  <rect class="bar" x="100" y="66" width="1000" height="8" rx="4" fill="#2BB673"/>
+  <linearGradient id="lhBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEFA" /><stop offset=".6" stop-color="#FCF8EE" /><stop offset="1" stop-color="#F7EFDC" /></linearGradient><linearGradient id="lhWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8CC" /><stop offset="1" stop-color="#EADBB4" /></linearGradient></defs>
+  <rect width="1200" height="250" rx="16" fill="url(#lhBg)" style="fill:url(#lhBg)" />
+  <path d="M0.0 220.0 C 264.0 200.0, 540.0 240.0, 840.0 222.5 S 1080.0 205.0, 1200.0 217.5 L1200.0 250.0 L0.0 250.0 Z" fill="url(#lhWave)" opacity=".8" /><path d="M0.0 235.0 C 360.0 220.0, 660.0 247.5, 960.0 232.5 S 1140.0 230.0, 1200.0 237.5 L1200.0 250.0 L0.0 250.0 Z" fill="#EADBB4" opacity=".5" /><rect x="100" y="66" width="1000" height="8" rx="4" fill="#FCF8EE" style="fill:#FCF8EE;stroke:#E4D3A6" />
+  <rect class="bar" x="100" y="66" width="1000" height="8" rx="4" fill="#2BB673" />
   <g class="t" text-anchor="middle">
-    <circle class="n n1" cx="100"  cy="70" r="16" stroke="#0B1F3A" stroke-width="4"/>
-    <circle class="n n2" cx="350"  cy="70" r="16" stroke="#0B1F3A" stroke-width="4"/>
-    <circle class="n n3" cx="600"  cy="70" r="16" stroke="#0B1F3A" stroke-width="4"/>
-    <circle class="n n4" cx="850"  cy="70" r="16" stroke="#0B1F3A" stroke-width="4"/>
-    <circle class="n n5" cx="1100" cy="70" r="16" stroke="#0B1F3A" stroke-width="4"/>
+    <circle class="n n1" cx="100" cy="70" r="16" stroke="#0B1F3A" stroke-width="4" />
+    <circle class="n n2" cx="350" cy="70" r="16" stroke="#0B1F3A" stroke-width="4" />
+    <circle class="n n3" cx="600" cy="70" r="16" stroke="#0B1F3A" stroke-width="4" />
+    <circle class="n n4" cx="850" cy="70" r="16" stroke="#0B1F3A" stroke-width="4" />
+    <circle class="n n5" cx="1100" cy="70" r="16" stroke="#0B1F3A" stroke-width="4" />
     <g font-size="12" font-weight="700" fill="#C9A227" letter-spacing="1.5">
-      <text x="100" y="32">DAYS 1–7</text><text x="350" y="32">DAYS 8–14</text><text x="600" y="32">DAYS 15–21</text><text x="850" y="32">DAYS 22–26</text><text x="1100" y="32">DAYS 27–30</text>
+      <text x="100" y="32" style="fill:#9A7414">DAYS 1–7</text><text x="350" y="32" style="fill:#9A7414">DAYS 8–14</text><text x="600" y="32" style="fill:#9A7414">DAYS 15–21</text><text x="850" y="32" style="fill:#9A7414">DAYS 22–26</text><text x="1100" y="32" style="fill:#9A7414">DAYS 27–30</text>
     </g>
     <g font-size="18" font-weight="700" fill="#FFFFFF">
-      <text x="100" y="120">Foundations</text><text x="350" y="120">Strategy &amp; backtesting</text><text x="600" y="120">Options, FX &amp; commodities</text><text x="850" y="120">Crypto, ML &amp; risk</text><text x="1100" y="120">Go live</text>
+      <text x="100" y="120" style="fill:#14284B">Foundations</text><text x="350" y="120" style="fill:#14284B">Strategy &amp; backtesting</text><text x="600" y="120" style="fill:#14284B">Options, FX &amp; commodities</text><text x="850" y="120" style="fill:#14284B">Crypto, ML &amp; risk</text><text x="1100" y="120" style="fill:#14284B">Go live</text>
     </g>
     <g font-size="13" fill="#B9C6DA">
-      <text x="100" y="146">Markets, rules, APIs</text><text x="100" y="166">Data pipeline · metrics</text>
-      <text x="350" y="146">Momentum · reversion</text><text x="350" y="166">Backtester · real costs</text>
-      <text x="600" y="146">Greeks · spreads · basis</text><text x="600" y="166">USDINR · MCX vs COMEX</text>
-      <text x="850" y="146">Funding bot · pairs</text><text x="850" y="166">ML · DL · RL · risk</text>
-      <text x="1100" y="146">Production stack</text><text x="1100" y="166">Paper → live · demo</text>
+      <text x="100" y="146" style="fill:#14284B">Markets, rules, APIs</text><text x="100" y="166" style="fill:#14284B">Data pipeline · metrics</text>
+      <text x="350" y="146" style="fill:#14284B">Momentum · reversion</text><text x="350" y="166" style="fill:#14284B">Backtester · real costs</text>
+      <text x="600" y="146" style="fill:#14284B">Greeks · spreads · basis</text><text x="600" y="166" style="fill:#14284B">USDINR · MCX vs COMEX</text>
+      <text x="850" y="146" style="fill:#14284B">Funding bot · pairs</text><text x="850" y="166" style="fill:#14284B">ML · DL · RL · risk</text>
+      <text x="1100" y="146" style="fill:#14284B">Production stack</text><text x="1100" y="166" style="fill:#14284B">Paper → live · demo</text>
     </g>
     <g font-size="12" font-weight="700" fill="#F4DC8C">
-      <text x="100" y="206">P1 · v0.1</text><text x="350" y="206">P2 P3 P4 · v0.2</text><text x="600" y="206">P5 P6 P7</text><text x="850" y="206">P8 P9</text><text x="1100" y="206">P10 · v1.0 · certificate</text>
+      <text x="100" y="206" style="fill:#9A7414">P1 · v0.1</text><text x="350" y="206" style="fill:#9A7414">P2 P3 P4 · v0.2</text><text x="600" y="206" style="fill:#9A7414">P5 P6 P7</text><text x="850" y="206" style="fill:#9A7414">P8 P9</text><text x="1100" y="206" style="fill:#9A7414">P10 · v1.0 · certificate</text>
     </g>
   </g>
-</svg>
+<rect x="0.75" y="0.75" width="1198.5" height="248.5" fill="none" stroke="#E4D3A6" stroke-width="1.5" /></svg>

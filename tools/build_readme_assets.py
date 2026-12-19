@@ -849,3 +849,8 @@ if __name__ == "__main__":
     toolkit()
     projects_path()
     strategy_process()
+
+    # AlgoProfessor letterhead style: ivory paper, gold waves and 3D blocks (tools/letterhead_style.py)
+    from letterhead_style import restyle, restyle_dir
+    restyle_dir(OUT)
+    restyle(str(OUT.parent / "docs" / "strategy_process_animated.svg"))
