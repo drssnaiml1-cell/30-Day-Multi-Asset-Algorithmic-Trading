@@ -325,10 +325,25 @@ def restyle(path, keep_colours=False):
 
     # 2. dark shape fills → white/paper; light strokes → gold rule
     if not keep_colours:
+        def big(e):
+            t = local(e)
+            if t == "rect":
+                return num(e.get("width")) * num(e.get("height")) >= 1500
+            if t in ("circle", "ellipse"):
+                r = num(e.get("r")) or max(num(e.get("rx")), num(e.get("ry")))
+                return r >= 18
+            if t == "polygon":
+                pts = [float(v) for v in re.findall(r"-?[\d.]+", e.get("points") or "")]
+                xs, ys = pts[0::2], pts[1::2]
+                return bool(xs) and (max(xs) - min(xs)) * (max(ys) - min(ys)) >= 1500
+            return False
+
         for e in shapes + [e for e in root.iter() if local(e) == "path" and not in_skip(e)]:
             if style_get(e, "fill") == "url(#lhBg)":
                 continue
             for prop in ("fill", "stroke"):
+                if prop == "fill" and not big(e):
+                    continue
                 raw_v = style_get(e, prop)
                 c = parse_col(raw_v) if raw_v else None
                 if c is None:
