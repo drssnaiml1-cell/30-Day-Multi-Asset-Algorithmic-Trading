@@ -1,0 +1,87 @@
+{
+  "updated_utc": "2027-01-02T10:01:51Z",
+  "updated_ist": "02 Jan 2027, 15:31 IST",
+  "source": "Yahoo Finance via yfinance (delayed)",
+  "quotes": [
+    {
+      "name": "NIFTY 50",
+      "symbol": "^NSEI",
+      "group": "India",
+      "decimals": 2,
+      "last": 25275.5,
+      "change_pct": 0.06591903781247854
+    },
+    {
+      "name": "BANKNIFTY",
+      "symbol": "^NSEBANK",
+      "group": "India",
+      "decimals": 2,
+      "last": 62838.0,
+      "change_pct": 0.002225514215004054
+    },
+    {
+      "name": "SENSEX",
+      "symbol": "^BSESN",
+      "group": "India",
+      "decimals": 2,
+      "last": 82154.546875,
+      "change_pct": 0.047779608705744714
+    },
+    {
+      "name": "INDIA VIX",
+      "symbol": "^INDIAVIX",
+      "group": "India",
+      "decimals": 2,
+      "last": 13.365,
+      "change_pct": -0.44692878869582175
+    },
+    {
+      "name": "USD/INR",
+      "symbol": "INR=X",
+      "group": "Currency",
+      "decimals": 4,
+      "last": 93.55000305175781,
+      "change_pct": -0.03205682700352375
+    },
+    {
+      "name": "EUR/USD",
+      "symbol": "EURUSD=X",
+      "group": "Currency",
+      "decimals": 4,
+      "last": 1.0544,
+      "change_pct": 0.041479002872990556
+    },
+    {
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "group": "Global",
+      "decimals": 2,
+      "last": 7265.60986328125,
+      "change_pct": -0.8989971530380392
+    },
+    {
+      "name": "NASDAQ-100",
+      "symbol": "^NDX",
+      "group": "Global",
+      "decimals": 2,
+      "last": 27264.359375,
+      "change_pct": -1.043809428750997
+    },
+    {
+      "name": "BTC/USD",
+      "symbol": "BTC-USD",
+      "group": "Crypto",
+      "decimals": 0,
+      "last": 46913.6484375,
+      "change_pct": -0.8630439342381835
+    },
+    {
+      "name": "ETH/USD",
+      "symbol": "ETH-USD",
+      "group": "Crypto",
+      "decimals": 1,
+      "last": 1521.02001953125,
+      "change_pct": -1.7536849082077643
+    }
+  ]
+}
